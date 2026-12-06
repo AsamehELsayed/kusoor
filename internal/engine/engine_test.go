@@ -109,10 +109,9 @@ func TestSettleConservesEverything(t *testing.T) {
 				fill.Cost = per * shares
 			}
 		}
+		// Must never fail, whatever the broker did: a batch that cannot settle
+		// would leave customer money stuck.
 		s, err := Settle(buys, sells, plan, fill, ref, house)
-		if err == ErrHouseShort {
-			t.Skip("house inventory short: settlement refused, nothing moves")
-		}
 		if err != nil {
 			t.Fatal(err)
 		}

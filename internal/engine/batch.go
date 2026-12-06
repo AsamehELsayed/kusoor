@@ -129,10 +129,17 @@ func Settle(buys []BuyOrder, sells []SellOrder, plan Plan, fill Fill, ref Price,
 	case Sell:
 		// Sellers are the bigger side. Their units go to buyers, the broker,
 		// and the house takes the fractional rest (less than one share).
-		got = want
-		absorbable := wantTotal + fill.Units
+		// If the broker's price came in lower than planned, buyers want more
+		// units than planned. They can only get what sellers and the house
+		// can supply after the broker's share.
+		got = Allocate(max(0, offerTotal-fill.Units+houseUnits), want)
+		var gotSum int64
+		for _, g := range got {
+			gotSum += g
+		}
+		absorbable := gotSum + fill.Units
 		planned := plan.BrokerShares * UnitsPerShare
-		houseTake := offerTotal - wantTotal - planned
+		houseTake := offerTotal - gotSum - planned
 		if houseTake < 0 {
 			houseTake = 0
 		}

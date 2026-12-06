@@ -24,7 +24,7 @@
           },
           {
             "id": "accounts-1",
-            "name": "owner_type: user | house | omnibus | broker",
+            "name": "owner_type: user | house | broker",
             "isKey": false
           },
           {
@@ -66,8 +66,8 @@
           },
           {
             "id": "balances-1",
-            "name": "asset",
-            "isKey": true
+            "name": "owner_type",
+            "isKey": false
           },
           {
             "id": "balances-2",
@@ -118,11 +118,16 @@
           },
           {
             "id": "journal_entries-3",
-            "name": "batch_id (FK)",
+            "name": "batch_id",
             "isKey": false
           },
           {
             "id": "journal_entries-4",
+            "name": "reverses_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "journal_entries-5",
             "name": "created_at",
             "isKey": false
           }
@@ -179,7 +184,7 @@
       "type": "entityShape",
       "position": {
         "x": 60,
-        "y": 60
+        "y": 40
       },
       "data": {
         "label": "orders",
@@ -212,12 +217,12 @@
           },
           {
             "id": "orders-5",
-            "name": "amount_piastres",
+            "name": "amount",
             "isKey": false
           },
           {
             "id": "orders-6",
-            "name": "qty_units",
+            "name": "qty",
             "isKey": false
           },
           {
@@ -228,6 +233,16 @@
           {
             "id": "orders-8",
             "name": "batch_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "orders-9",
+            "name": "filled_units",
+            "isKey": false
+          },
+          {
+            "id": "orders-10",
+            "name": "cash",
             "isKey": false
           }
         ]
@@ -264,12 +279,22 @@
           },
           {
             "id": "batches-3",
-            "name": "window_start",
+            "name": "ref_price",
             "isKey": false
           },
           {
             "id": "batches-4",
-            "name": "net_qty_units",
+            "name": "buy_units",
+            "isKey": false
+          },
+          {
+            "id": "batches-5",
+            "name": "sell_units",
+            "isKey": false
+          },
+          {
+            "id": "batches-6",
+            "name": "settled_at",
             "isKey": false
           }
         ]
@@ -348,12 +373,12 @@
           },
           {
             "id": "executions-3",
-            "name": "qty_units",
+            "name": "units",
             "isKey": false
           },
           {
             "id": "executions-4",
-            "name": "price_piastres",
+            "name": "cost",
             "isKey": false
           }
         ]
@@ -390,11 +415,16 @@
           },
           {
             "id": "outbox-3",
-            "name": "created_at",
+            "name": "attempts",
             "isKey": false
           },
           {
             "id": "outbox-4",
+            "name": "created_at",
+            "isKey": false
+          },
+          {
+            "id": "outbox-5",
             "name": "published_at",
             "isKey": false
           }
@@ -422,7 +452,7 @@
           },
           {
             "id": "reconciliations-1",
-            "name": "run_date",
+            "name": "run_at",
             "isKey": false
           },
           {
@@ -542,9 +572,9 @@
       "target": "balances",
       "sourceHandle": "bottom",
       "targetHandle": "top",
-      "label": "1 → many",
+      "label": "1 → 1",
       "data": {
-        "label": "1 → many",
+        "label": "1 → 1",
         "notation": "association",
         "routingMode": "elbow"
       }
