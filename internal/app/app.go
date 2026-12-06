@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"regexp"
 	"strconv"
 
 	"github.com/jackc/pgx/v5"
@@ -26,16 +27,49 @@ type App struct {
 	Prices func(ticker string) (int64, error)
 }
 
-var ErrBadOrder = errors.New("app: invalid order")
+var (
+	ErrBadOrder = errors.New("app: invalid order")
+	// ErrUnknownTicker: the ticker has no price, so no batch could ever price it.
+	ErrUnknownTicker = errors.New("app: unknown ticker")
+	// ErrIdempotencyMismatch: the key was used before with different data.
+	ErrIdempotencyMismatch = errors.New("app: idempotency key already used with different data")
+)
+
+const maxKeyLen = 100
+
+var tickerRe = regexp.MustCompile(`^[A-Z0-9]{2,12}$`)
+
+func validKey(k string) bool { return k != "" && len(k) <= maxKeyLen }
 
 func (a *App) inTx(ctx context.Context, fn func(pgx.Tx, *db.Queries) error) error {
 	return pgx.BeginFunc(ctx, a.Pool, func(tx pgx.Tx) error { return fn(tx, db.New(tx)) })
 }
 
+// postFunding posts an entry that credits `credit` with `amount` and treats a
+// repeated key as a retry. A retry with another amount is a client mistake and
+// returns ErrIdempotencyMismatch instead of being silently ignored.
+func postFunding(ctx context.Context, tx pgx.Tx, q *db.Queries, e ledger.Entry, credit, amount int64) error {
+	_, err := ledger.Post(ctx, tx, e)
+	if !errors.Is(err, ledger.ErrDuplicate) {
+		return err
+	}
+	lines, err := q.EntryLinesByKey(ctx, e.Key)
+	if err != nil {
+		return err
+	}
+	for _, l := range lines {
+		if l.AccountID == credit && l.Amount == amount {
+			return nil
+		}
+	}
+	return ErrIdempotencyMismatch
+}
+
 // Deposit credits a user's cash. The money sits at the broker, so the other
-// side of the entry is the broker account.
+// side of the entry is the broker account. The key belongs to the user: two
+// users may use the same key.
 func (a *App) Deposit(ctx context.Context, userID, piastres int64, key string) error {
-	if piastres <= 0 {
+	if userID <= 0 || piastres <= 0 || !validKey(key) {
 		return ErrBadOrder
 	}
 	return a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
@@ -47,19 +81,18 @@ func (a *App) Deposit(ctx context.Context, userID, piastres int64, key string) e
 		if err != nil {
 			return err
 		}
-		_, err = ledger.Post(ctx, tx, ledger.Entry{Kind: "deposit", Key: "deposit:" + key, Lines: []ledger.Line{
+		return postFunding(ctx, tx, q, ledger.Entry{Kind: "deposit", Key: fmt.Sprintf("deposit:%d:%s", userID, key), Lines: []ledger.Line{
 			{AccountID: user, Asset: ledger.Cash, Amount: piastres},
 			{AccountID: ext, Asset: ledger.Cash, Amount: -piastres},
-		}})
-		if errors.Is(err, ledger.ErrDuplicate) {
-			return nil
-		}
-		return err
+		}}, user, piastres)
 	})
 }
 
 // FundHouse gives the house working cash for absorbing fractions.
 func (a *App) FundHouse(ctx context.Context, piastres int64, key string) error {
+	if piastres <= 0 || !validKey(key) {
+		return ErrBadOrder
+	}
 	return a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
 		house, err := ledger.Account(ctx, q, ledger.OwnerHouse, nil, ledger.Cash)
 		if err != nil {
@@ -69,23 +102,25 @@ func (a *App) FundHouse(ctx context.Context, piastres int64, key string) error {
 		if err != nil {
 			return err
 		}
-		_, err = ledger.Post(ctx, tx, ledger.Entry{Kind: "house_funding", Key: "fund:" + key, Lines: []ledger.Line{
+		return postFunding(ctx, tx, q, ledger.Entry{Kind: "house_funding", Key: "fund:" + key, Lines: []ledger.Line{
 			{AccountID: house, Asset: ledger.Cash, Amount: piastres},
 			{AccountID: ext, Asset: ledger.Cash, Amount: -piastres},
-		}})
-		if errors.Is(err, ledger.ErrDuplicate) {
-			return nil
-		}
-		return err
+		}}, house, piastres)
 	})
 }
 
 // PlaceOrder stores the order and reserves the money (buy) or the shares
-// (sell) in one transaction. Sending the same clientOrderID again returns the
-// first order and reserves nothing more.
+// (sell) in one transaction. Sending the same clientOrderID with the same
+// data again returns the first order and reserves nothing more; the same ID
+// with different data is ErrIdempotencyMismatch. Bad input is refused before
+// anything is written.
 func (a *App) PlaceOrder(ctx context.Context, userID int64, clientOrderID string, side engine.Side, ticker string, amountOrQty int64) (db.Order, error) {
-	if amountOrQty <= 0 || (side != engine.Buy && side != engine.Sell) || ticker == ledger.Cash {
+	if userID <= 0 || !validKey(clientOrderID) || amountOrQty <= 0 ||
+		(side != engine.Buy && side != engine.Sell) || ticker == ledger.Cash || !tickerRe.MatchString(ticker) {
 		return db.Order{}, ErrBadOrder
+	}
+	if _, err := a.Prices(ticker); err != nil {
+		return db.Order{}, fmt.Errorf("%w: %s", ErrUnknownTicker, ticker)
 	}
 	var out db.Order
 	err := a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
@@ -99,8 +134,15 @@ func (a *App) PlaceOrder(ctx context.Context, userID int64, clientOrderID string
 		}
 		o, err := q.InsertOrder(ctx, p)
 		if errors.Is(err, pgx.ErrNoRows) {
-			out, err = q.GetOrderByClientID(ctx, db.GetOrderByClientIDParams{UserID: userID, ClientOrderID: clientOrderID})
-			return err // a retry: same order, no second reservation
+			first, err := q.GetOrderByClientID(ctx, db.GetOrderByClientIDParams{UserID: userID, ClientOrderID: clientOrderID})
+			if err != nil {
+				return err
+			}
+			if !sameRequest(first, p) {
+				return ErrIdempotencyMismatch
+			}
+			out = first // a retry: same order, no second reservation
+			return nil
 		}
 		if err != nil {
 			return err
@@ -117,6 +159,12 @@ func (a *App) PlaceOrder(ctx context.Context, userID int64, clientOrderID string
 	})
 	return out, err
 }
+
+func sameRequest(o db.Order, p db.InsertOrderParams) bool {
+	return o.Side == p.Side && o.Ticker == p.Ticker && eq(o.Amount, p.Amount) && eq(o.Qty, p.Qty)
+}
+
+func eq(a, b *int64) bool { return (a == nil && b == nil) || (a != nil && b != nil && *a == *b) }
 
 type brokerMsg struct {
 	BrokerOrderID int64  `json:"broker_order_id"`

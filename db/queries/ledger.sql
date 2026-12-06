@@ -73,3 +73,9 @@ SELECT id, kind, reverses_id FROM journal_entries WHERE id = $1;
 
 -- name: EntryLines :many
 SELECT account_id, asset, amount FROM journal_lines WHERE entry_id = $1 ORDER BY id;
+
+-- name: EntryLinesByKey :many
+SELECT l.account_id, l.asset, l.amount
+FROM journal_lines l JOIN journal_entries e ON e.id = l.entry_id
+WHERE e.idempotency_key = $1
+ORDER BY l.id;

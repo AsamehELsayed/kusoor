@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — خطوات وضع الطلب (م٣)",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 1700,
+        "y": 60
+      },
+      "data": {
+        "label": "العميل يبعت طلب بمفتاح فريد",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 292.5714285714286,
+        "height": 84
+      }
+    },
+    {
+      "id": "validate",
+      "position": {
+        "x": 1250,
+        "y": 60
+      },
+      "data": {
+        "label": "المدخلات والسهم سليمين؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 358.40000000000003,
+        "height": 192
+      }
+    },
+    {
+      "id": "err1",
+      "position": {
+        "x": 1250,
+        "y": 360
+      },
+      "data": {
+        "label": "رفض قبل ما يتكتب أي حاجة",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 265.14285714285717,
+        "height": 84
+      }
+    },
+    {
+      "id": "insert",
+      "position": {
+        "x": 800,
+        "y": 60
+      },
+      "data": {
+        "label": "إدخال الطلب في الجدول",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 208,
+        "height": 80
+      }
+    },
+    {
+      "id": "exists",
+      "position": {
+        "x": 350,
+        "y": 60
+      },
+      "data": {
+        "label": "المفتاح اتستخدم قبل كده؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 371.20000000000005,
+        "height": 192
+      }
+    },
+    {
+      "id": "retry",
+      "position": {
+        "x": 350,
+        "y": 360
+      },
+      "data": {
+        "label": "نفس البيانات يرجّع الطلب الأول، وبيانات مختلفة خطأ",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 440,
+        "height": 80
+      }
+    },
+    {
+      "id": "reserve",
+      "position": {
+        "x": 800,
+        "y": 360
+      },
+      "data": {
+        "label": "حجز المبلغ أو الأسهم بتحديث مشروط",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 304,
+        "height": 80
+      }
+    },
+    {
+      "id": "enough",
+      "position": {
+        "x": 800,
+        "y": 640
+      },
+      "data": {
+        "label": "الرصيد كفاية؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 230.4,
+        "height": 192
+      }
+    },
+    {
+      "id": "ok",
+      "position": {
+        "x": 1250,
+        "y": 640
+      },
+      "data": {
+        "label": "الطلب اتقبل",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 182.8571428571429,
+        "height": 84
+      }
+    },
+    {
+      "id": "cancel",
+      "position": {
+        "x": 350,
+        "y": 640
+      },
+      "data": {
+        "label": "إلغاء المعاملة كلها، والطلب مايتسجلش",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 374.8571428571429,
+        "height": 84
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-start-validate-1",
+      "source": "start",
+      "target": "validate",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1700,
+            "y": 60,
+            "width": 292.5714285714286,
+            "height": 84
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 358.40000000000003,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 1700,
+              "y": 102
+            },
+            {
+              "x": 1632.4,
+              "y": 102
+            },
+            {
+              "x": 1632.4,
+              "y": 156
+            },
+            {
+              "x": 1608.4,
+              "y": 156
+            }
+          ],
+          "source": {
+            "x": 1700,
+            "y": 102
+          },
+          "target": {
+            "x": 1608.4,
+            "y": 156
+          },
+          "label": {
+            "x": 1666.2,
+            "y": 78.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-validate-insert-2",
+      "source": "validate",
+      "target": "insert",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "سليمين",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "سليمين",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 358.40000000000003,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 208,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1250,
+              "y": 156
+            },
+            {
+              "x": 1032,
+              "y": 156
+            },
+            {
+              "x": 1032,
+              "y": 100
+            },
+            {
+              "x": 1008,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1250,
+            "y": 156
+          },
+          "target": {
+            "x": 1008,
+            "y": 100
+          },
+          "label": {
+            "x": 1141,
+            "y": 132.5
+          },
+          "labelWidth": 69,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "سليمين"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-validate-err1-3",
+      "source": "validate",
+      "target": "err1",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "غلط",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "غلط",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 358.40000000000003,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 360,
+            "width": 265.14285714285717,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1429.2,
+              "y": 252
+            },
+            {
+              "x": 1429.2,
+              "y": 276
+            },
+            {
+              "x": 1382.5714285714287,
+              "y": 276
+            },
+            {
+              "x": 1382.5714285714287,
+              "y": 360
+            }
+          ],
+          "source": {
+            "x": 1429.2,
+            "y": 252
+          },
+          "target": {
+            "x": 1382.5714285714287,
+            "y": 360
+          },
+          "label": {
+            "x": 1350.5714285714287,
+            "y": 318
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "غلط"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-insert-exists-4",
+      "source": "insert",
+      "target": "exists",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 208,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 60,
+            "width": 371.20000000000005,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 800,
+              "y": 100
+            },
+            {
+              "x": 745.2,
+              "y": 100
+            },
+            {
+              "x": 745.2,
+              "y": 156
+            },
+            {
+              "x": 721.2,
+              "y": 156
+            }
+          ],
+          "source": {
+            "x": 800,
+            "y": 100
+          },
+          "target": {
+            "x": 721.2,
+            "y": 156
+          },
+          "label": {
+            "x": 780.82,
+            "y": 55.35
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-exists-retry-5",
+      "source": "exists",
+      "target": "retry",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 60,
+            "width": 371.20000000000005,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 360,
+            "width": 440,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 535.6,
+              "y": 252
+            },
+            {
+              "x": 535.6,
+              "y": 276
+            },
+            {
+              "x": 570,
+              "y": 276
+            },
+            {
+              "x": 570,
+              "y": 360
+            }
+          ],
+          "source": {
+            "x": 535.6,
+            "y": 252
+          },
+          "target": {
+            "x": 570,
+            "y": 360
+          },
+          "label": {
+            "x": 534,
+            "y": 318
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-exists-reserve-6",
+      "source": "exists",
+      "target": "reserve",
+      "sourceHandle": "top",
+      "targetHandle": "top",
+      "label": "لا",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لا",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 60,
+            "width": 371.20000000000005,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 360,
+            "width": 304,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 535.6,
+              "y": 60
+            },
+            {
+              "x": 535.6,
+              "y": 36
+            },
+            {
+              "x": 760.6,
+              "y": 36
+            },
+            {
+              "x": 760.6,
+              "y": 336
+            },
+            {
+              "x": 952,
+              "y": 336
+            },
+            {
+              "x": 952,
+              "y": 360
+            }
+          ],
+          "source": {
+            "x": 535.6,
+            "y": 60
+          },
+          "target": {
+            "x": 952,
+            "y": 360
+          },
+          "label": {
+            "x": 790.6,
+            "y": 186
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لا"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reserve-enough-7",
+      "source": "reserve",
+      "target": "enough",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 360,
+            "width": 304,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 640,
+            "width": 230.4,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 952,
+              "y": 440
+            },
+            {
+              "x": 952,
+              "y": 464
+            },
+            {
+              "x": 915.2,
+              "y": 464
+            },
+            {
+              "x": 915.2,
+              "y": 640
+            }
+          ],
+          "source": {
+            "x": 952,
+            "y": 440
+          },
+          "target": {
+            "x": 915.2,
+            "y": 640
+          },
+          "label": {
+            "x": 885.2,
+            "y": 552
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-enough-ok-8",
+      "source": "enough",
+      "target": "ok",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 640,
+            "width": 230.4,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 640,
+            "width": 182.8571428571429,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1030.4,
+              "y": 736
+            },
+            {
+              "x": 1226,
+              "y": 736
+            },
+            {
+              "x": 1226,
+              "y": 682
+            },
+            {
+              "x": 1250,
+              "y": 682
+            }
+          ],
+          "source": {
+            "x": 1030.4,
+            "y": 736
+          },
+          "target": {
+            "x": 1250,
+            "y": 682
+          },
+          "label": {
+            "x": 1128.2,
+            "y": 712.5
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-enough-cancel-9",
+      "source": "enough",
+      "target": "cancel",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "لا",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لا",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 640,
+            "width": 230.4,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 640,
+            "width": 374.8571428571429,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 800,
+              "y": 736
+            },
+            {
+              "x": 748.8571428571429,
+              "y": 736
+            },
+            {
+              "x": 748.8571428571429,
+              "y": 682
+            },
+            {
+              "x": 724.8571428571429,
+              "y": 682
+            }
+          ],
+          "source": {
+            "x": 800,
+            "y": 736
+          },
+          "target": {
+            "x": 724.8571428571429,
+            "y": 682
+          },
+          "label": {
+            "x": 766.7571428571429,
+            "y": 759.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لا"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — خطوات وضع الطلب (م٣)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "الفحص",
+              "description": "أي مدخل غلط بيترفض قبل ما يتكتب أي حاجة.",
+              "targets": [
+                {
+                  "targetId": "start",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "validate",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "err1",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "منع التكرار",
+              "description": "نفس المفتاح ونفس البيانات بيرجع الطلب الأول من غير حجز تاني. نفس المفتاح ببيانات مختلفة بيرجع خطأ.",
+              "targets": [
+                {
+                  "targetId": "insert",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "exists",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "retry",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الحجز",
+              "description": "الحجز تحديث واحد بشرط. لو الرصيد مش كفاية الطلب نفسه بيتلغي مع المعاملة.",
+              "targets": [
+                {
+                  "targetId": "reserve",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "enough",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "ok",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "cancel",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

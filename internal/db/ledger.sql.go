@@ -142,6 +142,39 @@ func (q *Queries) EntryLines(ctx context.Context, entryID int64) ([]EntryLinesRo
 	return items, nil
 }
 
+const entryLinesByKey = `-- name: EntryLinesByKey :many
+SELECT l.account_id, l.asset, l.amount
+FROM journal_lines l JOIN journal_entries e ON e.id = l.entry_id
+WHERE e.idempotency_key = $1
+ORDER BY l.id
+`
+
+type EntryLinesByKeyRow struct {
+	AccountID int64  `json:"account_id"`
+	Asset     string `json:"asset"`
+	Amount    int64  `json:"amount"`
+}
+
+func (q *Queries) EntryLinesByKey(ctx context.Context, idempotencyKey string) ([]EntryLinesByKeyRow, error) {
+	rows, err := q.db.Query(ctx, entryLinesByKey, idempotencyKey)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []EntryLinesByKeyRow
+	for rows.Next() {
+		var i EntryLinesByKeyRow
+		if err := rows.Scan(&i.AccountID, &i.Asset, &i.Amount); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getBalance = `-- name: GetBalance :one
 SELECT b.account_id, b.available, b.reserved, a.asset, a.owner_type
 FROM balances b JOIN accounts a ON a.id = b.account_id

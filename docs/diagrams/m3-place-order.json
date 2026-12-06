@@ -1,0 +1,170 @@
+{
+  "name": "كسور — خطوات وضع الطلب (م٣)",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "العميل يبعت طلب بمفتاح فريد",
+      "type": "terminator",
+      "position": {
+        "x": 1700,
+        "y": 60
+      }
+    },
+    {
+      "id": "validate",
+      "label": "المدخلات والسهم سليمين؟",
+      "type": "decision",
+      "position": {
+        "x": 1250,
+        "y": 60
+      }
+    },
+    {
+      "id": "err1",
+      "label": "رفض قبل ما يتكتب أي حاجة",
+      "type": "terminator",
+      "position": {
+        "x": 1250,
+        "y": 360
+      }
+    },
+    {
+      "id": "insert",
+      "label": "إدخال الطلب في الجدول",
+      "type": "process",
+      "position": {
+        "x": 800,
+        "y": 60
+      }
+    },
+    {
+      "id": "exists",
+      "label": "المفتاح اتستخدم قبل كده؟",
+      "type": "decision",
+      "position": {
+        "x": 350,
+        "y": 60
+      }
+    },
+    {
+      "id": "retry",
+      "label": "نفس البيانات يرجّع الطلب الأول، وبيانات مختلفة خطأ",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 360
+      }
+    },
+    {
+      "id": "reserve",
+      "label": "حجز المبلغ أو الأسهم بتحديث مشروط",
+      "type": "process",
+      "position": {
+        "x": 800,
+        "y": 360
+      }
+    },
+    {
+      "id": "enough",
+      "label": "الرصيد كفاية؟",
+      "type": "decision",
+      "position": {
+        "x": 800,
+        "y": 640
+      }
+    },
+    {
+      "id": "ok",
+      "label": "الطلب اتقبل",
+      "type": "terminator",
+      "position": {
+        "x": 1250,
+        "y": 640
+      }
+    },
+    {
+      "id": "cancel",
+      "label": "إلغاء المعاملة كلها، والطلب مايتسجلش",
+      "type": "terminator",
+      "position": {
+        "x": 350,
+        "y": 640
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "validate"
+    },
+    {
+      "source": "validate",
+      "target": "insert",
+      "label": "سليمين"
+    },
+    {
+      "source": "validate",
+      "target": "err1",
+      "label": "غلط"
+    },
+    {
+      "source": "insert",
+      "target": "exists"
+    },
+    {
+      "source": "exists",
+      "target": "retry",
+      "label": "أيوه"
+    },
+    {
+      "source": "exists",
+      "target": "reserve",
+      "label": "لا"
+    },
+    {
+      "source": "reserve",
+      "target": "enough"
+    },
+    {
+      "source": "enough",
+      "target": "ok",
+      "label": "أيوه"
+    },
+    {
+      "source": "enough",
+      "target": "cancel",
+      "label": "لا"
+    }
+  ],
+  "beats": [
+    {
+      "title": "الفحص",
+      "description": "أي مدخل غلط بيترفض قبل ما يتكتب أي حاجة.",
+      "nodeIds": [
+        "start",
+        "validate",
+        "err1"
+      ]
+    },
+    {
+      "title": "منع التكرار",
+      "description": "نفس المفتاح ونفس البيانات بيرجع الطلب الأول من غير حجز تاني. نفس المفتاح ببيانات مختلفة بيرجع خطأ.",
+      "nodeIds": [
+        "insert",
+        "exists",
+        "retry"
+      ]
+    },
+    {
+      "title": "الحجز",
+      "description": "الحجز تحديث واحد بشرط. لو الرصيد مش كفاية الطلب نفسه بيتلغي مع المعاملة.",
+      "nodeIds": [
+        "reserve",
+        "enough",
+        "ok",
+        "cancel"
+      ]
+    }
+  ]
+}

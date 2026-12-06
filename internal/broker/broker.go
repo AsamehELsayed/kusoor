@@ -79,6 +79,13 @@ func (f *Fake) Deposit(piastres int64) {
 	f.positions["EGP"] += piastres
 }
 
+// Hold records shares of a ticker that customers already hold at the broker.
+func (f *Fake) Hold(ticker string, units int64) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.positions[ticker] += units
+}
+
 // SetPrice moves the market.
 func (f *Fake) SetPrice(ticker string, piastres int64) {
 	f.mu.Lock()
