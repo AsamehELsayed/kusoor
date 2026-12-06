@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: kusoor
+          POSTGRES_PASSWORD: kusoor_dev
+          POSTGRES_DB: kusoor
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kusoor -d kusoor"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgres://kusoor:kusoor_dev@localhost:5432/kusoor?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go build ./...
+      - run: go test -race ./...

@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — مخطط الجداول",
+    "diagramType": "entity-relationship"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "accounts",
+      "type": "entityShape",
+      "position": {
+        "x": 60,
+        "y": 460
+      },
+      "data": {
+        "label": "accounts",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "accounts-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "accounts-1",
+            "name": "owner_type: user | house | omnibus | broker",
+            "isKey": false
+          },
+          {
+            "id": "accounts-2",
+            "name": "user_id",
+            "isKey": false
+          },
+          {
+            "id": "accounts-3",
+            "name": "asset: EGP | ticker",
+            "isKey": false
+          },
+          {
+            "id": "accounts-4",
+            "name": "created_at",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "balances",
+      "type": "entityShape",
+      "position": {
+        "x": 60,
+        "y": 820
+      },
+      "data": {
+        "label": "balances",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "balances-0",
+            "name": "account_id (FK)",
+            "isKey": true
+          },
+          {
+            "id": "balances-1",
+            "name": "asset",
+            "isKey": true
+          },
+          {
+            "id": "balances-2",
+            "name": "available: bigint",
+            "isKey": false
+          },
+          {
+            "id": "balances-3",
+            "name": "reserved: bigint",
+            "isKey": false
+          },
+          {
+            "id": "balances-4",
+            "name": "version",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "journal_entries",
+      "type": "entityShape",
+      "position": {
+        "x": 820,
+        "y": 460
+      },
+      "data": {
+        "label": "journal_entries",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "journal_entries-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "journal_entries-1",
+            "name": "kind",
+            "isKey": false
+          },
+          {
+            "id": "journal_entries-2",
+            "name": "idempotency_key (UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "journal_entries-3",
+            "name": "batch_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "journal_entries-4",
+            "name": "created_at",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "journal_lines",
+      "type": "entityShape",
+      "position": {
+        "x": 440,
+        "y": 460
+      },
+      "data": {
+        "label": "journal_lines",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "journal_lines-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "journal_lines-1",
+            "name": "entry_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "journal_lines-2",
+            "name": "account_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "journal_lines-3",
+            "name": "asset",
+            "isKey": false
+          },
+          {
+            "id": "journal_lines-4",
+            "name": "amount: signed bigint",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "orders",
+      "type": "entityShape",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "data": {
+        "label": "orders",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "orders-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "orders-1",
+            "name": "user_id",
+            "isKey": false
+          },
+          {
+            "id": "orders-2",
+            "name": "client_order_id (UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "orders-3",
+            "name": "side: buy | sell",
+            "isKey": false
+          },
+          {
+            "id": "orders-4",
+            "name": "ticker",
+            "isKey": false
+          },
+          {
+            "id": "orders-5",
+            "name": "amount_piastres",
+            "isKey": false
+          },
+          {
+            "id": "orders-6",
+            "name": "qty_units",
+            "isKey": false
+          },
+          {
+            "id": "orders-7",
+            "name": "status",
+            "isKey": false
+          },
+          {
+            "id": "orders-8",
+            "name": "batch_id (FK)",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "batches",
+      "type": "entityShape",
+      "position": {
+        "x": 440,
+        "y": 60
+      },
+      "data": {
+        "label": "batches",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "batches-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "batches-1",
+            "name": "ticker",
+            "isKey": false
+          },
+          {
+            "id": "batches-2",
+            "name": "status",
+            "isKey": false
+          },
+          {
+            "id": "batches-3",
+            "name": "window_start",
+            "isKey": false
+          },
+          {
+            "id": "batches-4",
+            "name": "net_qty_units",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "broker_orders",
+      "type": "entityShape",
+      "position": {
+        "x": 820,
+        "y": 60
+      },
+      "data": {
+        "label": "broker_orders",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "broker_orders-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "broker_orders-1",
+            "name": "batch_id (FK, UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "broker_orders-2",
+            "name": "side",
+            "isKey": false
+          },
+          {
+            "id": "broker_orders-3",
+            "name": "whole_shares",
+            "isKey": false
+          },
+          {
+            "id": "broker_orders-4",
+            "name": "status",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "executions",
+      "type": "entityShape",
+      "position": {
+        "x": 1200,
+        "y": 60
+      },
+      "data": {
+        "label": "executions",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "executions-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "executions-1",
+            "name": "broker_order_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "executions-2",
+            "name": "broker_exec_id (UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "executions-3",
+            "name": "qty_units",
+            "isKey": false
+          },
+          {
+            "id": "executions-4",
+            "name": "price_piastres",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "outbox",
+      "type": "entityShape",
+      "position": {
+        "x": 1200,
+        "y": 460
+      },
+      "data": {
+        "label": "outbox",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "outbox-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "outbox-1",
+            "name": "topic",
+            "isKey": false
+          },
+          {
+            "id": "outbox-2",
+            "name": "payload: jsonb",
+            "isKey": false
+          },
+          {
+            "id": "outbox-3",
+            "name": "created_at",
+            "isKey": false
+          },
+          {
+            "id": "outbox-4",
+            "name": "published_at",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "reconciliations",
+      "type": "entityShape",
+      "position": {
+        "x": 440,
+        "y": 820
+      },
+      "data": {
+        "label": "reconciliations",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "reconciliations-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "reconciliations-1",
+            "name": "run_date",
+            "isKey": false
+          },
+          {
+            "id": "reconciliations-2",
+            "name": "asset",
+            "isKey": false
+          },
+          {
+            "id": "reconciliations-3",
+            "name": "our_total",
+            "isKey": false
+          },
+          {
+            "id": "reconciliations-4",
+            "name": "broker_total",
+            "isKey": false
+          },
+          {
+            "id": "reconciliations-5",
+            "name": "diff",
+            "isKey": false
+          },
+          {
+            "id": "reconciliations-6",
+            "name": "status",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "r1",
+      "source": "batches",
+      "target": "orders",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r2",
+      "source": "batches",
+      "target": "broker_orders",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "1 → 1",
+      "data": {
+        "label": "1 → 1",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r3",
+      "source": "broker_orders",
+      "target": "executions",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r4",
+      "source": "batches",
+      "target": "journal_entries",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r5",
+      "source": "journal_entries",
+      "target": "journal_lines",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r6",
+      "source": "accounts",
+      "target": "journal_lines",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r7",
+      "source": "accounts",
+      "target": "balances",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r8",
+      "source": "balances",
+      "target": "reconciliations",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "compared",
+      "data": {
+        "label": "compared",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — مخطط الجداول",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "المال والأسهم",
+              "description": "كل رصيد بيتسجل في حساب. الأرصدة بتتحسب من سطور القيود.",
+              "targets": [
+                {
+                  "targetId": "accounts",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "balances",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "الدفتر",
+              "description": "كل قيد ليه سطور مجموعها صفر لكل أصل، ومفتاح يمنع التكرار.",
+              "targets": [
+                {
+                  "targetId": "journal_entries",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "journal_lines",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الطلبات والدفعات",
+              "description": "كل طلب بيدخل دفعة، والدفعة بتطلع أمر واحد صافي للسمسار.",
+              "targets": [
+                {
+                  "targetId": "orders",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "batches",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker_orders",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "التنفيذ",
+              "description": "كل تنفيذ ليه رقم من السمسار مايتكررش.",
+              "targets": [
+                {
+                  "targetId": "executions",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-5",
+              "title": "الأمان",
+              "description": "الرسائل المؤجلة بتتكتب مع الأمر في نفس المعاملة، والمطابقة بتقارن الأرصدة.",
+              "targets": [
+                {
+                  "targetId": "outbox",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "reconciliations",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

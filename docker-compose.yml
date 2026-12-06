@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    container_name: kusoor-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kusoor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kusoor_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-kusoor}
+    ports:
+      - "5432:5432"
+    volumes:
+      - kusoor_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  kusoor_pg:

@@ -1,0 +1,186 @@
+{
+  "name": "كسور — معمار المحرك",
+  "diagramType": "architecture",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "المستثمر (تطبيق أو موقع)",
+      "type": "arch-frontend",
+      "position": {
+        "x": 60,
+        "y": 60
+      }
+    },
+    {
+      "id": "api",
+      "label": "واجهة الطلبات",
+      "type": "arch-backend",
+      "position": {
+        "x": 600,
+        "y": 60
+      }
+    },
+    {
+      "id": "engine",
+      "label": "المحرك: تجميع وتصفية وتوزيع",
+      "type": "arch-backend",
+      "position": {
+        "x": 60,
+        "y": 340
+      }
+    },
+    {
+      "id": "worker",
+      "label": "العامل: دفعة كل دقيقة",
+      "type": "arch-backend",
+      "position": {
+        "x": 600,
+        "y": 340
+      }
+    },
+    {
+      "id": "ledger",
+      "label": "دفتر القيد المزدوج",
+      "type": "arch-backend",
+      "position": {
+        "x": 1140,
+        "y": 620
+      }
+    },
+    {
+      "id": "db",
+      "label": "بوستجرس ١٧",
+      "type": "infra-postgresql",
+      "position": {
+        "x": 1140,
+        "y": 340
+      }
+    },
+    {
+      "id": "relay",
+      "label": "ناقل الرسائل المؤجلة",
+      "type": "arch-backend",
+      "position": {
+        "x": 60,
+        "y": 620
+      }
+    },
+    {
+      "id": "broker",
+      "label": "السمسار الوهمي بأعطال مزروعة",
+      "type": "arch-external",
+      "position": {
+        "x": 600,
+        "y": 620
+      }
+    },
+    {
+      "id": "recon",
+      "label": "المطابقة اليومية",
+      "type": "arch-backend",
+      "position": {
+        "x": 1640,
+        "y": 340
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "client",
+      "target": "api",
+      "label": "طلب شراء أو بيع"
+    },
+    {
+      "source": "api",
+      "target": "db",
+      "label": "حجز الرصيد"
+    },
+    {
+      "source": "worker",
+      "target": "db",
+      "label": "سحب دفعة مقفولة"
+    },
+    {
+      "source": "worker",
+      "target": "engine",
+      "label": "حساب الصافي"
+    },
+    {
+      "source": "engine",
+      "target": "relay",
+      "label": "أمر صافي"
+    },
+    {
+      "source": "relay",
+      "target": "broker",
+      "label": "إرسال الأمر"
+    },
+    {
+      "source": "broker",
+      "target": "worker",
+      "label": "تنفيذ"
+    },
+    {
+      "source": "worker",
+      "target": "ledger",
+      "label": "توزيع وتسوية"
+    },
+    {
+      "source": "ledger",
+      "target": "db",
+      "label": "قيود لا تتعدل"
+    },
+    {
+      "source": "recon",
+      "target": "db",
+      "label": "مقارنة الأرصدة"
+    }
+  ],
+  "beats": [
+    {
+      "title": "المستثمر بيطلب",
+      "description": "الطلب بيوصل للواجهة بمفتاح منع التكرار، والفلوس بتتحجز بتحديث مشروط.",
+      "nodeIds": [
+        "client",
+        "api"
+      ]
+    },
+    {
+      "title": "العامل بيقفل الدفعة",
+      "description": "كل دقيقة العامل بيسحب الطلبات المفتوحة بقفل يتخطى المقفول.",
+      "nodeIds": [
+        "worker",
+        "db"
+      ]
+    },
+    {
+      "title": "المحرك بيحسب الصافي",
+      "description": "الشراء والبيع بيصفوا بعض، والصافي بيتقرب لأسهم كاملة.",
+      "nodeIds": [
+        "engine"
+      ]
+    },
+    {
+      "title": "الأمر بيخرج للسمسار",
+      "description": "الأمر بيتكتب في جدول الرسائل المؤجلة في نفس المعاملة، وبعدين يتبعت.",
+      "nodeIds": [
+        "relay",
+        "broker"
+      ]
+    },
+    {
+      "title": "التوزيع والتسوية",
+      "description": "كل واحد بياخد نصيبه بنفس متوسط السعر، والباقي بيروح لحساب البيت.",
+      "nodeIds": [
+        "ledger"
+      ]
+    },
+    {
+      "title": "المطابقة",
+      "description": "كل يوم بنقارن أرصدتنا بأرصدة السمسار ونسجل أي فرق.",
+      "nodeIds": [
+        "recon"
+      ]
+    }
+  ]
+}
