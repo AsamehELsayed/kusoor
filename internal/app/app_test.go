@@ -5,17 +5,15 @@ import (
 	"errors"
 	"fmt"
 	"math/rand/v2"
-	"os"
 	"sync"
 	"sync/atomic"
 	"testing"
-
-	"github.com/jackc/pgx/v5/pgxpool"
 
 	"kusoor/internal/broker"
 	"kusoor/internal/db"
 	"kusoor/internal/engine"
 	"kusoor/internal/ledger"
+	"kusoor/internal/testdb"
 )
 
 // These tests need a real Postgres with the migrations applied:
@@ -25,21 +23,7 @@ import (
 // They are skipped when DATABASE_URL is not set.
 func setup(t *testing.T, faults broker.Faults, seed uint64) (*App, *broker.Fake) {
 	t.Helper()
-	url := os.Getenv("DATABASE_URL")
-	if url == "" {
-		t.Skip("DATABASE_URL not set")
-	}
-	ctx := context.Background()
-	pool, err := pgxpool.New(ctx, url)
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(pool.Close)
-	_, err = pool.Exec(ctx, `TRUNCATE reconciliations, outbox, executions, broker_orders, orders, batches,
-		journal_lines, journal_entries, balances, accounts RESTART IDENTITY CASCADE`)
-	if err != nil {
-		t.Fatal(err)
-	}
+	pool := testdb.Pool(t)
 	fake := broker.NewFake(seed, faults, map[string]int64{"COMI": 8015, "FWRY": 1250})
 	a := &App{Pool: pool, Broker: fake, Prices: fake.Price}
 	return a, fake

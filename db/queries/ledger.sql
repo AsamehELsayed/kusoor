@@ -52,14 +52,24 @@ ORDER BY a.asset;
 -- name: UnbalancedAssets :many
 SELECT asset, sum(amount)::bigint AS total FROM journal_lines GROUP BY asset HAVING sum(amount) <> 0;
 
--- Accounts whose cached balance differs from their journal (should always be empty).
+-- Accounts whose cached balance differs from their journal, or has no balance
+-- row at all (should always be empty). It starts from accounts, so a deleted
+-- balance row cannot hide.
 -- name: DriftedBalances :many
-SELECT b.account_id
-FROM balances b
+SELECT a.id AS account_id
+FROM accounts a
+LEFT JOIN balances b ON b.account_id = a.id
 LEFT JOIN (SELECT account_id, sum(amount) AS s FROM journal_lines GROUP BY account_id) l
-       ON l.account_id = b.account_id
-WHERE b.available + b.reserved <> COALESCE(l.s, 0);
+       ON l.account_id = a.id
+WHERE b.account_id IS NULL
+   OR b.available + b.reserved <> COALESCE(l.s, 0);
 
 -- name: InsertReconciliation :exec
 INSERT INTO reconciliations (asset, our_total, broker_total, diff, status)
 VALUES ($1, $2, $3, $4, $5);
+
+-- name: GetEntry :one
+SELECT id, kind, reverses_id FROM journal_entries WHERE id = $1;
+
+-- name: EntryLines :many
+SELECT account_id, asset, amount FROM journal_lines WHERE entry_id = $1 ORDER BY id;

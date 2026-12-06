@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — حركة الفلوس بين الحسابات (م٢)",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "user",
+      "position": {
+        "x": 1750,
+        "y": 60
+      },
+      "data": {
+        "label": "حساب المستثمر",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 160,
+        "height": 80
+      }
+    },
+    {
+      "id": "house",
+      "position": {
+        "x": 1750,
+        "y": 330
+      },
+      "data": {
+        "label": "حساب البيت",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 160,
+        "height": 80
+      }
+    },
+    {
+      "id": "broker",
+      "position": {
+        "x": 1750,
+        "y": 600
+      },
+      "data": {
+        "label": "حساب السمسار (العالم الخارجي)",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 272,
+        "height": 80
+      }
+    },
+    {
+      "id": "entry",
+      "position": {
+        "x": 1250,
+        "y": 330
+      },
+      "data": {
+        "label": "قيد واحد: مجموع كل أصل صفر",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 248,
+        "height": 80
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 800,
+        "y": 330
+      },
+      "data": {
+        "label": "المجموع صفر والرصيد مش سالب؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 422.40000000000003,
+        "height": 192
+      }
+    },
+    {
+      "id": "journal",
+      "position": {
+        "x": 300,
+        "y": 60
+      },
+      "data": {
+        "label": "جدول القيود: بيزيد بس",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 208,
+        "height": 80
+      }
+    },
+    {
+      "id": "balances",
+      "position": {
+        "x": 300,
+        "y": 330
+      },
+      "data": {
+        "label": "الأرصدة: متاح ومحجوز",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 200,
+        "height": 80
+      }
+    },
+    {
+      "id": "reject",
+      "position": {
+        "x": 800,
+        "y": 640
+      },
+      "data": {
+        "label": "رفض القيد كله",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 182.8571428571429,
+        "height": 84
+      }
+    },
+    {
+      "id": "reverse",
+      "position": {
+        "x": 1250,
+        "y": 640
+      },
+      "data": {
+        "label": "قيد عكسي للتصحيح",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 168,
+        "height": 80
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-user-entry-1",
+      "source": "user",
+      "target": "entry",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "سطر",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "سطر",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1750,
+            "y": 60,
+            "width": 160,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 248,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1750,
+              "y": 100
+            },
+            {
+              "x": 1522,
+              "y": 100
+            },
+            {
+              "x": 1522,
+              "y": 370
+            },
+            {
+              "x": 1498,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 1750,
+            "y": 100
+          },
+          "target": {
+            "x": 1498,
+            "y": 370
+          },
+          "label": {
+            "x": 1490,
+            "y": 235
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "سطر"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-house-entry-2",
+      "source": "house",
+      "target": "entry",
+      "sourceHandle": "left",
+      "targetHandle": "bottom",
+      "label": "سطر",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "سطر",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1750,
+            "y": 330,
+            "width": 160,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 248,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1750,
+              "y": 370
+            },
+            {
+              "x": 1726,
+              "y": 370
+            },
+            {
+              "x": 1726,
+              "y": 434
+            },
+            {
+              "x": 1374,
+              "y": 434
+            },
+            {
+              "x": 1374,
+              "y": 410
+            }
+          ],
+          "source": {
+            "x": 1750,
+            "y": 370
+          },
+          "target": {
+            "x": 1374,
+            "y": 410
+          },
+          "label": {
+            "x": 1550,
+            "y": 410.5
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "سطر"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-broker-entry-3",
+      "source": "broker",
+      "target": "entry",
+      "sourceHandle": "left",
+      "targetHandle": "left",
+      "label": "سطر",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "سطر",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1750,
+            "y": 600,
+            "width": 272,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 248,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1750,
+              "y": 640
+            },
+            {
+              "x": 1226,
+              "y": 640
+            },
+            {
+              "x": 1226,
+              "y": 370
+            },
+            {
+              "x": 1250,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 1750,
+            "y": 640
+          },
+          "target": {
+            "x": 1250,
+            "y": 370
+          },
+          "label": {
+            "x": 1488,
+            "y": 616.5
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "سطر"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-entry-check-4",
+      "source": "entry",
+      "target": "check",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 248,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 422.40000000000003,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 1250,
+              "y": 370
+            },
+            {
+              "x": 1246.4,
+              "y": 370
+            },
+            {
+              "x": 1246.4,
+              "y": 426
+            },
+            {
+              "x": 1222.4,
+              "y": 426
+            }
+          ],
+          "source": {
+            "x": 1250,
+            "y": 370
+          },
+          "target": {
+            "x": 1222.4,
+            "y": 426
+          },
+          "label": {
+            "x": 1247.1200000000001,
+            "y": 325.35
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-journal-5",
+      "source": "check",
+      "target": "journal",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "نعم",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "نعم",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 422.40000000000003,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 300,
+            "y": 60,
+            "width": 208,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 800,
+              "y": 426
+            },
+            {
+              "x": 532,
+              "y": 426
+            },
+            {
+              "x": 532,
+              "y": 100
+            },
+            {
+              "x": 508,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 800,
+            "y": 426
+          },
+          "target": {
+            "x": 508,
+            "y": 100
+          },
+          "label": {
+            "x": 500,
+            "y": 263
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "نعم"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-balances-6",
+      "source": "check",
+      "target": "balances",
+      "sourceHandle": "top",
+      "targetHandle": "right",
+      "label": "نعم",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "نعم",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 422.40000000000003,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 300,
+            "y": 330,
+            "width": 200,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1011.2,
+              "y": 330
+            },
+            {
+              "x": 1011.2,
+              "y": 306
+            },
+            {
+              "x": 524,
+              "y": 306
+            },
+            {
+              "x": 524,
+              "y": 370
+            },
+            {
+              "x": 500,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 1011.2,
+            "y": 330
+          },
+          "target": {
+            "x": 500,
+            "y": 370
+          },
+          "label": {
+            "x": 767.6,
+            "y": 282.5
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "نعم"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-reject-7",
+      "source": "check",
+      "target": "reject",
+      "sourceHandle": "bottom",
+      "targetHandle": "right",
+      "label": "لا",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لا",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 422.40000000000003,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 640,
+            "width": 182.8571428571429,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1011.2,
+              "y": 522
+            },
+            {
+              "x": 1011.2,
+              "y": 682
+            },
+            {
+              "x": 982.8571428571429,
+              "y": 682
+            }
+          ],
+          "source": {
+            "x": 1011.2,
+            "y": 522
+          },
+          "target": {
+            "x": 982.8571428571429,
+            "y": 682
+          },
+          "label": {
+            "x": 981.2,
+            "y": 602
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لا"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reverse-entry-8",
+      "source": "reverse",
+      "target": "entry",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "label": "تصحيح",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "تصحيح",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 640,
+            "width": 168,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 248,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1334,
+              "y": 640
+            },
+            {
+              "x": 1334,
+              "y": 616
+            },
+            {
+              "x": 1374,
+              "y": 616
+            },
+            {
+              "x": 1374,
+              "y": 410
+            }
+          ],
+          "source": {
+            "x": 1334,
+            "y": 640
+          },
+          "target": {
+            "x": 1374,
+            "y": 410
+          },
+          "label": {
+            "x": 1333.5,
+            "y": 513
+          },
+          "labelWidth": 61,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "تصحيح"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — حركة الفلوس بين الحسابات (م٢)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "السطور",
+              "description": "كل حركة قيد واحد فيه سطور على أكتر من حساب.",
+              "targets": [
+                {
+                  "targetId": "user",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "house",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "entry",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "الفحص",
+              "description": "قاعدة البيانات بترفض القيد لو مجموعه مش صفر أو لو رصيد هيبقى أقل من صفر.",
+              "targets": [
+                {
+                  "targetId": "check",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "reject",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الحفظ",
+              "description": "القيد بيتضاف للجدول ومابيتعدلش، والأرصدة بتتحدث في نفس المعاملة.",
+              "targets": [
+                {
+                  "targetId": "journal",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "balances",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "التصحيح",
+              "description": "الغلط بيتصلح بقيد عكسي جديد، مش بمسح القديم.",
+              "targets": [
+                {
+                  "targetId": "reverse",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "entry",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

@@ -45,14 +45,18 @@ func (q *Queries) ApplyLine(ctx context.Context, arg ApplyLineParams) (int64, er
 }
 
 const driftedBalances = `-- name: DriftedBalances :many
-SELECT b.account_id
-FROM balances b
+SELECT a.id AS account_id
+FROM accounts a
+LEFT JOIN balances b ON b.account_id = a.id
 LEFT JOIN (SELECT account_id, sum(amount) AS s FROM journal_lines GROUP BY account_id) l
-       ON l.account_id = b.account_id
-WHERE b.available + b.reserved <> COALESCE(l.s, 0)
+       ON l.account_id = a.id
+WHERE b.account_id IS NULL
+   OR b.available + b.reserved <> COALESCE(l.s, 0)
 `
 
-// Accounts whose cached balance differs from their journal (should always be empty).
+// Accounts whose cached balance differs from their journal, or has no balance
+// row at all (should always be empty). It starts from accounts, so a deleted
+// balance row cannot hide.
 func (q *Queries) DriftedBalances(ctx context.Context) ([]int64, error) {
 	rows, err := q.db.Query(ctx, driftedBalances)
 	if err != nil {
@@ -108,6 +112,36 @@ func (q *Queries) EnsureBalance(ctx context.Context, arg EnsureBalanceParams) er
 	return err
 }
 
+const entryLines = `-- name: EntryLines :many
+SELECT account_id, asset, amount FROM journal_lines WHERE entry_id = $1 ORDER BY id
+`
+
+type EntryLinesRow struct {
+	AccountID int64  `json:"account_id"`
+	Asset     string `json:"asset"`
+	Amount    int64  `json:"amount"`
+}
+
+func (q *Queries) EntryLines(ctx context.Context, entryID int64) ([]EntryLinesRow, error) {
+	rows, err := q.db.Query(ctx, entryLines, entryID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []EntryLinesRow
+	for rows.Next() {
+		var i EntryLinesRow
+		if err := rows.Scan(&i.AccountID, &i.Asset, &i.Amount); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getBalance = `-- name: GetBalance :one
 SELECT b.account_id, b.available, b.reserved, a.asset, a.owner_type
 FROM balances b JOIN accounts a ON a.id = b.account_id
@@ -132,6 +166,23 @@ func (q *Queries) GetBalance(ctx context.Context, accountID int64) (GetBalanceRo
 		&i.Asset,
 		&i.OwnerType,
 	)
+	return i, err
+}
+
+const getEntry = `-- name: GetEntry :one
+SELECT id, kind, reverses_id FROM journal_entries WHERE id = $1
+`
+
+type GetEntryRow struct {
+	ID         int64  `json:"id"`
+	Kind       string `json:"kind"`
+	ReversesID *int64 `json:"reverses_id"`
+}
+
+func (q *Queries) GetEntry(ctx context.Context, id int64) (GetEntryRow, error) {
+	row := q.db.QueryRow(ctx, getEntry, id)
+	var i GetEntryRow
+	err := row.Scan(&i.ID, &i.Kind, &i.ReversesID)
 	return i, err
 }
 
