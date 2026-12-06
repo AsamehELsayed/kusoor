@@ -425,11 +425,21 @@
           },
           {
             "id": "outbox-4",
-            "name": "created_at",
+            "name": "next_attempt_at",
             "isKey": false
           },
           {
             "id": "outbox-5",
+            "name": "last_error",
+            "isKey": false
+          },
+          {
+            "id": "outbox-6",
+            "name": "needs_attention",
+            "isKey": false
+          },
+          {
+            "id": "outbox-7",
             "name": "published_at",
             "isKey": false
           }

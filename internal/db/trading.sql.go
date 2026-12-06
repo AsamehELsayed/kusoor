@@ -46,15 +46,6 @@ func (q *Queries) BatchOrders(ctx context.Context, batchID *int64) ([]Order, err
 	return items, nil
 }
 
-const bumpAttempts = `-- name: BumpAttempts :exec
-UPDATE outbox SET attempts = attempts + 1 WHERE id = $1
-`
-
-func (q *Queries) BumpAttempts(ctx context.Context, id int64) error {
-	_, err := q.db.Exec(ctx, bumpAttempts, id)
-	return err
-}
-
 const claimOpenOrders = `-- name: ClaimOpenOrders :many
 SELECT id, user_id, client_order_id, side, ticker, amount, qty, status, batch_id, filled_units, cash, created_at FROM orders
 WHERE ticker = $1 AND status = 'open'
@@ -97,8 +88,8 @@ func (q *Queries) ClaimOpenOrders(ctx context.Context, ticker string) ([]Order, 
 }
 
 const claimOutbox = `-- name: ClaimOutbox :many
-SELECT id, topic, payload, attempts, created_at, published_at FROM outbox
-WHERE published_at IS NULL
+SELECT id, topic, payload, attempts, created_at, published_at, next_attempt_at, last_error, needs_attention FROM outbox
+WHERE published_at IS NULL AND next_attempt_at <= now()
 ORDER BY id
 LIMIT $1
 FOR UPDATE SKIP LOCKED
@@ -120,6 +111,9 @@ func (q *Queries) ClaimOutbox(ctx context.Context, limit int32) ([]Outbox, error
 			&i.Attempts,
 			&i.CreatedAt,
 			&i.PublishedAt,
+			&i.NextAttemptAt,
+			&i.LastError,
+			&i.NeedsAttention,
 		); err != nil {
 			return nil, err
 		}
@@ -207,6 +201,24 @@ func (q *Queries) GetBrokerOrderByBatch(ctx context.Context, batchID int64) (Bro
 		&i.Side,
 		&i.WholeShares,
 		&i.Status,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
+const getExecution = `-- name: GetExecution :one
+SELECT id, broker_order_id, broker_exec_id, units, cost, created_at FROM executions WHERE broker_exec_id = $1
+`
+
+func (q *Queries) GetExecution(ctx context.Context, brokerExecID string) (Execution, error) {
+	row := q.db.QueryRow(ctx, getExecution, brokerExecID)
+	var i Execution
+	err := row.Scan(
+		&i.ID,
+		&i.BrokerOrderID,
+		&i.BrokerExecID,
+		&i.Units,
+		&i.Cost,
 		&i.CreatedAt,
 	)
 	return i, err
@@ -438,6 +450,34 @@ func (q *Queries) MarkPublished(ctx context.Context, id int64) error {
 	return err
 }
 
+const recordOutboxFailure = `-- name: RecordOutboxFailure :exec
+UPDATE outbox
+SET attempts = attempts + 1,
+    last_error = $1,
+    next_attempt_at = now() + make_interval(secs => $2::float8),
+    needs_attention = needs_attention OR attempts + 1 >= $3::int
+WHERE id = $4
+`
+
+type RecordOutboxFailureParams struct {
+	LastError      *string `json:"last_error"`
+	DelaySecs      float64 `json:"delay_secs"`
+	AttentionAfter int32   `json:"attention_after"`
+	ID             int64   `json:"id"`
+}
+
+// A failed try: count it, remember why, and wait before the next one.
+// needs_attention stays set once it is set.
+func (q *Queries) RecordOutboxFailure(ctx context.Context, arg RecordOutboxFailureParams) error {
+	_, err := q.db.Exec(ctx, recordOutboxFailure,
+		arg.LastError,
+		arg.DelaySecs,
+		arg.AttentionAfter,
+		arg.ID,
+	)
+	return err
+}
+
 const setBatchStatus = `-- name: SetBatchStatus :execrows
 UPDATE batches SET status = $1,
        settled_at = CASE WHEN $1 = 'settled' THEN now() ELSE settled_at END
@@ -475,6 +515,40 @@ func (q *Queries) SetBrokerOrderStatus(ctx context.Context, arg SetBrokerOrderSt
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const stuckOutbox = `-- name: StuckOutbox :many
+SELECT id, topic, payload, attempts, created_at, published_at, next_attempt_at, last_error, needs_attention FROM outbox WHERE published_at IS NULL AND needs_attention ORDER BY id
+`
+
+func (q *Queries) StuckOutbox(ctx context.Context) ([]Outbox, error) {
+	rows, err := q.db.Query(ctx, stuckOutbox)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Outbox
+	for rows.Next() {
+		var i Outbox
+		if err := rows.Scan(
+			&i.ID,
+			&i.Topic,
+			&i.Payload,
+			&i.Attempts,
+			&i.CreatedAt,
+			&i.PublishedAt,
+			&i.NextAttemptAt,
+			&i.LastError,
+			&i.NeedsAttention,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const tickersWithOpenOrders = `-- name: TickersWithOpenOrders :many

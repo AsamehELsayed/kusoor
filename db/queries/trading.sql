@@ -68,7 +68,7 @@ INSERT INTO outbox (topic, payload) VALUES ($1, $2);
 
 -- name: ClaimOutbox :many
 SELECT * FROM outbox
-WHERE published_at IS NULL
+WHERE published_at IS NULL AND next_attempt_at <= now()
 ORDER BY id
 LIMIT $1
 FOR UPDATE SKIP LOCKED;
@@ -76,5 +76,18 @@ FOR UPDATE SKIP LOCKED;
 -- name: MarkPublished :exec
 UPDATE outbox SET published_at = now() WHERE id = $1;
 
--- name: BumpAttempts :exec
-UPDATE outbox SET attempts = attempts + 1 WHERE id = $1;
+-- A failed try: count it, remember why, and wait before the next one.
+-- needs_attention stays set once it is set.
+-- name: RecordOutboxFailure :exec
+UPDATE outbox
+SET attempts = attempts + 1,
+    last_error = sqlc.arg(last_error),
+    next_attempt_at = now() + make_interval(secs => sqlc.arg(delay_secs)::float8),
+    needs_attention = needs_attention OR attempts + 1 >= sqlc.arg(attention_after)::int
+WHERE id = sqlc.arg(id);
+
+-- name: StuckOutbox :many
+SELECT * FROM outbox WHERE published_at IS NULL AND needs_attention ORDER BY id;
+
+-- name: GetExecution :one
+SELECT * FROM executions WHERE broker_exec_id = $1;

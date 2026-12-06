@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"regexp"
 	"strconv"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -26,6 +27,10 @@ type App struct {
 	// MarginBps is the safety margin for estimating buyers, in basis points
 	// (100 = 1%). A batch stores the margin it was planned with.
 	MarginBps int64
+	// BrokerTimeout is how long one call to the broker may take (default 5s).
+	BrokerTimeout time.Duration
+	// Backoff is the wait after the n-th failed send (default DefaultBackoff).
+	Backoff func(n int) time.Duration
 	// Prices gives the reference price in piastres per share for planning.
 	Prices func(ticker string) (int64, error)
 }
@@ -285,57 +290,144 @@ func (a *App) Relay(ctx context.Context, maxAttempts int) (sent int, err error) 
 	return sent, nil
 }
 
-// relayOne handles the oldest pending message. It reports false when there is
-// nothing left to send.
+// relayOne handles the oldest message that is due. It reports false when
+// nothing is due.
+//
+// The work runs in a savepoint inside the claiming transaction. If anything
+// goes wrong the savepoint is rolled back, and the failure (a try counted, the
+// reason, the time of the next try) is written in the same transaction that
+// holds the row lock. So no other relay can pick the message up between the
+// failure and its record, and the messages behind it carry on.
 func (a *App) relayOne(ctx context.Context) (bool, error) {
-	var did bool
-	var failedID int64
+	var claimed bool
 	err := a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
 		msgs, err := q.ClaimOutbox(ctx, 1)
 		if err != nil || len(msgs) == 0 {
 			return err
 		}
+		claimed = true
 		m := msgs[0]
-		var msg brokerMsg
-		if err := json.Unmarshal(m.Payload, &msg); err != nil {
-			return err
-		}
-		rep, err := a.Broker.Submit(ctx, broker.Order{ClientID: strconv.FormatInt(msg.BrokerOrderID, 10), Ticker: msg.Ticker, Side: msg.Side, Shares: msg.Shares})
-		if err != nil {
-			// Keep the message for the next run. The attempt is counted after
-			// this transaction rolls back and releases the row lock.
-			failedID = m.ID
-			return errSkip
-		}
-		for _, e := range rep.Execs {
-			if _, err := q.InsertExecution(ctx, db.InsertExecutionParams{BrokerOrderID: msg.BrokerOrderID, BrokerExecID: e.ID, Units: e.Units, Cost: e.Cost}); err != nil {
-				return err
-			}
-		}
-		newStatus := "done"
-		if rep.Rejected {
-			newStatus = "rejected"
-		}
-		if n, err := q.SetBrokerOrderStatus(ctx, db.SetBrokerOrderStatusParams{ID: msg.BrokerOrderID, OldStatus: "pending", NewStatus: newStatus}); err != nil || n != 1 {
-			return fmt.Errorf("broker order %d not pending (%d rows): %v", msg.BrokerOrderID, n, err)
-		}
-		if err := q.MarkPublished(ctx, m.ID); err != nil {
-			return err
-		}
-		b, err := q.GetBatchForUpdate(ctx, msg.BatchID)
+		sub, err := tx.Begin(ctx)
 		if err != nil {
 			return err
 		}
-		did = true
-		return a.settle(ctx, tx, q, b, &msg)
+		werr := a.sendAndSettle(ctx, sub, db.New(sub), m)
+		if werr == nil {
+			return sub.Commit(ctx)
+		}
+		_ = sub.Rollback(ctx)
+		if ctx.Err() != nil {
+			return ctx.Err() // shutting down: not the message's fault
+		}
+		text := werr.Error()
+		if len(text) > 500 {
+			text = text[:500]
+		}
+		return q.RecordOutboxFailure(ctx, db.RecordOutboxFailureParams{
+			ID: m.ID, LastError: &text, DelaySecs: a.backoff(int(m.Attempts) + 1).Seconds(), AttentionAfter: AttentionAfter})
 	})
-	if errors.Is(err, errSkip) {
-		return true, db.New(a.Pool).BumpAttempts(ctx, failedID)
-	}
-	return did, err
+	return claimed, err
 }
 
-var errSkip = errors.New("skip")
+// sendAndSettle sends one message to the broker and settles its batch.
+func (a *App) sendAndSettle(ctx context.Context, tx pgx.Tx, q *db.Queries, m db.Outbox) error {
+	var msg brokerMsg
+	if err := json.Unmarshal(m.Payload, &msg); err != nil {
+		return fmt.Errorf("unreadable message: %w", err)
+	}
+	callCtx, cancel := context.WithTimeout(ctx, a.brokerTimeout())
+	rep, err := a.Broker.Submit(callCtx, broker.Order{ClientID: strconv.FormatInt(msg.BrokerOrderID, 10), Ticker: msg.Ticker, Side: msg.Side, Shares: msg.Shares})
+	cancel()
+	if err != nil {
+		if broker.IsTransient(err) {
+			return fmt.Errorf("broker call: %w", err)
+		}
+		// The broker refused for good: settle the batch as rejected, so
+		// customers get their reservations back.
+		rep = broker.Report{Rejected: true}
+	}
+	for _, e := range rep.Execs {
+		if err := a.recordExecution(ctx, q, msg.BrokerOrderID, e); err != nil {
+			return err
+		}
+	}
+	newStatus := "done"
+	if rep.Rejected {
+		newStatus = "rejected"
+	}
+	if n, err := q.SetBrokerOrderStatus(ctx, db.SetBrokerOrderStatusParams{ID: msg.BrokerOrderID, OldStatus: "pending", NewStatus: newStatus}); err != nil || n != 1 {
+		return fmt.Errorf("broker order %d not pending (%d rows): %v", msg.BrokerOrderID, n, err)
+	}
+	if err := q.MarkPublished(ctx, m.ID); err != nil {
+		return err
+	}
+	b, err := q.GetBatchForUpdate(ctx, msg.BatchID)
+	if err != nil {
+		return err
+	}
+	if err := a.settle(ctx, tx, q, b, &msg); err != nil {
+		return fmt.Errorf("settle batch %d: %w", b.ID, err)
+	}
+	return nil
+}
+
+// ErrExecutionMismatch: the broker reused an execution id for different data.
+var ErrExecutionMismatch = errors.New("app: execution id reused with different data")
+
+// recordExecution stores one execution report. The same report twice is
+// ignored. The same id with different data is a broker bug and an error.
+func (a *App) recordExecution(ctx context.Context, q *db.Queries, brokerOrderID int64, e broker.Exec) error {
+	n, err := q.InsertExecution(ctx, db.InsertExecutionParams{BrokerOrderID: brokerOrderID, BrokerExecID: e.ID, Units: e.Units, Cost: e.Cost})
+	if err != nil {
+		return fmt.Errorf("record execution %s: %w", e.ID, err)
+	}
+	if n == 1 {
+		return nil
+	}
+	old, err := q.GetExecution(ctx, e.ID)
+	if err != nil {
+		return fmt.Errorf("read execution %s: %w", e.ID, err)
+	}
+	if old.BrokerOrderID != brokerOrderID || old.Units != e.Units || old.Cost != e.Cost {
+		return fmt.Errorf("%w: execution %s", ErrExecutionMismatch, e.ID)
+	}
+	return nil
+}
+
+// AttentionAfter is how many failed tries mark a message for a person. The
+// message is not dropped: a timeout can mean the broker did execute.
+const AttentionAfter = 10
+
+// DefaultBackoff is the wait after the n-th failed try: 1s, 2s, 4s ... up to 5 minutes.
+func DefaultBackoff(n int) time.Duration {
+	const limit = 5 * time.Minute
+	if n <= 1 {
+		return time.Second
+	}
+	if n > 10 {
+		return limit
+	}
+	return min(time.Second<<(n-1), limit)
+}
+
+func (a *App) backoff(n int) time.Duration {
+	if a.Backoff != nil {
+		return a.Backoff(n)
+	}
+	return DefaultBackoff(n)
+}
+
+func (a *App) brokerTimeout() time.Duration {
+	if a.BrokerTimeout > 0 {
+		return a.BrokerTimeout
+	}
+	return 5 * time.Second
+}
+
+// Stuck lists messages that failed AttentionAfter times and are still waiting.
+func (a *App) Stuck(ctx context.Context) ([]db.Outbox, error) {
+	return db.New(a.Pool).StuckOutbox(ctx)
+}
 
 // settle prices the batch and posts one ledger entry that moves everything.
 func (a *App) settle(ctx context.Context, tx pgx.Tx, q *db.Queries, b db.Batch, msg *brokerMsg) error {

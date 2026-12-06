@@ -8,6 +8,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"kusoor/internal/broker"
 	"kusoor/internal/db"
@@ -25,7 +26,7 @@ func setup(t *testing.T, faults broker.Faults, seed uint64) (*App, *broker.Fake)
 	t.Helper()
 	pool := testdb.Pool(t)
 	fake := broker.NewFake(seed, faults, map[string]int64{"COMI": 8015, "FWRY": 1250})
-	a := &App{Pool: pool, Broker: fake, Prices: fake.Price}
+	a := &App{Pool: pool, Broker: fake, Prices: fake.Price, Backoff: func(int) time.Duration { return 0 }}
 	return a, fake
 }
 
@@ -195,8 +196,9 @@ func TestTwoWorkersNeverShareAnOrder(t *testing.T) {
 func TestChaos(t *testing.T) {
 	for _, seed := range []uint64{1, 2, 3} {
 		t.Run(fmt.Sprint("seed", seed), func(t *testing.T) {
-			faults := broker.Faults{Reject: 0.1, Partial: 0.3, Timeout: 0.2, Duplicate: 0.3, MultiFill: 0.3}
+			faults := broker.Faults{Reject: 0.1, Partial: 0.3, Timeout: 0.2, Duplicate: 0.3, MultiFill: 0.3, Down: 0.15, Hang: 0.05}
 			a, f := setup(t, faults, seed)
+			a.BrokerTimeout = 20 * time.Millisecond
 			ctx := context.Background()
 			rng := rand.New(rand.NewPCG(seed, 99))
 			if err := a.FundHouse(ctx, 50_000_000, "h"); err != nil {

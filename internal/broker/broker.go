@@ -41,6 +41,19 @@ type Broker interface {
 // ErrTimeout simulates a lost answer: the broker did the work but we never heard.
 var ErrTimeout = errors.New("broker: timeout")
 
+// ErrUnavailable: the broker could not be reached and did nothing.
+var ErrUnavailable = errors.New("broker: unavailable")
+
+// ErrPermanent: the broker refuses this order for good (unknown ticker, bad
+// size). Sending it again can never work.
+var ErrPermanent = errors.New("broker: order refused for good")
+
+// IsTransient reports whether sending the same order again may work. Only
+// ErrPermanent says no. Anything else, even an error we do not recognise,
+// counts as transient: the broker may have executed, so giving up and
+// returning the customers' money could leave us holding shares nobody paid for.
+func IsTransient(err error) bool { return !errors.Is(err, ErrPermanent) }
+
 // Faults are probabilities between 0 and 1.
 type Faults struct {
 	Reject    float64 // refuse the whole order
@@ -48,6 +61,8 @@ type Faults struct {
 	Timeout   float64 // execute, then lose the answer
 	Duplicate float64 // send an execution report twice
 	MultiFill float64 // split the fill into two executions at different prices
+	Down      float64 // unreachable: nothing executes, the caller gets ErrUnavailable
+	Hang      float64 // never answers: Submit waits until the caller's context ends
 }
 
 // Fake is an in-memory broker. The same seed and the same call order give the
@@ -70,6 +85,14 @@ func NewFake(seed uint64, faults Faults, prices map[string]int64) *Fake {
 		done:      map[string]Report{},
 		positions: map[string]int64{},
 	}
+}
+
+// SetFaults changes the fault probabilities, for example to let a broker
+// "recover" in the middle of a test.
+func (f *Fake) SetFaults(faults Faults) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.faults = faults
 }
 
 // Deposit records cash a customer sent to the broker on our behalf.
@@ -95,16 +118,32 @@ func (f *Fake) SetPrice(ticker string, piastres int64) {
 
 func (f *Fake) chance(p float64) bool { return p > 0 && f.rng.Float64() < p }
 
-func (f *Fake) Submit(_ context.Context, o Order) (Report, error) {
+func (f *Fake) Submit(ctx context.Context, o Order) (Report, error) {
 	f.mu.Lock()
-	defer f.mu.Unlock()
-
-	if r, ok := f.done[o.ClientID]; ok {
-		return r, nil // a retry gets the original answer, nothing executes twice
+	r, err, wait := f.submit(o)
+	f.mu.Unlock()
+	if wait {
+		// A hung broker: wait for the caller to give up, holding no lock.
+		<-ctx.Done()
+		return Report{}, ctx.Err()
 	}
+	return r, err
+}
+
+// submit runs with f.mu held. wait=true means the broker hangs.
+func (f *Fake) submit(o Order) (_ Report, _ error, wait bool) {
 	price, ok := f.prices[o.Ticker]
 	if !ok || o.Shares <= 0 {
-		return Report{}, fmt.Errorf("broker: bad order %+v", o)
+		return Report{}, fmt.Errorf("%w: %+v", ErrPermanent, o), false
+	}
+	if f.chance(f.faults.Down) {
+		return Report{}, ErrUnavailable, false
+	}
+	if f.chance(f.faults.Hang) {
+		return Report{}, nil, true
+	}
+	if r, ok := f.done[o.ClientID]; ok {
+		return r, nil, false // a retry gets the original answer, nothing executes twice
 	}
 
 	var r Report
@@ -140,9 +179,9 @@ func (f *Fake) Submit(_ context.Context, o Order) (Report, error) {
 	}
 	f.done[o.ClientID] = r
 	if f.chance(f.faults.Timeout) {
-		return Report{}, ErrTimeout
+		return Report{}, ErrTimeout, false
 	}
-	return r, nil
+	return r, nil, false
 }
 
 func (f *Fake) Positions(context.Context) (map[string]int64, error) {

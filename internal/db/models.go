@@ -87,12 +87,15 @@ type Order struct {
 }
 
 type Outbox struct {
-	ID          int64              `json:"id"`
-	Topic       string             `json:"topic"`
-	Payload     []byte             `json:"payload"`
-	Attempts    int32              `json:"attempts"`
-	CreatedAt   pgtype.Timestamptz `json:"created_at"`
-	PublishedAt pgtype.Timestamptz `json:"published_at"`
+	ID             int64              `json:"id"`
+	Topic          string             `json:"topic"`
+	Payload        []byte             `json:"payload"`
+	Attempts       int32              `json:"attempts"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	PublishedAt    pgtype.Timestamptz `json:"published_at"`
+	NextAttemptAt  pgtype.Timestamptz `json:"next_attempt_at"`
+	LastError      *string            `json:"last_error"`
+	NeedsAttention bool               `json:"needs_attention"`
 }
 
 type Reconciliation struct {
