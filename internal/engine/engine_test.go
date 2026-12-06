@@ -103,7 +103,8 @@ func genBatch(t *rapid.T) ([]BuyOrder, []SellOrder, Price, int64) {
 func TestSettleConservesEverything(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
 		buys, sells, ref, house := genBatch(t)
-		plan, err := PlanBatch(buys, sells, ref, house)
+		margin := rapid.Int64Range(0, 300).Draw(t, "margin")
+		plan, err := PlanBatch(buys, sells, ref, house, margin)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -163,7 +164,7 @@ func TestSettleConservesEverything(t *testing.T) {
 func TestHouseKeepsOnlyAFractionWithoutDrift(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
 		buys, sells, ref, house := genBatch(t)
-		plan, _ := PlanBatch(buys, sells, ref, house)
+		plan, _ := PlanBatch(buys, sells, ref, house, 0)
 		fill := Fill{Units: plan.BrokerShares * UnitsPerShare, Cost: plan.BrokerShares * ref.Cost}
 		s, err := Settle(buys, sells, plan, fill, ref, house)
 		if err != nil {

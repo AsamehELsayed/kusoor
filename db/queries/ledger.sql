@@ -79,3 +79,6 @@ SELECT l.account_id, l.asset, l.amount
 FROM journal_lines l JOIN journal_entries e ON e.id = l.entry_id
 WHERE e.idempotency_key = $1
 ORDER BY l.id;
+
+-- name: AccountAsset :one
+SELECT asset FROM accounts WHERE id = $1;

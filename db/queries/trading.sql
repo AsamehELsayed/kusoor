@@ -21,8 +21,8 @@ ORDER BY id
 FOR UPDATE SKIP LOCKED;
 
 -- name: InsertBatch :one
-INSERT INTO batches (ticker, ref_price, buy_units, sell_units, status)
-VALUES ($1, $2, $3, $4, $5)
+INSERT INTO batches (ticker, ref_price, buy_units, sell_units, status, margin_bps)
+VALUES ($1, $2, $3, $4, $5, $6)
 RETURNING *;
 
 -- name: GetBatchForUpdate :one

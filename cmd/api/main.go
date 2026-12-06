@@ -36,7 +36,7 @@ func main() {
 
 	fake := broker.NewFake(42, broker.Faults{Partial: 0.1, Timeout: 0.05, Duplicate: 0.1},
 		map[string]int64{"COMI": 8015, "FWRY": 1250, "TMGH": 6230})
-	a := &app.App{Pool: pool, Broker: fake, Prices: fake.Price}
+	a := &app.App{Pool: pool, Broker: fake, Prices: fake.Price, MarginBps: 100}
 	if err := a.FundHouse(ctx, 100_000_00, "initial"); err != nil {
 		log.Fatal(err)
 	}

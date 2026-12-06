@@ -23,6 +23,9 @@ import (
 type App struct {
 	Pool   *pgxpool.Pool
 	Broker broker.Broker
+	// MarginBps is the safety margin for estimating buyers, in basis points
+	// (100 = 1%). A batch stores the margin it was planned with.
+	MarginBps int64
 	// Prices gives the reference price in piastres per share for planning.
 	Prices func(ticker string) (int64, error)
 }
@@ -210,7 +213,7 @@ func (a *App) runBatch(ctx context.Context, ticker string) (int64, error) {
 		if err != nil {
 			return err
 		}
-		plan, err := engine.PlanBatch(buys, sells, engine.PerShare(ref), houseUnits)
+		plan, err := engine.PlanBatch(buys, sells, engine.PerShare(ref), houseUnits, a.MarginBps)
 		if err != nil {
 			return err
 		}
@@ -218,7 +221,7 @@ func (a *App) runBatch(ctx context.Context, ticker string) (int64, error) {
 		if plan.BrokerShares == 0 {
 			status = "open" // settled right below, nothing goes to the broker
 		}
-		b, err := q.InsertBatch(ctx, db.InsertBatchParams{Ticker: ticker, RefPrice: ref, BuyUnits: plan.BuyUnits, SellUnits: plan.SellUnits, Status: status})
+		b, err := q.InsertBatch(ctx, db.InsertBatchParams{Ticker: ticker, RefPrice: ref, BuyUnits: plan.BuyUnits, SellUnits: plan.SellUnits, Status: status, MarginBps: a.MarginBps})
 		if err != nil {
 			return err
 		}
@@ -347,7 +350,7 @@ func (a *App) settle(ctx context.Context, tx pgx.Tx, q *db.Queries, b db.Batch, 
 	}
 	ref := engine.PerShare(b.RefPrice)
 	// Re-plan from the stored inputs: the plan is a pure function of them.
-	plan, err := engine.PlanBatch(buys, sells, ref, houseUnits)
+	plan, err := engine.PlanBatch(buys, sells, ref, houseUnits, b.MarginBps)
 	if err != nil {
 		return err
 	}

@@ -33,6 +33,7 @@ type Batch struct {
 	SellUnits int64              `json:"sell_units"`
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 	SettledAt pgtype.Timestamptz `json:"settled_at"`
+	MarginBps int64              `json:"margin_bps"`
 }
 
 type BrokerOrder struct {

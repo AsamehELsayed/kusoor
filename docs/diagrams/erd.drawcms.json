@@ -284,16 +284,21 @@
           },
           {
             "id": "batches-4",
-            "name": "buy_units",
+            "name": "margin_bps",
             "isKey": false
           },
           {
             "id": "batches-5",
-            "name": "sell_units",
+            "name": "buy_units",
             "isKey": false
           },
           {
             "id": "batches-6",
+            "name": "sell_units",
+            "isKey": false
+          },
+          {
+            "id": "batches-7",
             "name": "settled_at",
             "isKey": false
           }

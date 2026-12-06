@@ -9,6 +9,17 @@ import (
 	"context"
 )
 
+const accountAsset = `-- name: AccountAsset :one
+SELECT asset FROM accounts WHERE id = $1
+`
+
+func (q *Queries) AccountAsset(ctx context.Context, id int64) (string, error) {
+	row := q.db.QueryRow(ctx, accountAsset, id)
+	var asset string
+	err := row.Scan(&asset)
+	return asset, err
+}
+
 const accountLineSum = `-- name: AccountLineSum :one
 SELECT COALESCE(sum(amount), 0)::bigint FROM journal_lines WHERE account_id = $1
 `

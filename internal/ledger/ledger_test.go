@@ -586,3 +586,24 @@ func TestDriftCheckSeesMissingAndChangedBalances(t *testing.T) {
 		t.Fatalf("missing balance: drifted = %v (%v), want [%d]", bad, err, u)
 	}
 }
+
+// M4 review gap: a line that moves nothing is not stored in the journal, so
+// the database never checks its asset. Post must refuse it, otherwise a typo
+// in the asset of a zero line would spend a reservation of the wrong asset.
+func TestZeroAmountLineWithWrongAssetIsRefused(t *testing.T) {
+	e := newEnv(t)
+	b, u, v := e.broker(t), e.user(t, 1), e.user(t, 2)
+	e.fund(t, b, u, 1000, "f1")
+	entry := transfer("t1", u, v, 100)
+	entry.Lines = append(entry.Lines, ledger.Line{AccountID: v, Asset: "COMI", Amount: 0})
+	if _, err := e.post(entry); !errors.Is(err, ledger.ErrInvalid) {
+		t.Fatalf("got %v, want ErrInvalid", err)
+	}
+	if a, _ := e.bal(t, u); a != 1000 {
+		t.Fatalf("user has %d, want 1000", a)
+	}
+	if e.count(t, "journal_entries") != 1 {
+		t.Fatal("a refused entry left a row in the journal")
+	}
+	e.checkJournal(t)
+}

@@ -120,6 +120,23 @@ func Post(ctx context.Context, tx pgx.Tx, e Entry) (int64, error) {
 	}
 
 	q := db.New(tx)
+	// A line that moves nothing is not stored, so the database never sees its
+	// asset. Check it here against the account.
+	for i, l := range e.Lines {
+		if l.Amount != 0 {
+			continue
+		}
+		asset, err := q.AccountAsset(ctx, l.AccountID)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return 0, fmt.Errorf("%w: line %d uses unknown account %d", ErrInvalid, i, l.AccountID)
+		}
+		if err != nil {
+			return 0, fmt.Errorf("account asset: %w", err)
+		}
+		if asset != l.Asset {
+			return 0, fmt.Errorf("%w: line %d says %s but account %d holds %s", ErrInvalid, i, l.Asset, l.AccountID, asset)
+		}
+	}
 	id, err := q.InsertEntry(ctx, db.InsertEntryParams{Kind: e.Kind, IdempotencyKey: e.Key, BatchID: e.BatchID, ReversesID: e.ReversesID})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return 0, ErrDuplicate

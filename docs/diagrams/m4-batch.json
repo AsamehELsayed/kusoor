@@ -1,0 +1,198 @@
+{
+  "name": "كسور — دورة الدفعة (م٤)",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "open",
+      "label": "طلبات مفتوحة لسهم واحد",
+      "type": "terminator",
+      "position": {
+        "x": 1700,
+        "y": 60
+      }
+    },
+    {
+      "id": "claim",
+      "label": "سحب الطلبات بقفل بيتخطى المقفول",
+      "type": "process",
+      "position": {
+        "x": 1250,
+        "y": 60
+      }
+    },
+    {
+      "id": "plan",
+      "label": "تقدير المشترين بالسعر المرجعي + هامش أمان",
+      "type": "process",
+      "position": {
+        "x": 800,
+        "y": 60
+      }
+    },
+    {
+      "id": "net",
+      "label": "مقاصة المشترين على البايعين ومخزون البيت",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 60
+      }
+    },
+    {
+      "id": "need",
+      "label": "فيه فرق لسهم كامل؟",
+      "type": "decision",
+      "position": {
+        "x": 350,
+        "y": 360
+      }
+    },
+    {
+      "id": "save",
+      "label": "حفظ الدفعة بالهامش والرسالة للسمسار في نفس المعاملة",
+      "type": "process",
+      "position": {
+        "x": 800,
+        "y": 360
+      }
+    },
+    {
+      "id": "fill",
+      "label": "رد السمسار: سعر وكمية فعليين",
+      "type": "process",
+      "position": {
+        "x": 1250,
+        "y": 360
+      }
+    },
+    {
+      "id": "price",
+      "label": "سعر الدفعة = متوسط سعر السمسار",
+      "type": "process",
+      "position": {
+        "x": 1700,
+        "y": 360
+      }
+    },
+    {
+      "id": "alloc",
+      "label": "توزيع الوحدات بأكبر باقي، وتسعير بالتقريب البنكي",
+      "type": "process",
+      "position": {
+        "x": 1700,
+        "y": 640
+      }
+    },
+    {
+      "id": "entry",
+      "label": "قيد واحد فيه كل العملاء والبيت والسمسار",
+      "type": "process",
+      "position": {
+        "x": 1250,
+        "y": 640
+      }
+    },
+    {
+      "id": "done",
+      "label": "تغيير حالة الطلبات بشرط",
+      "type": "terminator",
+      "position": {
+        "x": 800,
+        "y": 640
+      }
+    },
+    {
+      "id": "direct",
+      "label": "من غير سمسار: تسوية بالسعر المرجعي في نفس المعاملة",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 640
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "open",
+      "target": "claim"
+    },
+    {
+      "source": "claim",
+      "target": "plan"
+    },
+    {
+      "source": "plan",
+      "target": "net"
+    },
+    {
+      "source": "net",
+      "target": "need"
+    },
+    {
+      "source": "need",
+      "target": "save",
+      "label": "أيوه"
+    },
+    {
+      "source": "need",
+      "target": "direct",
+      "label": "لا"
+    },
+    {
+      "source": "save",
+      "target": "fill"
+    },
+    {
+      "source": "fill",
+      "target": "price"
+    },
+    {
+      "source": "price",
+      "target": "alloc"
+    },
+    {
+      "source": "alloc",
+      "target": "entry"
+    },
+    {
+      "source": "entry",
+      "target": "done"
+    },
+    {
+      "source": "direct",
+      "target": "alloc"
+    }
+  ],
+  "beats": [
+    {
+      "title": "التخطيط",
+      "description": "الدفعة بتسحب الطلبات المفتوحة وتقدّر المشترين بسعر أعلى بنسبة الهامش، علشان البيت مايشيلش أسهم زيادة لو السمسار نفذ بسعر أعلى.",
+      "nodeIds": [
+        "open",
+        "claim",
+        "plan",
+        "net"
+      ]
+    },
+    {
+      "title": "السمسار",
+      "description": "لو الفرق أقل من سهم كامل مفيش حاجة بتروح للسمسار. لو أكتر، الرسالة بتتكتب مع الدفعة في معاملة واحدة، والسعر الفعلي هو متوسط تنفيذ السمسار.",
+      "nodeIds": [
+        "need",
+        "save",
+        "fill",
+        "price",
+        "direct"
+      ]
+    },
+    {
+      "title": "التسوية",
+      "description": "كل الطلبات بتتسعّر بنفس السعر، والفلوس والأسهم بتتحرك في قيد واحد، والباقي بعد التقريب بيروح للبيت.",
+      "nodeIds": [
+        "alloc",
+        "entry",
+        "done"
+      ]
+    }
+  ]
+}

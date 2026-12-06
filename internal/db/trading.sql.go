@@ -174,7 +174,7 @@ func (q *Queries) FinishOrder(ctx context.Context, arg FinishOrderParams) (int64
 }
 
 const getBatchForUpdate = `-- name: GetBatchForUpdate :one
-SELECT id, ticker, status, ref_price, buy_units, sell_units, created_at, settled_at FROM batches WHERE id = $1 FOR UPDATE
+SELECT id, ticker, status, ref_price, buy_units, sell_units, created_at, settled_at, margin_bps FROM batches WHERE id = $1 FOR UPDATE
 `
 
 func (q *Queries) GetBatchForUpdate(ctx context.Context, id int64) (Batch, error) {
@@ -189,6 +189,7 @@ func (q *Queries) GetBatchForUpdate(ctx context.Context, id int64) (Batch, error
 		&i.SellUnits,
 		&i.CreatedAt,
 		&i.SettledAt,
+		&i.MarginBps,
 	)
 	return i, err
 }
@@ -265,9 +266,9 @@ func (q *Queries) GetOrderByClientID(ctx context.Context, arg GetOrderByClientID
 }
 
 const insertBatch = `-- name: InsertBatch :one
-INSERT INTO batches (ticker, ref_price, buy_units, sell_units, status)
-VALUES ($1, $2, $3, $4, $5)
-RETURNING id, ticker, status, ref_price, buy_units, sell_units, created_at, settled_at
+INSERT INTO batches (ticker, ref_price, buy_units, sell_units, status, margin_bps)
+VALUES ($1, $2, $3, $4, $5, $6)
+RETURNING id, ticker, status, ref_price, buy_units, sell_units, created_at, settled_at, margin_bps
 `
 
 type InsertBatchParams struct {
@@ -276,6 +277,7 @@ type InsertBatchParams struct {
 	BuyUnits  int64  `json:"buy_units"`
 	SellUnits int64  `json:"sell_units"`
 	Status    string `json:"status"`
+	MarginBps int64  `json:"margin_bps"`
 }
 
 func (q *Queries) InsertBatch(ctx context.Context, arg InsertBatchParams) (Batch, error) {
@@ -285,6 +287,7 @@ func (q *Queries) InsertBatch(ctx context.Context, arg InsertBatchParams) (Batch
 		arg.BuyUnits,
 		arg.SellUnits,
 		arg.Status,
+		arg.MarginBps,
 	)
 	var i Batch
 	err := row.Scan(
@@ -296,6 +299,7 @@ func (q *Queries) InsertBatch(ctx context.Context, arg InsertBatchParams) (Batch
 		&i.SellUnits,
 		&i.CreatedAt,
 		&i.SettledAt,
+		&i.MarginBps,
 	)
 	return i, err
 }
