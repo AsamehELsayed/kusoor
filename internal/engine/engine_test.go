@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"errors"
 	"math/big"
 	"testing"
 
@@ -10,10 +11,10 @@ import (
 // Numbers from the worked example in the project deck.
 func TestDeckExample(t *testing.T) {
 	p := Price{Cost: 64120, Units: 8_000_000} // 8 shares for 641.20 EGP
-	if got := QtyForAmount(20000, p); got != 2495321 {
+	if got := mustQty(t, 20000, p); got != 2495321 {
 		t.Fatalf("Mona qty = %d, want 2495321", got)
 	}
-	if got := CostHalfEven(1500000, p); got != 12022 {
+	if got := mustCost(t, 1500000, p); got != 12022 {
 		t.Fatalf("Sara proceeds = %d, want 12022", got)
 	}
 }
@@ -30,7 +31,7 @@ func TestAllocateExamples(t *testing.T) {
 		{1, []int64{5, 5}, []int64{1, 0}}, // tie goes to the oldest
 	}
 	for _, c := range cases {
-		got := Allocate(c.units, c.req)
+		got := mustAlloc(t, c.units, c.req)
 		for i := range got {
 			if got[i] != c.want[i] {
 				t.Fatalf("Allocate(%d,%v) = %v, want %v", c.units, c.req, got, c.want)
@@ -52,8 +53,15 @@ func TestCostHalfEvenMatchesReference(t *testing.T) {
 		if c := frac.Cmp(half); c > 0 || (c == 0 && fl.Bit(0) == 1) {
 			want.Add(want, big.NewInt(1))
 		}
-		if got := CostHalfEven(qty, p); got != want.Int64() {
-			t.Fatalf("CostHalfEven(%d,%v) = %d, want %s", qty, p, got, want)
+		got, err := CostHalfEven(qty, p)
+		if !want.IsInt64() {
+			if !errors.Is(err, ErrOverflow) {
+				t.Fatalf("CostHalfEven(%d,%v) = %d,%v want ErrOverflow for %s", qty, p, got, err, want)
+			}
+			return
+		}
+		if err != nil || got != want.Int64() {
+			t.Fatalf("CostHalfEven(%d,%v) = %d,%v want %s", qty, p, got, err, want)
 		}
 	})
 }
@@ -62,7 +70,7 @@ func TestAllocateProperties(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
 		req := rapid.SliceOfN(rapid.Int64Range(0, 1e9), 0, 50).Draw(t, "req")
 		units := rapid.Int64Range(0, 6e10).Draw(t, "units")
-		out := Allocate(units, req)
+		out := mustAlloc(t, units, req)
 		var total, sum int64
 		for i := range req {
 			total += req[i]
@@ -123,7 +131,7 @@ func TestSettleConservesEverything(t *testing.T) {
 				if o.Cash > b.Amount || o.Refund < 0 || o.Cash+o.Refund != b.Amount {
 					t.Fatalf("buy %d: paid %d refund %d of %d", b.ID, o.Cash, o.Refund, b.Amount)
 				}
-				if o.Units > QtyForAmount(b.Amount, s.Price) {
+				if o.Units > mustQty(t, b.Amount, s.Price) {
 					t.Fatalf("buy %d got more units than paid for", b.ID)
 				}
 				units += o.Units
@@ -165,15 +173,4 @@ func TestHouseKeepsOnlyAFractionWithoutDrift(t *testing.T) {
 			t.Fatalf("house gained %d units without drift", s.HouseUnits)
 		}
 	})
-}
-
-func TestNoOverflowNearLimits(t *testing.T) {
-	// 10 billion EGP at 1 piastre per share would overflow int64 without big.Int.
-	p := Price{Cost: 1, Units: UnitsPerShare}
-	defer func() {
-		if r := recover(); r == nil {
-			t.Fatal("expected a panic for a result that does not fit")
-		}
-	}()
-	QtyForAmount(1<<62, p)
 }

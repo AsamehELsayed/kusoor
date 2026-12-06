@@ -1,0 +1,138 @@
+{
+  "name": "كسور — خطوات حساب الدفعة (م١)",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "طلبات الدفعة والسعر",
+      "type": "terminator",
+      "position": {
+        "x": 1700,
+        "y": 60
+      }
+    },
+    {
+      "id": "check",
+      "label": "السعر والمدخلات سليمة؟",
+      "type": "decision",
+      "position": {
+        "x": 1250,
+        "y": 60
+      }
+    },
+    {
+      "id": "err",
+      "label": "خطأ واضح بدل ما البرنامج يقف",
+      "type": "terminator",
+      "position": {
+        "x": 350,
+        "y": 60
+      }
+    },
+    {
+      "id": "qty",
+      "label": "كام وحدة لكل مشتري: تقريب لتحت",
+      "type": "process",
+      "position": {
+        "x": 800,
+        "y": 60
+      }
+    },
+    {
+      "id": "alloc",
+      "label": "المتاح أقل من المطلوب؟ توزيع بأكبر باقي",
+      "type": "decision",
+      "position": {
+        "x": 800,
+        "y": 330
+      }
+    },
+    {
+      "id": "cost",
+      "label": "تكلفة كل طلب: تقريب بنكي",
+      "type": "process",
+      "position": {
+        "x": 1500,
+        "y": 330
+      }
+    },
+    {
+      "id": "refund",
+      "label": "باقي الحجز يرجع للمشتري",
+      "type": "process",
+      "position": {
+        "x": 1900,
+        "y": 330
+      }
+    },
+    {
+      "id": "house",
+      "label": "فرق التقريب لحساب البيت",
+      "type": "process",
+      "position": {
+        "x": 1900,
+        "y": 600
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "check"
+    },
+    {
+      "source": "check",
+      "target": "qty",
+      "label": "سليمة"
+    },
+    {
+      "source": "check",
+      "target": "err",
+      "label": "غلط"
+    },
+    {
+      "source": "qty",
+      "target": "alloc"
+    },
+    {
+      "source": "alloc",
+      "target": "cost"
+    },
+    {
+      "source": "cost",
+      "target": "refund"
+    },
+    {
+      "source": "refund",
+      "target": "house"
+    }
+  ],
+  "beats": [
+    {
+      "title": "الفحص",
+      "description": "أي سعر صفر أو رقم سالب أو تجاوز للحدود بيرجع خطأ.",
+      "nodeIds": [
+        "start",
+        "check",
+        "err"
+      ]
+    },
+    {
+      "title": "الكميات",
+      "description": "كل مشتري بياخد وحدات مبلغه مقربة لتحت، ولو المتاح أقل بنوزع بأكبر باقي.",
+      "nodeIds": [
+        "qty",
+        "alloc"
+      ]
+    },
+    {
+      "title": "الفلوس",
+      "description": "التكلفة بتقريب بنكي، والباقي يرجع للمشتري، وفرق التقريب للبيت.",
+      "nodeIds": [
+        "cost",
+        "refund",
+        "house"
+      ]
+    }
+  ]
+}

@@ -358,10 +358,16 @@ func (a *App) settle(ctx context.Context, tx pgx.Tx, q *db.Queries, b db.Batch, 
 
 	for _, r := range s.Orders {
 		status := "filled"
+		var full int64
+		if r.Side == engine.Buy {
+			if full, err = engine.QtyForAmount(*byID[r.OrderID].Amount, s.Price); err != nil {
+				return err
+			}
+		}
 		switch {
 		case r.Units == 0:
 			status = "unfilled"
-		case (r.Side == engine.Sell && r.Refund > 0) || (r.Side == engine.Buy && r.Units < engine.QtyForAmount(*byID[r.OrderID].Amount, s.Price)):
+		case (r.Side == engine.Sell && r.Refund > 0) || (r.Side == engine.Buy && r.Units < full):
 			status = "partially_filled"
 		}
 		units, cash := r.Units, r.Cash

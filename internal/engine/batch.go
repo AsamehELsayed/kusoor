@@ -42,7 +42,11 @@ func PlanBatch(buys []BuyOrder, sells []SellOrder, ref Price, houseUnits int64) 
 	}
 	var p Plan
 	for _, b := range buys {
-		p.BuyUnits += QtyForAmount(b.Amount, ref)
+		q, err := QtyForAmount(b.Amount, ref)
+		if err != nil {
+			return Plan{}, fmt.Errorf("engine: buy order %d: %w", b.ID, err)
+		}
+		p.BuyUnits += q
 	}
 	for _, s := range sells {
 		p.SellUnits += s.Qty
@@ -113,7 +117,11 @@ func Settle(buys []BuyOrder, sells []SellOrder, plan Plan, fill Fill, ref Price,
 	want := make([]int64, len(buys))
 	var wantTotal int64
 	for i, b := range buys {
-		want[i] = QtyForAmount(b.Amount, price)
+		q, err := QtyForAmount(b.Amount, price)
+		if err != nil {
+			return Settlement{}, fmt.Errorf("engine: buy order %d: %w", b.ID, err)
+		}
+		want[i] = q
 		wantTotal += want[i]
 	}
 	offer := make([]int64, len(sells))
@@ -132,7 +140,10 @@ func Settle(buys []BuyOrder, sells []SellOrder, plan Plan, fill Fill, ref Price,
 		// If the broker's price came in lower than planned, buyers want more
 		// units than planned. They can only get what sellers and the house
 		// can supply after the broker's share.
-		got = Allocate(max(0, offerTotal-fill.Units+houseUnits), want)
+		var err error
+		if got, err = Allocate(max(0, offerTotal-fill.Units+houseUnits), want); err != nil {
+			return Settlement{}, err
+		}
 		var gotSum int64
 		for _, g := range got {
 			gotSum += g
@@ -146,7 +157,9 @@ func Settle(buys []BuyOrder, sells []SellOrder, plan Plan, fill Fill, ref Price,
 		if fill.Units == planned {
 			absorbable += houseTake
 		}
-		sold = Allocate(absorbable, offer)
+		if sold, err = Allocate(absorbable, offer); err != nil {
+			return Settlement{}, err
+		}
 		s.BrokerUnits = -fill.Units
 		s.BrokerCash = fill.Cost
 	default:
@@ -154,7 +167,10 @@ func Settle(buys []BuyOrder, sells []SellOrder, plan Plan, fill Fill, ref Price,
 		// sellers + broker fill + whatever the house can give.
 		sold = offer
 		supply := offerTotal + fill.Units + houseUnits
-		got = Allocate(supply, want)
+		var err error
+		if got, err = Allocate(supply, want); err != nil {
+			return Settlement{}, err
+		}
 		if plan.BrokerSide == Buy {
 			s.BrokerUnits = fill.Units
 			s.BrokerCash = -fill.Cost
@@ -163,13 +179,19 @@ func Settle(buys []BuyOrder, sells []SellOrder, plan Plan, fill Fill, ref Price,
 
 	var gotTotal, soldTotal, buyCash, sellCash int64
 	for i, b := range buys {
-		cost := CostHalfEven(got[i], price)
+		cost, err := CostHalfEven(got[i], price)
+		if err != nil {
+			return Settlement{}, err
+		}
 		s.Orders = append(s.Orders, OrderResult{OrderID: b.ID, Side: Buy, Units: got[i], Cash: cost, Refund: b.Amount - cost})
 		gotTotal += got[i]
 		buyCash += cost
 	}
 	for i, o := range sells {
-		cash := CostHalfEven(sold[i], price)
+		cash, err := CostHalfEven(sold[i], price)
+		if err != nil {
+			return Settlement{}, err
+		}
 		s.Orders = append(s.Orders, OrderResult{OrderID: o.ID, Side: Sell, Units: sold[i], Cash: cash, Refund: o.Qty - sold[i]})
 		soldTotal += sold[i]
 		sellCash += cash
