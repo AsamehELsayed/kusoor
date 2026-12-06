@@ -54,6 +54,15 @@ type Execution struct {
 	CreatedAt     pgtype.Timestamptz `json:"created_at"`
 }
 
+type HaltedAsset struct {
+	ID               int64              `json:"id"`
+	Asset            string             `json:"asset"`
+	ReconciliationID int64              `json:"reconciliation_id"`
+	HaltedAt         pgtype.Timestamptz `json:"halted_at"`
+	ResolvedAt       pgtype.Timestamptz `json:"resolved_at"`
+	Note             *string            `json:"note"`
+}
+
 type JournalEntry struct {
 	ID             int64              `json:"id"`
 	Kind           string             `json:"kind"`
@@ -106,4 +115,5 @@ type Reconciliation struct {
 	BrokerTotal int64              `json:"broker_total"`
 	Diff        int64              `json:"diff"`
 	Status      string             `json:"status"`
+	RunID       int64              `json:"run_id"`
 }

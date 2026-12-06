@@ -40,13 +40,26 @@ WHERE account_id = sqlc.arg(account_id) AND reserved >= sqlc.arg(used);
 -- name: AccountLineSum :one
 SELECT COALESCE(sum(amount), 0)::bigint FROM journal_lines WHERE account_id = $1;
 
--- Holdings we owe to users and the house, per asset.
+-- Holdings we owe to users and the house, per asset, from the journal (the
+-- source of truth), not from the cached balances.
 -- name: OurTotals :many
-SELECT a.asset, COALESCE(sum(b.available + b.reserved), 0)::bigint AS total
-FROM balances b JOIN accounts a ON a.id = b.account_id
+SELECT l.asset, COALESCE(sum(l.amount), 0)::bigint AS total
+FROM journal_lines l JOIN accounts a ON a.id = l.account_id
 WHERE a.owner_type IN ('user', 'house')
-GROUP BY a.asset
-ORDER BY a.asset;
+GROUP BY l.asset
+ORDER BY l.asset;
+
+-- The newest journal entry. If it moved while we read the broker, our totals
+-- and the broker's were not taken at the same moment.
+-- name: JournalWatermark :one
+SELECT COALESCE(max(id), 0)::bigint FROM journal_entries;
+
+-- Tickers with a batch the broker may have executed but we have not settled.
+-- name: InFlightTickers :many
+SELECT DISTINCT ticker FROM batches WHERE status = 'sent' ORDER BY ticker;
+
+-- name: NextReconciliationRun :one
+SELECT nextval('reconciliation_runs')::bigint;
 
 -- Every asset whose journal does not sum to zero (should always be empty).
 -- name: UnbalancedAssets :many
@@ -64,9 +77,43 @@ LEFT JOIN (SELECT account_id, sum(amount) AS s FROM journal_lines GROUP BY accou
 WHERE b.account_id IS NULL
    OR b.available + b.reserved <> COALESCE(l.s, 0);
 
--- name: InsertReconciliation :exec
-INSERT INTO reconciliations (asset, our_total, broker_total, diff, status)
-VALUES ($1, $2, $3, $4, $5);
+-- name: InsertReconciliation :one
+INSERT INTO reconciliations (run_id, asset, our_total, broker_total, diff, status)
+VALUES ($1, $2, $3, $4, $5, $6)
+RETURNING id;
+
+-- name: HaltAsset :execrows
+INSERT INTO halted_assets (asset, reconciliation_id) VALUES ($1, $2)
+ON CONFLICT (asset) WHERE resolved_at IS NULL DO NOTHING;
+
+-- name: ResolveHalt :execrows
+UPDATE halted_assets SET resolved_at = now(), note = sqlc.arg(note)
+WHERE asset = sqlc.arg(asset) AND resolved_at IS NULL;
+
+-- name: OpenHalts :many
+SELECT id, asset, reconciliation_id, halted_at FROM halted_assets WHERE resolved_at IS NULL ORDER BY asset;
+
+-- True when this ticker, or cash (which every batch touches), is halted.
+-- name: IsHalted :one
+SELECT EXISTS (SELECT 1 FROM halted_assets WHERE resolved_at IS NULL AND asset IN (sqlc.arg(ticker)::text, 'EGP'));
+
+-- Settled batches whose broker lines in the settlement entry differ from the
+-- executions we recorded for them (should always be empty).
+-- name: SettlementVsExecutions :many
+SELECT b.id AS batch_id
+FROM batches b
+JOIN broker_orders bo ON bo.batch_id = b.id
+LEFT JOIN journal_entries e ON e.idempotency_key = 'settle:' || b.id
+LEFT JOIN (SELECT l.entry_id, l.asset, l.amount
+           FROM journal_lines l JOIN accounts a ON a.id = l.account_id
+           WHERE a.owner_type = 'broker') l ON l.entry_id = e.id
+LEFT JOIN (SELECT broker_order_id, sum(units) AS units, sum(cost) AS cost
+           FROM executions GROUP BY broker_order_id) x ON x.broker_order_id = bo.id
+WHERE b.status = 'settled'
+GROUP BY b.id, x.units, x.cost
+HAVING abs(COALESCE(sum(l.amount) FILTER (WHERE l.asset = 'EGP'), 0)) <> COALESCE(x.cost, 0)
+    OR abs(COALESCE(sum(l.amount) FILTER (WHERE l.asset = b.ticker), 0)) <> COALESCE(x.units, 0)
+ORDER BY b.id;
 
 -- name: GetEntry :one
 SELECT id, kind, reverses_id FROM journal_entries WHERE id = $1;

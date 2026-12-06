@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -126,14 +127,23 @@ func worker(ctx context.Context, a *app.App, every time.Duration) {
 		if _, err := a.Relay(ctx, 100); err != nil {
 			log.Printf("relay: %v", err)
 		}
-		recs, err := a.Reconcile(ctx)
+		res, err := a.Reconcile(ctx)
 		if err != nil {
 			log.Printf("reconcile: %v", err)
 		}
-		for _, r := range recs {
-			if r.Status != "match" {
-				log.Printf("RECONCILIATION MISMATCH %s: ours %d broker %d", r.Asset, r.OurTotal, r.BrokerTotal)
+		for _, r := range res.Rows {
+			if r.Status == "mismatch" || r.Status == "stale" {
+				log.Printf("RECONCILIATION %s %s: ours %d broker %d", strings.ToUpper(r.Status), r.Asset, r.OurTotal, r.BrokerTotal)
 			}
+		}
+		if stuck, err := a.Stuck(ctx); err == nil && len(stuck) > 0 {
+			log.Printf("STUCK: %d broker messages failed too often; in_flight assets cannot be confirmed until they are sent", len(stuck))
+		}
+		for _, asset := range res.Halted {
+			log.Printf("ASSET HALTED %s: batching stopped until ResolveHalt", asset)
+		}
+		if len(res.Drifted) > 0 || len(res.ExecMismatch) > 0 {
+			log.Printf("INTEGRITY: drifted accounts %v, execution mismatches %v", res.Drifted, res.ExecMismatch)
 		}
 	}
 }

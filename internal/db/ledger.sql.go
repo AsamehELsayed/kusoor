@@ -7,6 +7,8 @@ package db
 
 import (
 	"context"
+
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 const accountAsset = `-- name: AccountAsset :one
@@ -230,6 +232,49 @@ func (q *Queries) GetEntry(ctx context.Context, id int64) (GetEntryRow, error) {
 	return i, err
 }
 
+const haltAsset = `-- name: HaltAsset :execrows
+INSERT INTO halted_assets (asset, reconciliation_id) VALUES ($1, $2)
+ON CONFLICT (asset) WHERE resolved_at IS NULL DO NOTHING
+`
+
+type HaltAssetParams struct {
+	Asset            string `json:"asset"`
+	ReconciliationID int64  `json:"reconciliation_id"`
+}
+
+func (q *Queries) HaltAsset(ctx context.Context, arg HaltAssetParams) (int64, error) {
+	result, err := q.db.Exec(ctx, haltAsset, arg.Asset, arg.ReconciliationID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const inFlightTickers = `-- name: InFlightTickers :many
+SELECT DISTINCT ticker FROM batches WHERE status = 'sent' ORDER BY ticker
+`
+
+// Tickers with a batch the broker may have executed but we have not settled.
+func (q *Queries) InFlightTickers(ctx context.Context) ([]string, error) {
+	rows, err := q.db.Query(ctx, inFlightTickers)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var ticker string
+		if err := rows.Scan(&ticker); err != nil {
+			return nil, err
+		}
+		items = append(items, ticker)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const insertEntry = `-- name: InsertEntry :one
 INSERT INTO journal_entries (kind, idempotency_key, batch_id, reverses_id)
 VALUES ($1, $2, $3, $4)
@@ -277,12 +322,14 @@ func (q *Queries) InsertLine(ctx context.Context, arg InsertLineParams) error {
 	return err
 }
 
-const insertReconciliation = `-- name: InsertReconciliation :exec
-INSERT INTO reconciliations (asset, our_total, broker_total, diff, status)
-VALUES ($1, $2, $3, $4, $5)
+const insertReconciliation = `-- name: InsertReconciliation :one
+INSERT INTO reconciliations (run_id, asset, our_total, broker_total, diff, status)
+VALUES ($1, $2, $3, $4, $5, $6)
+RETURNING id
 `
 
 type InsertReconciliationParams struct {
+	RunID       int64  `json:"run_id"`
 	Asset       string `json:"asset"`
 	OurTotal    int64  `json:"our_total"`
 	BrokerTotal int64  `json:"broker_total"`
@@ -290,23 +337,98 @@ type InsertReconciliationParams struct {
 	Status      string `json:"status"`
 }
 
-func (q *Queries) InsertReconciliation(ctx context.Context, arg InsertReconciliationParams) error {
-	_, err := q.db.Exec(ctx, insertReconciliation,
+func (q *Queries) InsertReconciliation(ctx context.Context, arg InsertReconciliationParams) (int64, error) {
+	row := q.db.QueryRow(ctx, insertReconciliation,
+		arg.RunID,
 		arg.Asset,
 		arg.OurTotal,
 		arg.BrokerTotal,
 		arg.Diff,
 		arg.Status,
 	)
-	return err
+	var id int64
+	err := row.Scan(&id)
+	return id, err
+}
+
+const isHalted = `-- name: IsHalted :one
+SELECT EXISTS (SELECT 1 FROM halted_assets WHERE resolved_at IS NULL AND asset IN ($1::text, 'EGP'))
+`
+
+// True when this ticker, or cash (which every batch touches), is halted.
+func (q *Queries) IsHalted(ctx context.Context, ticker string) (bool, error) {
+	row := q.db.QueryRow(ctx, isHalted, ticker)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
+const journalWatermark = `-- name: JournalWatermark :one
+SELECT COALESCE(max(id), 0)::bigint FROM journal_entries
+`
+
+// The newest journal entry. If it moved while we read the broker, our totals
+// and the broker's were not taken at the same moment.
+func (q *Queries) JournalWatermark(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, journalWatermark)
+	var column_1 int64
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
+const nextReconciliationRun = `-- name: NextReconciliationRun :one
+SELECT nextval('reconciliation_runs')::bigint
+`
+
+func (q *Queries) NextReconciliationRun(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, nextReconciliationRun)
+	var column_1 int64
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
+const openHalts = `-- name: OpenHalts :many
+SELECT id, asset, reconciliation_id, halted_at FROM halted_assets WHERE resolved_at IS NULL ORDER BY asset
+`
+
+type OpenHaltsRow struct {
+	ID               int64              `json:"id"`
+	Asset            string             `json:"asset"`
+	ReconciliationID int64              `json:"reconciliation_id"`
+	HaltedAt         pgtype.Timestamptz `json:"halted_at"`
+}
+
+func (q *Queries) OpenHalts(ctx context.Context) ([]OpenHaltsRow, error) {
+	rows, err := q.db.Query(ctx, openHalts)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []OpenHaltsRow
+	for rows.Next() {
+		var i OpenHaltsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Asset,
+			&i.ReconciliationID,
+			&i.HaltedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const ourTotals = `-- name: OurTotals :many
-SELECT a.asset, COALESCE(sum(b.available + b.reserved), 0)::bigint AS total
-FROM balances b JOIN accounts a ON a.id = b.account_id
+SELECT l.asset, COALESCE(sum(l.amount), 0)::bigint AS total
+FROM journal_lines l JOIN accounts a ON a.id = l.account_id
 WHERE a.owner_type IN ('user', 'house')
-GROUP BY a.asset
-ORDER BY a.asset
+GROUP BY l.asset
+ORDER BY l.asset
 `
 
 type OurTotalsRow struct {
@@ -314,7 +436,8 @@ type OurTotalsRow struct {
 	Total int64  `json:"total"`
 }
 
-// Holdings we owe to users and the house, per asset.
+// Holdings we owe to users and the house, per asset, from the journal (the
+// source of truth), not from the cached balances.
 func (q *Queries) OurTotals(ctx context.Context) ([]OurTotalsRow, error) {
 	rows, err := q.db.Query(ctx, ourTotals)
 	if err != nil {
@@ -353,6 +476,63 @@ func (q *Queries) Reserve(ctx context.Context, arg ReserveParams) (int64, error)
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const resolveHalt = `-- name: ResolveHalt :execrows
+UPDATE halted_assets SET resolved_at = now(), note = $1
+WHERE asset = $2 AND resolved_at IS NULL
+`
+
+type ResolveHaltParams struct {
+	Note  *string `json:"note"`
+	Asset string  `json:"asset"`
+}
+
+func (q *Queries) ResolveHalt(ctx context.Context, arg ResolveHaltParams) (int64, error) {
+	result, err := q.db.Exec(ctx, resolveHalt, arg.Note, arg.Asset)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const settlementVsExecutions = `-- name: SettlementVsExecutions :many
+SELECT b.id AS batch_id
+FROM batches b
+JOIN broker_orders bo ON bo.batch_id = b.id
+LEFT JOIN journal_entries e ON e.idempotency_key = 'settle:' || b.id
+LEFT JOIN (SELECT l.entry_id, l.asset, l.amount
+           FROM journal_lines l JOIN accounts a ON a.id = l.account_id
+           WHERE a.owner_type = 'broker') l ON l.entry_id = e.id
+LEFT JOIN (SELECT broker_order_id, sum(units) AS units, sum(cost) AS cost
+           FROM executions GROUP BY broker_order_id) x ON x.broker_order_id = bo.id
+WHERE b.status = 'settled'
+GROUP BY b.id, x.units, x.cost
+HAVING abs(COALESCE(sum(l.amount) FILTER (WHERE l.asset = 'EGP'), 0)) <> COALESCE(x.cost, 0)
+    OR abs(COALESCE(sum(l.amount) FILTER (WHERE l.asset = b.ticker), 0)) <> COALESCE(x.units, 0)
+ORDER BY b.id
+`
+
+// Settled batches whose broker lines in the settlement entry differ from the
+// executions we recorded for them (should always be empty).
+func (q *Queries) SettlementVsExecutions(ctx context.Context) ([]int64, error) {
+	rows, err := q.db.Query(ctx, settlementVsExecutions)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []int64
+	for rows.Next() {
+		var batch_id int64
+		if err := rows.Scan(&batch_id); err != nil {
+			return nil, err
+		}
+		items = append(items, batch_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const unbalancedAssets = `-- name: UnbalancedAssets :many

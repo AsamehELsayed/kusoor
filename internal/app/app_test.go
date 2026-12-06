@@ -49,14 +49,18 @@ func checkInvariants(t *testing.T, a *App) {
 	if bad, err := q.DriftedBalances(ctx); err != nil || len(bad) > 0 {
 		t.Fatalf("balances drifted from the journal for accounts %v (%v)", bad, err)
 	}
-	recs, err := a.Reconcile(ctx)
+	res, err := a.Reconcile(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, r := range recs {
-		if r.Status != "match" {
-			t.Fatalf("invariant 5 broken: %s ours %d broker %d", r.Asset, r.OurTotal, r.BrokerTotal)
+	// in_flight is allowed: the broker may be ahead of us while a message waits.
+	for _, r := range res.Rows {
+		if r.Status == "mismatch" || r.Status == "stale" {
+			t.Fatalf("invariant 5 broken: %s is %s, ours %d broker %d", r.Asset, r.Status, r.OurTotal, r.BrokerTotal)
 		}
+	}
+	if len(res.Drifted) > 0 || len(res.ExecMismatch) > 0 {
+		t.Fatalf("drifted accounts %v, execution mismatches %v", res.Drifted, res.ExecMismatch)
 	}
 }
 

@@ -209,6 +209,11 @@ func (a *App) runBatch(ctx context.Context, ticker string) (int64, error) {
 	}
 	var batchID int64
 	err = a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
+		// A confirmed reconciliation difference stops new batches for the
+		// asset (and for all assets if it is cash) until a person resolves it.
+		if halted, err := q.IsHalted(ctx, ticker); err != nil || halted {
+			return err
+		}
 		orders, err := q.ClaimOpenOrders(ctx, ticker)
 		if err != nil || len(orders) == 0 {
 			return err
@@ -530,44 +535,4 @@ func (a *App) settle(ctx context.Context, tx pgx.Tx, q *db.Queries, b db.Batch, 
 		return fmt.Errorf("batch %d changed state while settling", b.ID)
 	}
 	return nil
-}
-
-// Reconcile compares what we owe users and the house with what the broker
-// says it holds, per asset, and records the result.
-func (a *App) Reconcile(ctx context.Context) ([]db.InsertReconciliationParams, error) {
-	pos, err := a.Broker.Positions(ctx)
-	if err != nil {
-		return nil, err
-	}
-	var out []db.InsertReconciliationParams
-	err = a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
-		ours, err := q.OurTotals(ctx)
-		if err != nil {
-			return err
-		}
-		seen := map[string]bool{}
-		add := func(asset string, our int64) error {
-			r := db.InsertReconciliationParams{Asset: asset, OurTotal: our, BrokerTotal: pos[asset], Diff: pos[asset] - our, Status: "match"}
-			if r.Diff != 0 {
-				r.Status = "mismatch"
-			}
-			out = append(out, r)
-			return q.InsertReconciliation(ctx, r)
-		}
-		for _, o := range ours {
-			seen[o.Asset] = true
-			if err := add(o.Asset, o.Total); err != nil {
-				return err
-			}
-		}
-		for asset := range pos {
-			if !seen[asset] && pos[asset] != 0 {
-				if err := add(asset, 0); err != nil {
-					return err
-				}
-			}
-		}
-		return nil
-	})
-	return out, err
 }
