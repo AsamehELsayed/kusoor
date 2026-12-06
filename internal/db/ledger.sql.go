@@ -275,6 +275,22 @@ func (q *Queries) InFlightTickers(ctx context.Context) ([]string, error) {
 	return items, nil
 }
 
+const insertAPIKey = `-- name: InsertAPIKey :one
+INSERT INTO api_keys (user_id, key_hash) VALUES ($1, $2) RETURNING id
+`
+
+type InsertAPIKeyParams struct {
+	UserID  int64  `json:"user_id"`
+	KeyHash []byte `json:"key_hash"`
+}
+
+func (q *Queries) InsertAPIKey(ctx context.Context, arg InsertAPIKeyParams) (int64, error) {
+	row := q.db.QueryRow(ctx, insertAPIKey, arg.UserID, arg.KeyHash)
+	var id int64
+	err := row.Scan(&id)
+	return id, err
+}
+
 const insertEntry = `-- name: InsertEntry :one
 INSERT INTO journal_entries (kind, idempotency_key, batch_id, reverses_id)
 VALUES ($1, $2, $3, $4)
@@ -496,6 +512,18 @@ func (q *Queries) ResolveHalt(ctx context.Context, arg ResolveHaltParams) (int64
 	return result.RowsAffected(), nil
 }
 
+const revokeAPIKey = `-- name: RevokeAPIKey :execrows
+UPDATE api_keys SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL
+`
+
+func (q *Queries) RevokeAPIKey(ctx context.Context, id int64) (int64, error) {
+	result, err := q.db.Exec(ctx, revokeAPIKey, id)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const settlementVsExecutions = `-- name: SettlementVsExecutions :many
 SELECT b.id AS batch_id
 FROM batches b
@@ -563,4 +591,49 @@ func (q *Queries) UnbalancedAssets(ctx context.Context) ([]UnbalancedAssetsRow, 
 		return nil, err
 	}
 	return items, nil
+}
+
+const userBalances = `-- name: UserBalances :many
+SELECT a.asset, b.available, b.reserved
+FROM accounts a JOIN balances b ON b.account_id = a.id
+WHERE a.owner_type = 'user' AND a.user_id = $1
+ORDER BY a.asset
+`
+
+type UserBalancesRow struct {
+	Asset     string `json:"asset"`
+	Available int64  `json:"available"`
+	Reserved  int64  `json:"reserved"`
+}
+
+// A user's own balances, from the cached balance rows.
+func (q *Queries) UserBalances(ctx context.Context, userID *int64) ([]UserBalancesRow, error) {
+	rows, err := q.db.Query(ctx, userBalances, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []UserBalancesRow
+	for rows.Next() {
+		var i UserBalancesRow
+		if err := rows.Scan(&i.Asset, &i.Available, &i.Reserved); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const userForKey = `-- name: UserForKey :one
+SELECT user_id FROM api_keys WHERE key_hash = $1 AND revoked_at IS NULL
+`
+
+func (q *Queries) UserForKey(ctx context.Context, keyHash []byte) (int64, error) {
+	row := q.db.QueryRow(ctx, userForKey, keyHash)
+	var user_id int64
+	err := row.Scan(&user_id)
+	return user_id, err
 }

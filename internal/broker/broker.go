@@ -75,6 +75,7 @@ type Fake struct {
 	done      map[string]Report
 	positions map[string]int64
 	nextExec  int
+	deposits  map[string]int64
 }
 
 func NewFake(seed uint64, faults Faults, prices map[string]int64) *Fake {
@@ -84,6 +85,7 @@ func NewFake(seed uint64, faults Faults, prices map[string]int64) *Fake {
 		prices:    prices,
 		done:      map[string]Report{},
 		positions: map[string]int64{},
+		deposits:  map[string]int64{},
 	}
 }
 
@@ -100,6 +102,25 @@ func (f *Fake) Deposit(piastres int64) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.positions["EGP"] += piastres
+}
+
+// ErrDepositMismatch: the key was used before with another amount.
+var ErrDepositMismatch = errors.New("broker: deposit key already used with a different amount")
+
+// DepositOnce records a customer deposit under a key. The same key with the
+// same amount again does nothing, so a retried request cannot count twice.
+func (f *Fake) DepositOnce(key string, piastres int64) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if old, ok := f.deposits[key]; ok {
+		if old != piastres {
+			return ErrDepositMismatch
+		}
+		return nil
+	}
+	f.deposits[key] = piastres
+	f.positions["EGP"] += piastres
+	return nil
 }
 
 // Hold records shares of a ticker that customers already hold at the broker.

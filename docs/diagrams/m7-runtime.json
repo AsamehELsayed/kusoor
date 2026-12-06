@@ -1,0 +1,127 @@
+{
+  "name": "كسور — معمار التشغيل (م٧)",
+  "diagramType": "architecture",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "المستخدم بمفتاحه",
+      "type": "arch-frontend",
+      "position": {
+        "x": 1700,
+        "y": 60
+      }
+    },
+    {
+      "id": "api",
+      "label": "الواجهة: مفتاح، حد لحجم الطلب، JSON صارم، مهلات",
+      "type": "arch-backend",
+      "position": {
+        "x": 1200,
+        "y": 60
+      }
+    },
+    {
+      "id": "admin",
+      "label": "الإدارة بمفتاح منفصل: مفاتيح، إيداع بعد تأكيد السمسار، رفع الإيقاف",
+      "type": "arch-backend",
+      "position": {
+        "x": 1200,
+        "y": 360
+      }
+    },
+    {
+      "id": "app",
+      "label": "طبقة التطبيق: كل دالة معاملة واحدة",
+      "type": "arch-backend",
+      "position": {
+        "x": 760,
+        "y": 210
+      }
+    },
+    {
+      "id": "db",
+      "label": "قاعدة بيانات PostgreSQL بحساب محدود: مفيش تعديل ولا مسح للقيود",
+      "type": "arch-backend",
+      "position": {
+        "x": 40,
+        "y": 210
+      }
+    },
+    {
+      "id": "worker",
+      "label": "العامل: دفعات ثم إرسال ثم مطابقة، بمهلة وبدون انهيار",
+      "type": "arch-backend",
+      "position": {
+        "x": 700,
+        "y": 560
+      }
+    },
+    {
+      "id": "broker",
+      "label": "السمسار الوهمي",
+      "type": "arch-external",
+      "position": {
+        "x": 200,
+        "y": 560
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user",
+      "target": "api"
+    },
+    {
+      "source": "api",
+      "target": "app"
+    },
+    {
+      "source": "admin",
+      "target": "app"
+    },
+    {
+      "source": "app",
+      "target": "db"
+    },
+    {
+      "source": "worker",
+      "target": "app"
+    },
+    {
+      "source": "worker",
+      "target": "broker"
+    },
+    {
+      "source": "admin",
+      "target": "broker",
+      "label": "تأكيد الإيداع"
+    }
+  ],
+  "beats": [
+    {
+      "title": "الطلبات",
+      "description": "المستخدم يدخل بمفتاحه الشخصي، ورقمه بيطلع من المفتاح مش من الطلب. الطلب بيتفحص بصرامة قبل ما يوصل لطبقة التطبيق.",
+      "nodeIds": [
+        "user",
+        "api",
+        "app"
+      ]
+    },
+    {
+      "title": "الإدارة",
+      "description": "العمليات الحساسة بمفتاح إدارة منفصل. الإيداع بيوصل للسمسار الأول وبعدين للدفتر، فالدفتر عمره ما يسبق السمسار.",
+      "nodeIds": [
+        "admin",
+        "broker"
+      ]
+    },
+    {
+      "title": "العامل وقاعدة البيانات",
+      "description": "العامل بيقفل الدفعات ويبعت للسمسار ويطابق، وأي انهيار في خطوة مايوقفش الباقي. البرنامج كله شغال بحساب في قاعدة البيانات مايقدرش يمسح القيود.",
+      "nodeIds": [
+        "worker",
+        "db"
+      ]
+    }
+  ]
+}

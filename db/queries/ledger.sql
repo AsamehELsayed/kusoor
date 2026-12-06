@@ -129,3 +129,19 @@ ORDER BY l.id;
 
 -- name: AccountAsset :one
 SELECT asset FROM accounts WHERE id = $1;
+
+-- name: InsertAPIKey :one
+INSERT INTO api_keys (user_id, key_hash) VALUES ($1, $2) RETURNING id;
+
+-- name: UserForKey :one
+SELECT user_id FROM api_keys WHERE key_hash = $1 AND revoked_at IS NULL;
+
+-- name: RevokeAPIKey :execrows
+UPDATE api_keys SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL;
+
+-- A user's own balances, from the cached balance rows.
+-- name: UserBalances :many
+SELECT a.asset, b.available, b.reserved
+FROM accounts a JOIN balances b ON b.account_id = a.id
+WHERE a.owner_type = 'user' AND a.user_id = $1
+ORDER BY a.asset;

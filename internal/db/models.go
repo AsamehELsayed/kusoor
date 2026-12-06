@@ -16,6 +16,14 @@ type Account struct {
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 }
 
+type ApiKey struct {
+	ID        int64              `json:"id"`
+	UserID    int64              `json:"user_id"`
+	KeyHash   []byte             `json:"key_hash"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	RevokedAt pgtype.Timestamptz `json:"revoked_at"`
+}
+
 type Balance struct {
 	AccountID int64  `json:"account_id"`
 	OwnerType string `json:"owner_type"`

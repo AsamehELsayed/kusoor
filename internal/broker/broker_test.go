@@ -165,3 +165,22 @@ func TestPositionsFollowExecutions(t *testing.T) {
 		t.Fatalf("positions %v after selling", pos)
 	}
 }
+
+func TestDepositOnceCountsEachKeyOnce(t *testing.T) {
+	f := newFake(Faults{})
+	for i := 0; i < 3; i++ {
+		if err := f.DepositOnce("k1", 500); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := f.DepositOnce("k1", 501); !errors.Is(err, ErrDepositMismatch) {
+		t.Fatalf("other amount: %v", err)
+	}
+	if err := f.DepositOnce("k2", 100); err != nil {
+		t.Fatal(err)
+	}
+	pos, _ := f.Positions(context.Background())
+	if pos["EGP"] != 600 {
+		t.Fatalf("broker cash %d, want 600", pos["EGP"])
+	}
+}

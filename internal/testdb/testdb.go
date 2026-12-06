@@ -10,6 +10,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -58,7 +59,7 @@ func Reset(ctx context.Context, pool *pgxpool.Pool) error {
 	for _, stmt := range []string{
 		`ALTER TABLE journal_entries DISABLE TRIGGER journal_entries_no_truncate`,
 		`ALTER TABLE journal_lines DISABLE TRIGGER journal_lines_no_truncate`,
-		`TRUNCATE reconciliations, outbox, executions, broker_orders, orders, batches,
+		`TRUNCATE api_keys, halted_assets, reconciliations, outbox, executions, broker_orders, orders, batches,
 			journal_lines, journal_entries, balances, accounts RESTART IDENTITY CASCADE`,
 		`ALTER TABLE journal_entries ENABLE TRIGGER journal_entries_no_truncate`,
 		`ALTER TABLE journal_lines ENABLE TRIGGER journal_lines_no_truncate`,
@@ -68,4 +69,24 @@ func Reset(ctx context.Context, pool *pgxpool.Pool) error {
 		}
 	}
 	return tx.Commit(ctx)
+}
+
+// AppPool is a second pool that acts as the limited role the running program
+// uses (kusoor_app). Call it after Pool, which holds the database lock.
+func AppPool(t testing.TB) *pgxpool.Pool {
+	t.Helper()
+	cfg, err := pgxpool.ParseConfig(os.Getenv("DATABASE_URL"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.AfterConnect = func(ctx context.Context, c *pgx.Conn) error {
+		_, err := c.Exec(ctx, "SET ROLE kusoor_app")
+		return err
+	}
+	pool, err := pgxpool.NewWithConfig(context.Background(), cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(pool.Close)
+	return pool
 }

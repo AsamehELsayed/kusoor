@@ -17,6 +17,8 @@ docker compose up -d --wait
 go run ./cmd/api
 ```
 
+لازم متغير `ADMIN_TOKEN` (٣٢ حرف على الأقل) في ملف `.env`. المستخدم بيدخل بمفتاح شخصي بتطلعه الإدارة، والبرنامج بيشتغل بحساب محدود في قاعدة البيانات (`DB_APP_ROLE`).
+
 ## الاختبارات
 ```powershell
 go test -race ./...

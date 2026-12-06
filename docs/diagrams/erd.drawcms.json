@@ -507,6 +507,48 @@
       }
     },
     {
+      "id": "api_keys",
+      "type": "entityShape",
+      "position": {
+        "x": 1200,
+        "y": 820
+      },
+      "data": {
+        "label": "api_keys",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "api_keys-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "api_keys-1",
+            "name": "user_id",
+            "isKey": false
+          },
+          {
+            "id": "api_keys-2",
+            "name": "key_hash: sha256 (UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "api_keys-3",
+            "name": "created_at",
+            "isKey": false
+          },
+          {
+            "id": "api_keys-4",
+            "name": "revoked_at",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
       "id": "halted_assets",
       "type": "entityShape",
       "position": {
