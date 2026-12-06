@@ -4,9 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:17
@@ -20,13 +24,31 @@ jobs:
           --health-interval 5s --health-timeout 3s --health-retries 10
     env:
       DATABASE_URL: postgres://kusoor:kusoor_dev@localhost:5432/kusoor?sslmode=disable
+      GOOSE: github.com/pressly/goose/v3/cmd/goose@v3.30.2
+      GOOSE_TAGS: no_clickhouse no_libsql no_mssql no_vertica no_ydb no_sqlite3 no_mysql
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+
+      - name: formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then echo "not formatted:"; echo "$unformatted"; exit 1; fi
+
       - run: go vet ./...
       - run: go build ./...
-      - name: migrations
-        run: go run -tags='no_clickhouse no_libsql no_mssql no_vertica no_ydb no_sqlite3 no_mysql' github.com/pressly/goose/v3/cmd/goose@v3.30.2 -dir db/migrations postgres "$DATABASE_URL" up
+
+      - name: generated query code is up to date
+        run: |
+          go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate
+          git diff --exit-code -- internal/db
+
+      - name: migrations go up, all the way down, and up again
+        run: |
+          go run -tags="$GOOSE_TAGS" "$GOOSE" -dir db/migrations postgres "$DATABASE_URL" up
+          go run -tags="$GOOSE_TAGS" "$GOOSE" -dir db/migrations postgres "$DATABASE_URL" down-to 0
+          go run -tags="$GOOSE_TAGS" "$GOOSE" -dir db/migrations postgres "$DATABASE_URL" up
+
       - run: go test -race -count=1 ./...

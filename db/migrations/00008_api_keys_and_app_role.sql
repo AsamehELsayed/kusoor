@@ -30,6 +30,17 @@ REVOKE ALL ON goose_db_version FROM kusoor_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO kusoor_app;
 
 -- +goose Down
-DROP OWNED BY kusoor_app;
-DROP ROLE kusoor_app;
+-- +goose StatementBegin
+-- A role belongs to the whole server. Drop its rights here; drop the role
+-- itself only if no other database still depends on it.
+DO $$
+BEGIN
+    DROP OWNED BY kusoor_app;
+    BEGIN
+        DROP ROLE kusoor_app;
+    EXCEPTION WHEN dependent_objects_still_exist THEN
+        RAISE NOTICE 'role kusoor_app kept: another database still uses it';
+    END;
+END $$;
+-- +goose StatementEnd
 DROP TABLE api_keys;
