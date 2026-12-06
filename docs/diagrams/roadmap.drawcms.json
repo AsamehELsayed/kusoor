@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — خريطة المراحل",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "m0",
+      "position": {
+        "x": 1500,
+        "y": 60
+      },
+      "data": {
+        "label": "٠. خريطة المشروع والرسومات",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 283.42857142857144,
+        "height": 84
+      }
+    },
+    {
+      "id": "m1",
+      "position": {
+        "x": 1000,
+        "y": 60
+      },
+      "data": {
+        "label": "١. قلب المحرك: الحساب والتقريب والتوزيع",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 352,
+        "height": 80
+      }
+    },
+    {
+      "id": "m2",
+      "position": {
+        "x": 500,
+        "y": 60
+      },
+      "data": {
+        "label": "٢. الدفتر: القيود والأرصدة والثوابت",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 320,
+        "height": 80
+      }
+    },
+    {
+      "id": "m3",
+      "position": {
+        "x": 500,
+        "y": 330
+      },
+      "data": {
+        "label": "٣. الطلبات والحجز ومنع التكرار",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 80
+      }
+    },
+    {
+      "id": "m4",
+      "position": {
+        "x": 1000,
+        "y": 330
+      },
+      "data": {
+        "label": "٤. الدفعات والتسوية وهامش الأمان",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 296,
+        "height": 80
+      }
+    },
+    {
+      "id": "m5",
+      "position": {
+        "x": 1500,
+        "y": 330
+      },
+      "data": {
+        "label": "٥. السمسار الوهمي والرسائل المؤجلة",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 312,
+        "height": 80
+      }
+    },
+    {
+      "id": "m6",
+      "position": {
+        "x": 1500,
+        "y": 600
+      },
+      "data": {
+        "label": "٦. المطابقة",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 160,
+        "height": 80
+      }
+    },
+    {
+      "id": "m7",
+      "position": {
+        "x": 1000,
+        "y": 600
+      },
+      "data": {
+        "label": "٧. الواجهة والعامل ومراجعة الأمان",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 304,
+        "height": 80
+      }
+    },
+    {
+      "id": "m8",
+      "position": {
+        "x": 500,
+        "y": 600
+      },
+      "data": {
+        "label": "٨. التجهيز للعرض",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 192.00000000000003,
+        "height": 84
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-m0-m1-1",
+      "source": "m0",
+      "target": "m1",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1500,
+            "y": 60,
+            "width": 283.42857142857144,
+            "height": 84
+          },
+          "targetBounds": {
+            "x": 1000,
+            "y": 60,
+            "width": 352,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1500,
+              "y": 102
+            },
+            {
+              "x": 1376,
+              "y": 102
+            },
+            {
+              "x": 1376,
+              "y": 100
+            },
+            {
+              "x": 1352,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1500,
+            "y": 102
+          },
+          "target": {
+            "x": 1352,
+            "y": 100
+          },
+          "label": {
+            "x": 1438,
+            "y": 78.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m1-m2-2",
+      "source": "m1",
+      "target": "m2",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "بيطلع القيود",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "بيطلع القيود",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1000,
+            "y": 60,
+            "width": 352,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 500,
+            "y": 60,
+            "width": 320,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1000,
+              "y": 100
+            },
+            {
+              "x": 820,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1000,
+            "y": 100
+          },
+          "target": {
+            "x": 820,
+            "y": 100
+          },
+          "label": {
+            "x": 910,
+            "y": 76.5
+          },
+          "labelWidth": 120,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "بيطلع القيود"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m2-m3-3",
+      "source": "m2",
+      "target": "m3",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "الحجز محتاج الأرصدة",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "الحجز محتاج الأرصدة",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 500,
+            "y": 60,
+            "width": 320,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 500,
+            "y": 330,
+            "width": 280,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 660,
+              "y": 140
+            },
+            {
+              "x": 660,
+              "y": 164
+            },
+            {
+              "x": 640,
+              "y": 164
+            },
+            {
+              "x": 640,
+              "y": 330
+            }
+          ],
+          "source": {
+            "x": 660,
+            "y": 140
+          },
+          "target": {
+            "x": 640,
+            "y": 330
+          },
+          "label": {
+            "x": 540,
+            "y": 247
+          },
+          "labelWidth": 180,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "الحجز محتاج الأرصدة"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m3-m4-4",
+      "source": "m3",
+      "target": "m4",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "الدفعة محتاجة الطلبات",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "الدفعة محتاجة الطلبات",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 500,
+            "y": 330,
+            "width": 280,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1000,
+            "y": 330,
+            "width": 296,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 780,
+              "y": 370
+            },
+            {
+              "x": 1000,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 780,
+            "y": 370
+          },
+          "target": {
+            "x": 1000,
+            "y": 370
+          },
+          "label": {
+            "x": 890,
+            "y": 346.5
+          },
+          "labelWidth": 197,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "الدفعة محتاجة الطلبات"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m4-m5-5",
+      "source": "m4",
+      "target": "m5",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "محتاجة تنفيذ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "محتاجة تنفيذ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1000,
+            "y": 330,
+            "width": 296,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1500,
+            "y": 330,
+            "width": 312,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1296,
+              "y": 370
+            },
+            {
+              "x": 1500,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 1296,
+            "y": 370
+          },
+          "target": {
+            "x": 1500,
+            "y": 370
+          },
+          "label": {
+            "x": 1398,
+            "y": 346.5
+          },
+          "labelWidth": 120,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "محتاجة تنفيذ"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m5-m6-6",
+      "source": "m5",
+      "target": "m6",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "المطابقة محتاجة أرصدة السمسار",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "المطابقة محتاجة أرصدة السمسار",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1500,
+            "y": 330,
+            "width": 312,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1500,
+            "y": 600,
+            "width": 160,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1656,
+              "y": 410
+            },
+            {
+              "x": 1656,
+              "y": 434
+            },
+            {
+              "x": 1580,
+              "y": 434
+            },
+            {
+              "x": 1580,
+              "y": 600
+            }
+          ],
+          "source": {
+            "x": 1656,
+            "y": 410
+          },
+          "target": {
+            "x": 1580,
+            "y": 600
+          },
+          "label": {
+            "x": 1460,
+            "y": 517
+          },
+          "labelWidth": 220,
+          "labelHeight": 42,
+          "issues": [],
+          "labelText": "المطابقة محتاجة أرصدة السمسار"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m6-m7-7",
+      "source": "m6",
+      "target": "m7",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1500,
+            "y": 600,
+            "width": 160,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1000,
+            "y": 600,
+            "width": 304,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1500,
+              "y": 640
+            },
+            {
+              "x": 1304,
+              "y": 640
+            }
+          ],
+          "source": {
+            "x": 1500,
+            "y": 640
+          },
+          "target": {
+            "x": 1304,
+            "y": 640
+          },
+          "label": {
+            "x": 1402,
+            "y": 616.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m7-m8-8",
+      "source": "m7",
+      "target": "m8",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1000,
+            "y": 600,
+            "width": 304,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 500,
+            "y": 600,
+            "width": 192.00000000000003,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1000,
+              "y": 640
+            },
+            {
+              "x": 716,
+              "y": 640
+            },
+            {
+              "x": 716,
+              "y": 642
+            },
+            {
+              "x": 692,
+              "y": 642
+            }
+          ],
+          "source": {
+            "x": 1000,
+            "y": 640
+          },
+          "target": {
+            "x": 692,
+            "y": 642
+          },
+          "label": {
+            "x": 858,
+            "y": 616.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — خريطة المراحل",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "نشوف الصورة كاملة",
+              "description": "المرحلة صفر: الرسومات قبل أي كود.",
+              "targets": [
+                {
+                  "targetId": "m0",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "الحساب لوحده",
+              "description": "قلب المحرك دوال حسابية من غير قاعدة بيانات، فبيتختبر بآلاف الأرقام العشوائية.",
+              "targets": [
+                {
+                  "targetId": "m1",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الفلوس في قاعدة البيانات",
+              "description": "الدفتر والطلبات: قاعدة البيانات نفسها بتمنع الأخطاء.",
+              "targets": [
+                {
+                  "targetId": "m2",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m3",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "الدفعة والسمسار",
+              "description": "التصفية والتسوية، وبعدها سمسار بيغلط علشان نتأكد إن النظام مابيقعش.",
+              "targets": [
+                {
+                  "targetId": "m4",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m5",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-5",
+              "title": "الأمان والتشغيل",
+              "description": "المطابقة، والواجهة، ومراجعة الأمان.",
+              "targets": [
+                {
+                  "targetId": "m6",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m7",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-6",
+              "title": "العرض",
+              "description": "الاختبار الآلي، وملف التعريف، وملخص السيرة الذاتية.",
+              "targets": [
+                {
+                  "targetId": "m8",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}
