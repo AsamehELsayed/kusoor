@@ -205,6 +205,20 @@ func (f *Fake) submit(o Order) (_ Report, _ error, wait bool) {
 	return r, nil, false
 }
 
+// Reports is what the fake broker actually did, per ClientID: the first
+// answer to each order, which a retry gets again. Checkers outside the system
+// use it as the truth about executions.
+func (f *Fake) Reports() map[string]Report {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	out := make(map[string]Report, len(f.done))
+	for k, r := range f.done {
+		r.Execs = append([]Exec(nil), r.Execs...)
+		out[k] = r
+	}
+	return out
+}
+
 func (f *Fake) Positions(context.Context) (map[string]int64, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()

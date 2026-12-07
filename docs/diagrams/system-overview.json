@@ -1,0 +1,51 @@
+{
+  "name": "كسور — النظام كله في رسمة واحدة",
+  "diagramType": "architecture",
+  "nodes": [
+    {"id": "customer", "label": "العميل", "type": "arch-frontend", "position": {"x": 60, "y": 60}},
+    {"id": "admin", "label": "الإدارة: إيداع ومفاتيح ورفع إيقاف", "type": "arch-frontend", "position": {"x": 60, "y": 300}},
+    {"id": "api", "label": "الواجهة: مفتاح لكل مستخدم ومفتاح منع تكرار", "type": "arch-backend", "position": {"x": 620, "y": 160}},
+    {"id": "orders", "label": "الطلبات والحجز المشروط", "type": "arch-database", "position": {"x": 1180, "y": 60}},
+    {"id": "ledger", "label": "الدفتر: قيد مزدوج مجموعه صفر", "type": "arch-database", "position": {"x": 1740, "y": 60}},
+    {"id": "db", "label": "بوستجرس: حساب محدود مايقدرش يمسح القيود", "type": "infra-postgresql", "position": {"x": 1780, "y": 320}},
+    {"id": "worker", "label": "العامل: دورة كل دقيقة", "type": "arch-backend", "position": {"x": 1180, "y": 420}},
+    {"id": "engine", "label": "المحرك: هامش ١٪ وتقريب بنكي وأكبر باقي", "type": "arch-backend", "position": {"x": 620, "y": 520}},
+    {"id": "outbox", "label": "الرسائل المؤجلة: في نفس المعاملة", "type": "arch-messagebus", "position": {"x": 60, "y": 620}},
+    {"id": "relay", "label": "الناقل: قفل يتخطى المقفول وإعادة محاولة", "type": "arch-backend", "position": {"x": 60, "y": 920}},
+    {"id": "broker", "label": "السمسار الوهمي: رفض وجزئي وضياع رد وتكرار", "type": "arch-external", "position": {"x": 620, "y": 920}},
+    {"id": "execs", "label": "التنفيذات: رقم فريد لكل تنفيذ", "type": "arch-database", "position": {"x": 1180, "y": 920}},
+    {"id": "settle", "label": "التسوية: قيد واحد والباقي للبيت", "type": "arch-backend", "position": {"x": 1740, "y": 920}},
+    {"id": "recon", "label": "المطابقة: مطابق أو في الطريق أو فرق", "type": "arch-backend", "position": {"x": 1740, "y": 1220}},
+    {"id": "halt", "label": "إيقاف الأصل لحد ما حد يراجع", "type": "arch-backend", "position": {"x": 1180, "y": 1220}},
+    {"id": "sim", "label": "المحاكاة والفاحص المستقل", "type": "arch-backend", "position": {"x": 620, "y": 1220}}
+  ],
+  "edges": [
+    {"source": "customer", "target": "api", "label": "طلب شرا أو بيع"},
+    {"source": "admin", "target": "api", "label": "إيداع مؤكد"},
+    {"source": "api", "target": "orders", "label": "حفظ وحجز"},
+    {"source": "orders", "target": "ledger", "label": "حجز الرصيد"},
+    {"source": "ledger", "target": "db"},
+    {"source": "worker", "target": "orders", "label": "سحب الطلبات المفتوحة"},
+    {"source": "worker", "target": "engine", "label": "تخطيط الدفعة"},
+    {"source": "engine", "target": "outbox", "label": "أمر السمسار"},
+    {"source": "outbox", "target": "relay"},
+    {"source": "relay", "target": "broker", "label": "إرسال بنفس الرقم"},
+    {"source": "broker", "target": "execs", "label": "تقرير التنفيذ"},
+    {"source": "execs", "target": "settle"},
+    {"source": "settle", "target": "ledger", "label": "قيد التسوية"},
+    {"source": "recon", "target": "settle", "label": "أرصدتنا من الدفتر"},
+    {"source": "recon", "target": "halt", "label": "فرق مؤكد"},
+    {"source": "sim", "target": "recon", "label": "بعد كل دورة"}
+  ],
+  "beats": [
+    {"title": "١. الدخول", "description": "العميل بيدخل بمفتاح خاص بيه، والمستخدم بيتعرف من المفتاح مش من الطلب. الإيداع عملية إدارة بتتسجل بعد ما السمسار يأكد إن الفلوس وصلت.", "nodeIds": ["customer", "admin", "api"]},
+    {"title": "٢. الطلب والحجز", "description": "الطلب بيتحفظ وفلوسه بتتحجز في نفس المعاملة بتحديث مشروط. نفس المفتاح مرتين بيرجع نفس الطلب، وببيانات تانية بيرجع خطأ تعارض.", "nodeIds": ["api", "orders", "ledger"]},
+    {"title": "٣. قاعدة البيانات هي الحَكَم", "description": "كل حركة فلوس قيد مجموعه صفر. البرنامج شغال بحساب مايقدرش يعدّل أو يمسح قيد، والتصحيح بقيد عكسي بس.", "nodeIds": ["ledger", "db"]},
+    {"title": "٤. العامل والمحرك", "description": "كل دقيقة العامل بيسحب الطلبات المفتوحة لكل سهم، والمحرك بيصفّي الشرا مع البيع، ويحسب الأسهم الكاملة اللي هتروح للسمسار بهامش أمان ١٪.", "nodeIds": ["worker", "orders", "engine"]},
+    {"title": "٥. الرسالة المؤجلة", "description": "أمر السمسار بيتحفظ كرسالة في نفس معاملة الدفعة. لو البرنامج وقع، الرسالة لسه موجودة وهتتبعت بعدين، ومفيش أمر بيضيع ولا يتعمل مرتين.", "nodeIds": ["engine", "outbox"]},
+    {"title": "٦. السمسار بيغلط", "description": "الناقل بيبعت بنفس رقم الأمر كل مرة. لو الرد ضاع بيعيد المحاولة، والسمسار بيعرف إنها إعادة. التنفيذ المكرر بيتشال برقمه الفريد.", "nodeIds": ["relay", "broker", "execs"]},
+    {"title": "٧. التسوية", "description": "قيد واحد بيوزّع الأسهم والفلوس على كل العملاء بسعر واحد، والكسور اللي بتفضل بعد التقريب بتروح لحساب البيت ومابتضيعش.", "nodeIds": ["execs", "settle", "ledger"]},
+    {"title": "٨. المطابقة والإيقاف", "description": "أرصدتنا من الدفتر بتتقارن بأرصدة السمسار. أمر لسه في الطريق مش فرق. الفرق المؤكد بيوقف الأصل لحد ما حد يراجعه بملاحظة مكتوبة.", "nodeIds": ["recon", "halt", "settle"]},
+    {"title": "٩. المحاكاة بتفحص كل ده", "description": "١٢٠ تشغيلة بأعطال وانهيارات وطلبات متوازية، وبعد كل دورة فاحص مستقل بيتأكد إن الثوابت الخمسة سليمة. النتيجة: صفر مخالفات.", "nodeIds": ["sim", "recon", "ledger", "broker"]}
+  ]
+}

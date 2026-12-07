@@ -1,0 +1,22 @@
+go version go1.27.4 windows/amd64
+goos: windows
+goarch: amd64
+pkg: kusoor/internal/engine
+cpu: AMD Ryzen 7 5800H with Radeon Graphics         
+BenchmarkPlanAndSettle/100-16         	    9199	    154659 ns/op	   61890 B/op	    1504 allocs/op
+BenchmarkPlanAndSettle/100-16         	   10000	    155742 ns/op	   61888 B/op	    1504 allocs/op
+BenchmarkPlanAndSettle/100-16         	   10000	    154983 ns/op	   61888 B/op	    1504 allocs/op
+BenchmarkPlanAndSettle/1000-16        	     891	   1816362 ns/op	  577052 B/op	   14773 allocs/op
+BenchmarkPlanAndSettle/1000-16        	     738	   1791048 ns/op	  577051 B/op	   14773 allocs/op
+BenchmarkPlanAndSettle/1000-16        	     693	   1715997 ns/op	  577050 B/op	   14773 allocs/op
+BenchmarkPlanAndSettle/10000-16       	      61	  22031230 ns/op	 6886535 B/op	  147480 allocs/op
+BenchmarkPlanAndSettle/10000-16       	      68	  25704010 ns/op	 6886537 B/op	  147480 allocs/op
+BenchmarkPlanAndSettle/10000-16       	      55	  21107469 ns/op	 6886541 B/op	  147480 allocs/op
+BenchmarkAllocate/100-16              	   37052	     36810 ns/op	   15232 B/op	     458 allocs/op
+BenchmarkAllocate/100-16              	   29661	     40503 ns/op	   15232 B/op	     458 allocs/op
+BenchmarkAllocate/100-16              	   29847	     37335 ns/op	   15232 B/op	     458 allocs/op
+BenchmarkAllocate/10000-16            	      84	  12087295 ns/op	 1525914 B/op	   50008 allocs/op
+BenchmarkAllocate/10000-16            	     100	  11301938 ns/op	 1525913 B/op	   50008 allocs/op
+BenchmarkAllocate/10000-16            	     100	  10744326 ns/op	 1525916 B/op	   50008 allocs/op
+PASS
+ok  	kusoor/internal/engine	22.025s

@@ -1,0 +1,304 @@
+?   	kusoor/cmd/api	[no test files]
+?   	kusoor/cmd/sim	[no test files]
+=== RUN   TestConcurrentReservations
+--- PASS: TestConcurrentReservations (5.74s)
+=== RUN   TestPlaceOrderIsIdempotent
+--- PASS: TestPlaceOrderIsIdempotent (36.66s)
+=== RUN   TestJournalIsAppendOnlyAndBalanced
+--- PASS: TestJournalIsAppendOnlyAndBalanced (32.02s)
+=== RUN   TestBatchEndToEnd
+--- PASS: TestBatchEndToEnd (1.99s)
+=== RUN   TestTwoWorkersNeverShareAnOrder
+--- PASS: TestTwoWorkersNeverShareAnOrder (0.94s)
+=== RUN   TestChaos
+=== RUN   TestChaos/seed1
+=== RUN   TestChaos/seed2
+=== RUN   TestChaos/seed3
+--- PASS: TestChaos (12.24s)
+    --- PASS: TestChaos/seed1 (4.26s)
+    --- PASS: TestChaos/seed2 (3.90s)
+    --- PASS: TestChaos/seed3 (4.07s)
+=== RUN   TestBatchStoresItsMargin
+--- PASS: TestBatchStoresItsMargin (0.36s)
+=== RUN   TestSettlementIgnoresALaterMarginChange
+--- PASS: TestSettlementIgnoresALaterMarginChange (0.21s)
+=== RUN   TestMarginKeepsTheHouseFromHoldingSharesWhenPriceRises
+=== RUN   TestMarginKeepsTheHouseFromHoldingSharesWhenPriceRises/margin0
+=== RUN   TestMarginKeepsTheHouseFromHoldingSharesWhenPriceRises/margin100
+--- PASS: TestMarginKeepsTheHouseFromHoldingSharesWhenPriceRises (1.44s)
+    --- PASS: TestMarginKeepsTheHouseFromHoldingSharesWhenPriceRises/margin0 (0.22s)
+    --- PASS: TestMarginKeepsTheHouseFromHoldingSharesWhenPriceRises/margin100 (1.22s)
+=== RUN   TestSettlementIsOneJournalEntry
+--- PASS: TestSettlementIsOneJournalEntry (2.15s)
+=== RUN   TestDatabaseRefusesBadMargin
+--- PASS: TestDatabaseRefusesBadMargin (13.46s)
+=== RUN   TestRunBatchRefusesBadMarginBeforeClaimingOrders
+--- PASS: TestRunBatchRefusesBadMarginBeforeClaimingOrders (0.14s)
+=== RUN   TestKeyWorksAndIsStoredOnlyAsHash
+--- PASS: TestKeyWorksAndIsStoredOnlyAsHash (0.13s)
+=== RUN   TestBadKeysAreRefused
+--- PASS: TestBadKeysAreRefused (0.06s)
+=== RUN   TestAppRoleCannotChangeHistoryButDoesTheWork
+--- PASS: TestAppRoleCannotChangeHistoryButDoesTheWork (0.19s)
+=== RUN   TestRetryWithDifferentDataIsRefused
+--- PASS: TestRetryWithDifferentDataIsRefused (0.11s)
+=== RUN   TestTwentyRacingRetriesMakeOneOrder
+--- PASS: TestTwentyRacingRetriesMakeOneOrder (0.15s)
+=== RUN   TestFailedOrderLeavesNothingAndCanBeRetried
+--- PASS: TestFailedOrderLeavesNothingAndCanBeRetried (0.13s)
+=== RUN   TestBadOrdersAreRefusedBeforeAnythingIsWritten
+--- PASS: TestBadOrdersAreRefusedBeforeAnythingIsWritten (0.10s)
+=== RUN   TestSellOrderReservesUnits
+--- PASS: TestSellOrderReservesUnits (0.10s)
+=== RUN   TestDepositKeysBelongToTheUser
+--- PASS: TestDepositKeysBelongToTheUser (0.11s)
+=== RUN   TestFundHouseRetryWithDifferentAmountIsRefused
+--- PASS: TestFundHouseRetryWithDifferentAmountIsRefused (0.08s)
+=== RUN   TestPlaceOrderMatchesModel
+    orders_test.go:281: [rapid] OK, passed 100 tests (12.4170087s)
+--- PASS: TestPlaceOrderMatchesModel (12.47s)
+=== RUN   TestDatabaseRefusesBadOrderRows
+--- PASS: TestDatabaseRefusesBadOrderRows (0.06s)
+=== RUN   TestReconcileCleanFlowMatches
+--- PASS: TestReconcileCleanFlowMatches (0.16s)
+=== RUN   TestMismatchHaltsOnlyThatTicker
+--- PASS: TestMismatchHaltsOnlyThatTicker (0.17s)
+=== RUN   TestCashMismatchHaltsEverything
+--- PASS: TestCashMismatchHaltsEverything (0.16s)
+=== RUN   TestInFlightIsNotAMismatch
+--- PASS: TestInFlightIsNotAMismatch (0.15s)
+=== RUN   TestPostingDuringBrokerReadIsRetriedOrStale
+--- PASS: TestPostingDuringBrokerReadIsRetriedOrStale (0.20s)
+=== RUN   TestTotalsComeFromJournalNotCachedBalance
+--- PASS: TestTotalsComeFromJournalNotCachedBalance (0.15s)
+=== RUN   TestExecutionsMustAgreeWithSettlementEntry
+--- PASS: TestExecutionsMustAgreeWithSettlementEntry (0.14s)
+=== RUN   TestRunsAreGroupedAndRecordIsAppendOnly
+--- PASS: TestRunsAreGroupedAndRecordIsAppendOnly (0.20s)
+=== RUN   TestRepeatedMismatchKeepsOneOpenHalt
+--- PASS: TestRepeatedMismatchKeepsOneOpenHalt (0.17s)
+=== RUN   TestResolveHalt
+--- PASS: TestResolveHalt (0.16s)
+=== RUN   TestBrokerErrorWritesNothing
+--- PASS: TestBrokerErrorWritesNothing (0.14s)
+=== RUN   TestExecutionsOnRejectedBatchAreCaught
+--- PASS: TestExecutionsOnRejectedBatchAreCaught (0.15s)
+=== RUN   TestSameMomentComparesTotals
+--- PASS: TestSameMomentComparesTotals (0.00s)
+=== RUN   TestCheckedSub
+--- PASS: TestCheckedSub (0.00s)
+=== RUN   TestAlreadyHaltedAssetIsNotReportedAgain
+--- PASS: TestAlreadyHaltedAssetIsNotReportedAgain (0.17s)
+=== RUN   TestBackoffGrowsAndHasACap
+--- PASS: TestBackoffGrowsAndHasACap (0.00s)
+=== RUN   TestFailedMessageWaitsForItsTime
+--- PASS: TestFailedMessageWaitsForItsTime (0.11s)
+=== RUN   TestStuckMessageDoesNotBlockOtherTickers
+--- PASS: TestStuckMessageDoesNotBlockOtherTickers (0.17s)
+=== RUN   TestPermanentErrorSettlesTheBatchAsRejected
+--- PASS: TestPermanentErrorSettlesTheBatchAsRejected (0.15s)
+=== RUN   TestMessageIsFlaggedAfterTenFailuresButNotDropped
+--- PASS: TestMessageIsFlaggedAfterTenFailuresButNotDropped (0.19s)
+=== RUN   TestHangingBrokerIsCutOffByTheTimeout
+--- PASS: TestHangingBrokerIsCutOffByTheTimeout (0.20s)
+=== RUN   TestSettlementFailureBacksOffInsteadOfStopping
+--- PASS: TestSettlementFailureBacksOffInsteadOfStopping (0.15s)
+=== RUN   TestReusedExecutionIDWithDifferentDataIsRefused
+--- PASS: TestReusedExecutionIDWithDifferentDataIsRefused (0.14s)
+=== RUN   TestSameIDTwiceInOneReportMustAgree
+=== RUN   TestSameIDTwiceInOneReportMustAgree/same_data
+=== RUN   TestSameIDTwiceInOneReportMustAgree/other_units
+--- PASS: TestSameIDTwiceInOneReportMustAgree (0.23s)
+    --- PASS: TestSameIDTwiceInOneReportMustAgree/same_data (0.12s)
+    --- PASS: TestSameIDTwiceInOneReportMustAgree/other_units (0.10s)
+=== RUN   TestDatabaseRefusesNegativeAttempts
+--- PASS: TestDatabaseRefusesNegativeAttempts (0.05s)
+=== RUN   TestTwoRelaysSendAMessageOnce
+--- PASS: TestTwoRelaysSendAMessageOnce (0.45s)
+PASS
+ok  	kusoor/internal/app	125.196s
+=== RUN   TestRetryGetsTheOriginalAnswerAndExecutesOnce
+--- PASS: TestRetryGetsTheOriginalAnswerAndExecutesOnce (0.00s)
+=== RUN   TestTimeoutExecutesThenRetryGetsTheAnswer
+--- PASS: TestTimeoutExecutesThenRetryGetsTheAnswer (0.00s)
+=== RUN   TestDownBrokerExecutesNothing
+--- PASS: TestDownBrokerExecutesNothing (0.00s)
+=== RUN   TestHangHonoursTheContextAndLocksNothing
+--- PASS: TestHangHonoursTheContextAndLocksNothing (0.15s)
+=== RUN   TestErrorClassification
+--- PASS: TestErrorClassification (0.00s)
+=== RUN   TestFaultsAreReproducibleFromTheSeed
+--- PASS: TestFaultsAreReproducibleFromTheSeed (0.00s)
+=== RUN   TestPositionsFollowExecutions
+--- PASS: TestPositionsFollowExecutions (0.00s)
+=== RUN   TestDepositOnceCountsEachKeyOnce
+--- PASS: TestDepositOnceCountsEachKeyOnce (0.00s)
+PASS
+ok  	kusoor/internal/broker	0.333s
+?   	kusoor/internal/db	[no test files]
+=== RUN   TestMarginAbsorbsUpwardDrift
+    batch_test.go:15: [rapid] OK, passed 100 tests (2.1064ms)
+--- PASS: TestMarginAbsorbsUpwardDrift (0.00s)
+=== RUN   TestNoMarginLeavesHouseHoldingShares
+--- PASS: TestNoMarginLeavesHouseHoldingShares (0.00s)
+=== RUN   TestMarginAtUnchangedPriceRefundsBuyers
+--- PASS: TestMarginAtUnchangedPriceRefundsBuyers (0.00s)
+=== RUN   TestMarginOutOfRangeIsRefused
+--- PASS: TestMarginOutOfRangeIsRefused (0.00s)
+=== RUN   TestMarginOnHugePriceIsAnOverflowError
+--- PASS: TestMarginOnHugePriceIsAnOverflowError (0.00s)
+=== RUN   TestPlanSumsOverflowIsAnError
+--- PASS: TestPlanSumsOverflowIsAnError (0.00s)
+=== RUN   TestPlanRejectsNegativeInputs
+--- PASS: TestPlanRejectsNegativeInputs (0.00s)
+=== RUN   TestSettleBrokerSharesTimesUnitsOverflow
+--- PASS: TestSettleBrokerSharesTimesUnitsOverflow (0.00s)
+=== RUN   TestSettleRejectsNegativeInputs
+--- PASS: TestSettleRejectsNegativeInputs (0.00s)
+=== RUN   TestSettleErrorNamesTheOrder
+--- PASS: TestSettleErrorNamesTheOrder (0.00s)
+=== RUN   TestSettleRefusesMoneyWithoutUnits
+--- PASS: TestSettleRefusesMoneyWithoutUnits (0.00s)
+=== RUN   TestSettleRefusesUnknownBrokerSide
+--- PASS: TestSettleRefusesUnknownBrokerSide (0.00s)
+=== RUN   TestDeckExample
+--- PASS: TestDeckExample (0.00s)
+=== RUN   TestAllocateExamples
+--- PASS: TestAllocateExamples (0.00s)
+=== RUN   TestCostHalfEvenMatchesReference
+    engine_test.go:45: [rapid] OK, passed 100 tests (532.7µs)
+--- PASS: TestCostHalfEvenMatchesReference (0.00s)
+=== RUN   TestAllocateProperties
+    engine_test.go:70: [rapid] OK, passed 100 tests (536.3µs)
+--- PASS: TestAllocateProperties (0.00s)
+=== RUN   TestSettleConservesEverything
+    engine_test.go:104: [rapid] OK, passed 100 tests (2.1113ms)
+--- PASS: TestSettleConservesEverything (0.00s)
+=== RUN   TestHouseKeepsOnlyAFractionWithoutDrift
+    engine_test.go:165: [rapid] OK, passed 100 tests (1.0589ms)
+--- PASS: TestHouseKeepsOnlyAFractionWithoutDrift (0.00s)
+=== RUN   TestBankersRoundingTies
+--- PASS: TestBankersRoundingTies (0.00s)
+=== RUN   TestInvalidPriceIsAnErrorNotAPanic
+--- PASS: TestInvalidPriceIsAnErrorNotAPanic (0.00s)
+=== RUN   TestNegativeInputsAreRejected
+--- PASS: TestNegativeInputsAreRejected (0.00s)
+=== RUN   TestOverflowIsAnErrorNotAPanic
+--- PASS: TestOverflowIsAnErrorNotAPanic (0.00s)
+=== RUN   TestCeilDivDoesNotOverflow
+--- PASS: TestCeilDivDoesNotOverflow (0.00s)
+=== RUN   TestQtyForAmountMatchesReference
+    math_test.go:127: [rapid] OK, passed 100 tests (0s)
+--- PASS: TestQtyForAmountMatchesReference (0.00s)
+=== RUN   TestBuyerNeverPaysMoreThanReserved
+    math_test.go:144: [rapid] OK, passed 100 tests (527.2µs)
+--- PASS: TestBuyerNeverPaysMoreThanReserved (0.00s)
+=== RUN   TestAllocateFairness
+    math_test.go:164: [rapid] OK, passed 100 tests (0s)
+--- PASS: TestAllocateFairness (0.00s)
+=== RUN   TestAllocateEqualRequestsOldestFirst
+    math_test.go:186: [rapid] OK, passed 100 tests (527.1µs)
+--- PASS: TestAllocateEqualRequestsOldestFirst (0.00s)
+=== RUN   TestAllocateDoesNotMutateInput
+--- PASS: TestAllocateDoesNotMutateInput (0.00s)
+PASS
+ok  	kusoor/internal/engine	0.319s
+=== RUN   TestOrdersNeedAValidKey
+--- PASS: TestOrdersNeedAValidKey (40.72s)
+=== RUN   TestRevokedKeyStopsWorking
+--- PASS: TestRevokedKeyStopsWorking (32.04s)
+=== RUN   TestNobodyCanActAsAnotherUser
+--- PASS: TestNobodyCanActAsAnotherUser (1.90s)
+=== RUN   TestAdminRoutesRefuseUserKeysAndTheFundingRouteCreatesNothingForThem
+--- PASS: TestAdminRoutesRefuseUserKeysAndTheFundingRouteCreatesNothingForThem (0.51s)
+=== RUN   TestInputIsChecked
+--- PASS: TestInputIsChecked (1.26s)
+=== RUN   TestRetriedOrderIsOneOrderAndAConflictIs409
+--- PASS: TestRetriedOrderIsOneOrderAndAConflictIs409 (3.79s)
+=== RUN   TestDepositRetryDoesNotDoubleCountAndReconciles
+--- PASS: TestDepositRetryDoesNotDoubleCountAndReconciles (3.91s)
+=== RUN   TestHaltsCanBeListedAndResolvedWithANote
+--- PASS: TestHaltsCanBeListedAndResolvedWithANote (4.08s)
+=== RUN   TestPanicIsAnErrorNotACrashAndHeadersAreSet
+2026/12/07 16:32:26 panic in GET /: boom
+--- PASS: TestPanicIsAnErrorNotACrashAndHeadersAreSet (0.00s)
+=== RUN   TestConfigIsSafeByDefault
+--- PASS: TestConfigIsSafeByDefault (0.00s)
+PASS
+ok  	kusoor/internal/httpapi	88.422s
+=== RUN   TestPostRejectsBadEntriesBeforeTouchingTheDatabase
+--- PASS: TestPostRejectsBadEntriesBeforeTouchingTheDatabase (0.00s)
+=== RUN   TestReserveRejectsNonPositiveAmounts
+--- PASS: TestReserveRejectsNonPositiveAmounts (0.00s)
+=== RUN   TestPostUpdatesBalancesToMatchTheJournal
+--- PASS: TestPostUpdatesBalancesToMatchTheJournal (4.54s)
+=== RUN   TestSameKeyIsPostedOnce
+--- PASS: TestSameKeyIsPostedOnce (36.56s)
+=== RUN   TestOverdraftIsRefusedWithErrInsufficient
+--- PASS: TestOverdraftIsRefusedWithErrInsufficient (31.92s)
+=== RUN   TestUsingMoreThanReservedRollsBackTheWholeEntry
+--- PASS: TestUsingMoreThanReservedRollsBackTheWholeEntry (2.08s)
+=== RUN   TestReservationIsSpentAndTheRestIsReturned
+--- PASS: TestReservationIsSpentAndTheRestIsReturned (0.76s)
+=== RUN   TestReverseUndoesAnEntryWithoutTouchingTheOriginal
+--- PASS: TestReverseUndoesAnEntryWithoutTouchingTheOriginal (4.28s)
+=== RUN   TestReverseThatWouldOverdrawIsRefused
+--- PASS: TestReverseThatWouldOverdrawIsRefused (3.91s)
+=== RUN   TestConcurrentReversalsOfOneEntryOnlyOneWins
+--- PASS: TestConcurrentReversalsOfOneEntryOnlyOneWins (4.07s)
+=== RUN   TestReverseOfUnknownEntry
+--- PASS: TestReverseOfUnknownEntry (0.31s)
+=== RUN   TestJournalCannotBeChanged
+--- PASS: TestJournalCannotBeChanged (0.23s)
+=== RUN   TestOppositeLineOrderDoesNotDeadlock
+--- PASS: TestOppositeLineOrderDoesNotDeadlock (1.19s)
+=== RUN   TestConcurrentTransfersConserveMoney
+--- PASS: TestConcurrentTransfersConserveMoney (2.12s)
+=== RUN   TestLedgerMatchesModel
+    ledger_test.go:461: [rapid] OK, passed 100 tests (13.3435118s)
+--- PASS: TestLedgerMatchesModel (13.60s)
+=== RUN   TestDriftCheckSeesMissingAndChangedBalances
+--- PASS: TestDriftCheckSeesMissingAndChangedBalances (0.13s)
+=== RUN   TestZeroAmountLineWithWrongAssetIsRefused
+--- PASS: TestZeroAmountLineWithWrongAssetIsRefused (0.14s)
+PASS
+ok  	kusoor/internal/ledger	106.049s
+=== RUN   TestSimScenariosShort
+--- PASS: TestSimScenariosShort (40.63s)
+=== RUN   TestSimDeterministic
+--- PASS: TestSimDeterministic (32.04s)
+=== RUN   TestInvariantsCatchCorruption
+=== RUN   TestInvariantsCatchCorruption/SumZero
+=== RUN   TestInvariantsCatchCorruption/Immutable
+=== RUN   TestInvariantsCatchCorruption/NonNegative
+=== RUN   TestInvariantsCatchCorruption/CacheMatchesJournal
+=== RUN   TestInvariantsCatchCorruption/NoDoubleExec
+=== RUN   TestInvariantsCatchCorruption/BrokerMatch
+=== RUN   TestInvariantsCatchCorruption/Deposits
+=== RUN   TestInvariantsCatchCorruption/Drained
+=== RUN   TestInvariantsCatchCorruption/NoHalt
+=== RUN   TestInvariantsCatchCorruption/LastReconcile
+--- PASS: TestInvariantsCatchCorruption (1.90s)
+    --- PASS: TestInvariantsCatchCorruption/SumZero (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/Immutable (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/NonNegative (0.02s)
+    --- PASS: TestInvariantsCatchCorruption/CacheMatchesJournal (0.02s)
+    --- PASS: TestInvariantsCatchCorruption/NoDoubleExec (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/BrokerMatch (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/Deposits (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/Drained (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/NoHalt (0.01s)
+    --- PASS: TestInvariantsCatchCorruption/LastReconcile (0.01s)
+PASS
+ok  	kusoor/internal/sim	74.774s
+?   	kusoor/internal/testdb	[no test files]
+=== RUN   TestTickBatchesSendsAndReconciles
+--- PASS: TestTickBatchesSendsAndReconciles (4.43s)
+=== RUN   TestTickSurvivesAPanic
+--- PASS: TestTickSurvivesAPanic (36.61s)
+=== RUN   TestTickHonoursTheTimeout
+--- PASS: TestTickHonoursTheTimeout (31.92s)
+=== RUN   TestRunStopsWhenTheContextEnds
+--- PASS: TestRunStopsWhenTheContextEnds (2.09s)
+PASS
+ok  	kusoor/internal/worker	75.221s

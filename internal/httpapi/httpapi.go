@@ -71,7 +71,7 @@ func (s *Server) HTTPServer(addr string) *http.Server {
 
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) })
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	mux.HandleFunc("POST /v1/orders", s.user(s.placeOrder))
 	mux.HandleFunc("GET /v1/orders/{id}", s.user(s.getOrder))
 	mux.HandleFunc("GET /v1/balances", s.user(s.balances))

@@ -378,3 +378,45 @@ func TestDatabaseRefusesNegativeAttempts(t *testing.T) {
 }
 
 var _ = errors.New
+
+// Two relays running at the same moment (two workers) must send a message to
+// the broker once. Found missing by mutation M9 in M9: without SKIP LOCKED
+// the money stayed right (a later guard refused the second settlement), but
+// the broker got the order twice and no test noticed.
+func TestTwoRelaysSendAMessageOnce(t *testing.T) {
+	a, f := setup(t, broker.Faults{}, 1)
+	s := newStub(f)
+	s.set(func(broker.Order) (broker.Report, error, bool) {
+		time.Sleep(300 * time.Millisecond) // keep the first relay inside its transaction
+		return broker.Report{}, nil, false
+	})
+	a.Broker = s
+	pendingBatches(t, a, f, "COMI")
+
+	var wg sync.WaitGroup
+	sent := make([]int, 2)
+	errs := make([]error, 2)
+	for i := range 2 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			sent[i], errs[i] = a.Relay(context.Background(), 1)
+		}()
+	}
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := s.total(); n != 1 {
+		t.Fatalf("the broker got the order %d times, want 1", n)
+	}
+	if sent[0]+sent[1] != 1 {
+		t.Fatalf("relays claimed %v messages, want 1 in total", sent)
+	}
+	if r := outbox(t, a)[0]; !r.Published || r.Attempts != 0 {
+		t.Fatalf("message: %+v, want published on the first try", r)
+	}
+	checkInvariants(t, a)
+}

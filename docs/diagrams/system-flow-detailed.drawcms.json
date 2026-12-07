@@ -1,0 +1,1831 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — رحلة طلب واحد بالتفصيل",
+    "diagramType": "architecture"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 100,
+        "y": -220
+      },
+      "data": {
+        "label": "ابدأ هنا",
+        "type": "annotation-callout",
+        "fillColor": "#fffbeb",
+        "strokeColor": "#a16207"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 180,
+        "height": 120
+      }
+    },
+    {
+      "id": "customer",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "data": {
+        "label": "العميل: أحمد ومنى",
+        "type": "arch-frontend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#2563eb"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 176,
+        "height": 112
+      }
+    },
+    {
+      "id": "admin",
+      "position": {
+        "x": 60,
+        "y": 300
+      },
+      "data": {
+        "label": "الإدارة: إيداع ومفاتيح ورفع إيقاف",
+        "type": "arch-frontend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#2563eb"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 304,
+        "height": 112
+      }
+    },
+    {
+      "id": "api",
+      "position": {
+        "x": 620,
+        "y": 160
+      },
+      "data": {
+        "label": "الواجهة: مفتاح لكل مستخدم ومفتاح منع تكرار",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 376,
+        "height": 112
+      }
+    },
+    {
+      "id": "orders",
+      "position": {
+        "x": 1180,
+        "y": 60
+      },
+      "data": {
+        "label": "الطلبات والحجز المشروط",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 216,
+        "height": 112
+      }
+    },
+    {
+      "id": "ledger",
+      "position": {
+        "x": 1740,
+        "y": 60
+      },
+      "data": {
+        "label": "الدفتر: قيد مزدوج مجموعه صفر",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 112
+      }
+    },
+    {
+      "id": "db",
+      "position": {
+        "x": 1780,
+        "y": 320
+      },
+      "data": {
+        "label": "بوستجرس: حساب محدود مايقدرش يمسح القيود",
+        "type": "infra-postgresql"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 352,
+        "height": 100
+      }
+    },
+    {
+      "id": "worker",
+      "position": {
+        "x": 1180,
+        "y": 420
+      },
+      "data": {
+        "label": "العامل: دورة كل دقيقة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 208,
+        "height": 112
+      }
+    },
+    {
+      "id": "engine",
+      "position": {
+        "x": 620,
+        "y": 520
+      },
+      "data": {
+        "label": "المحرك: هامش ١٪ وأسهم كاملة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 256,
+        "height": 112
+      }
+    },
+    {
+      "id": "outbox",
+      "position": {
+        "x": 60,
+        "y": 620
+      },
+      "data": {
+        "label": "الرسائل المؤجلة: في نفس المعاملة",
+        "type": "arch-messagebus",
+        "fillColor": "#ffffff",
+        "strokeColor": "#9333ea"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 296,
+        "height": 112
+      }
+    },
+    {
+      "id": "relay",
+      "position": {
+        "x": 60,
+        "y": 920
+      },
+      "data": {
+        "label": "الناقل: قفل يتخطى المقفول وإعادة محاولة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 352,
+        "height": 112
+      }
+    },
+    {
+      "id": "broker",
+      "position": {
+        "x": 620,
+        "y": 920
+      },
+      "data": {
+        "label": "السمسار الوهمي: رفض وجزئي وضياع رد وتكرار",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 368,
+        "height": 112
+      }
+    },
+    {
+      "id": "execs",
+      "position": {
+        "x": 1180,
+        "y": 920
+      },
+      "data": {
+        "label": "التنفيذات: رقم فريد لكل تنفيذ",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 272,
+        "height": 112
+      }
+    },
+    {
+      "id": "settle",
+      "position": {
+        "x": 1740,
+        "y": 920
+      },
+      "data": {
+        "label": "التسوية: قيد واحد والباقي للبيت",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 288,
+        "height": 112
+      }
+    },
+    {
+      "id": "recon",
+      "position": {
+        "x": 1740,
+        "y": 1220
+      },
+      "data": {
+        "label": "المطابقة: مطابق أو في الطريق أو فرق",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 320,
+        "height": 112
+      }
+    },
+    {
+      "id": "halt",
+      "position": {
+        "x": 1180,
+        "y": 1220
+      },
+      "data": {
+        "label": "إيقاف الأصل لحد ما حد يراجع",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 256,
+        "height": 112
+      }
+    },
+    {
+      "id": "sim",
+      "position": {
+        "x": 620,
+        "y": 1220
+      },
+      "data": {
+        "label": "المحاكاة والفاحص المستقل",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 232,
+        "height": 112
+      }
+    },
+    {
+      "id": "done",
+      "position": {
+        "x": 100,
+        "y": 1240
+      },
+      "data": {
+        "label": "النهاية: أرصدة مطابقة للسمسار",
+        "type": "annotation-summary",
+        "fillColor": "#fffbeb",
+        "strokeColor": "#a16207"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 272,
+        "height": 140
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-start-admin-1",
+      "source": "start",
+      "target": "admin",
+      "sourceHandle": "right",
+      "targetHandle": "top",
+      "label": "١. إيداع",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "١. إيداع",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Sequence Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 100,
+            "y": -220,
+            "width": 180,
+            "height": 120
+          },
+          "targetBounds": {
+            "x": 60,
+            "y": 300,
+            "width": 304,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 280,
+              "y": -160
+            },
+            {
+              "x": 304,
+              "y": -160
+            },
+            {
+              "x": 304,
+              "y": 276
+            },
+            {
+              "x": 212,
+              "y": 276
+            },
+            {
+              "x": 212,
+              "y": 300
+            }
+          ],
+          "source": {
+            "x": 280,
+            "y": -160
+          },
+          "target": {
+            "x": 212,
+            "y": 300
+          },
+          "label": {
+            "x": 357,
+            "y": 58
+          },
+          "labelWidth": 86,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "١. إيداع"
+        }
+      }
+    },
+    {
+      "id": "edge-admin-api-1",
+      "source": "admin",
+      "target": "api",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "إيداع مؤكد",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "إيداع مؤكد",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Sequence Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 300,
+            "width": 304,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 620,
+            "y": 160,
+            "width": 376,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 364,
+              "y": 356
+            },
+            {
+              "x": 596,
+              "y": 356
+            },
+            {
+              "x": 596,
+              "y": 216
+            },
+            {
+              "x": 620,
+              "y": 216
+            }
+          ],
+          "source": {
+            "x": 364,
+            "y": 356
+          },
+          "target": {
+            "x": 620,
+            "y": 216
+          },
+          "label": {
+            "x": 480,
+            "y": 332.5
+          },
+          "labelWidth": 103,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "إيداع مؤكد"
+        }
+      }
+    },
+    {
+      "id": "edge-customer-api-1",
+      "source": "customer",
+      "target": "api",
+      "sourceHandle": "right",
+      "targetHandle": "top",
+      "label": "٢. طلب شرا أو بيع",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٢. طلب شرا أو بيع",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Sequence Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 60,
+            "width": 176,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 620,
+            "y": 160,
+            "width": 376,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 236,
+              "y": 116
+            },
+            {
+              "x": 808,
+              "y": 116
+            },
+            {
+              "x": 808,
+              "y": 160
+            }
+          ],
+          "source": {
+            "x": 236,
+            "y": 116
+          },
+          "target": {
+            "x": 808,
+            "y": 160
+          },
+          "label": {
+            "x": 522,
+            "y": 92.5
+          },
+          "labelWidth": 163,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٢. طلب شرا أو بيع"
+        }
+      }
+    },
+    {
+      "id": "edge-api-orders-1",
+      "source": "api",
+      "target": "orders",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "٣. حفظ وحجز",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٣. حفظ وحجز",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 620,
+            "y": 160,
+            "width": 376,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1180,
+            "y": 60,
+            "width": 216,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 996,
+              "y": 216
+            },
+            {
+              "x": 1156,
+              "y": 216
+            },
+            {
+              "x": 1156,
+              "y": 116
+            },
+            {
+              "x": 1180,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 996,
+            "y": 216
+          },
+          "target": {
+            "x": 1180,
+            "y": 116
+          },
+          "label": {
+            "x": 1076,
+            "y": 192.5
+          },
+          "labelWidth": 112,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٣. حفظ وحجز"
+        }
+      }
+    },
+    {
+      "id": "edge-orders-ledger-1",
+      "source": "orders",
+      "target": "ledger",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "حجز الرصيد",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "حجز الرصيد",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1180,
+            "y": 60,
+            "width": 216,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1740,
+            "y": 60,
+            "width": 264,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1396,
+              "y": 116
+            },
+            {
+              "x": 1740,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 1396,
+            "y": 116
+          },
+          "target": {
+            "x": 1740,
+            "y": 116
+          },
+          "label": {
+            "x": 1568,
+            "y": 92.5
+          },
+          "labelWidth": 103,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "حجز الرصيد"
+        }
+      }
+    },
+    {
+      "id": "edge-ledger-db-1",
+      "source": "ledger",
+      "target": "db",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "قيود بس",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "قيود بس",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Fade Path",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1740,
+            "y": 60,
+            "width": 264,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1780,
+            "y": 320,
+            "width": 352,
+            "height": 100
+          },
+          "points": [
+            {
+              "x": 1872,
+              "y": 172
+            },
+            {
+              "x": 1872,
+              "y": 196
+            },
+            {
+              "x": 1956,
+              "y": 196
+            },
+            {
+              "x": 1956,
+              "y": 320
+            }
+          ],
+          "source": {
+            "x": 1872,
+            "y": 172
+          },
+          "target": {
+            "x": 1956,
+            "y": 320
+          },
+          "label": {
+            "x": 1907,
+            "y": 258
+          },
+          "labelWidth": 78,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "قيود بس"
+        }
+      }
+    },
+    {
+      "id": "edge-worker-orders-1",
+      "source": "worker",
+      "target": "orders",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "label": "٤. سحب المفتوح",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٤. سحب المفتوح",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1180,
+            "y": 420,
+            "width": 208,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1180,
+            "y": 60,
+            "width": 216,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1284,
+              "y": 420
+            },
+            {
+              "x": 1284,
+              "y": 396
+            },
+            {
+              "x": 1288,
+              "y": 396
+            },
+            {
+              "x": 1288,
+              "y": 172
+            }
+          ],
+          "source": {
+            "x": 1284,
+            "y": 420
+          },
+          "target": {
+            "x": 1288,
+            "y": 172
+          },
+          "label": {
+            "x": 1209.5,
+            "y": 284
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٤. سحب المفتوح"
+        }
+      }
+    },
+    {
+      "id": "edge-worker-engine-1",
+      "source": "worker",
+      "target": "engine",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "٥. تخطيط الدفعة",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٥. تخطيط الدفعة",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1180,
+            "y": 420,
+            "width": 208,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 620,
+            "y": 520,
+            "width": 256,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1180,
+              "y": 476
+            },
+            {
+              "x": 900,
+              "y": 476
+            },
+            {
+              "x": 900,
+              "y": 576
+            },
+            {
+              "x": 876,
+              "y": 576
+            }
+          ],
+          "source": {
+            "x": 1180,
+            "y": 476
+          },
+          "target": {
+            "x": 876,
+            "y": 576
+          },
+          "label": {
+            "x": 1040,
+            "y": 452.5
+          },
+          "labelWidth": 146,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٥. تخطيط الدفعة"
+        }
+      }
+    },
+    {
+      "id": "edge-engine-outbox-1",
+      "source": "engine",
+      "target": "outbox",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "٦. أمر ٨ أسهم",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٦. أمر ٨ أسهم",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 620,
+            "y": 520,
+            "width": 256,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 60,
+            "y": 620,
+            "width": 296,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 620,
+              "y": 576
+            },
+            {
+              "x": 380,
+              "y": 576
+            },
+            {
+              "x": 380,
+              "y": 676
+            },
+            {
+              "x": 356,
+              "y": 676
+            }
+          ],
+          "source": {
+            "x": 620,
+            "y": 576
+          },
+          "target": {
+            "x": 356,
+            "y": 676
+          },
+          "label": {
+            "x": 500,
+            "y": 552.5
+          },
+          "labelWidth": 129,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٦. أمر ٨ أسهم"
+        }
+      }
+    },
+    {
+      "id": "edge-outbox-relay-1",
+      "source": "outbox",
+      "target": "relay",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "٧. سحب الرسالة",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٧. سحب الرسالة",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 620,
+            "width": 296,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 60,
+            "y": 920,
+            "width": 352,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 208,
+              "y": 732
+            },
+            {
+              "x": 208,
+              "y": 756
+            },
+            {
+              "x": 236,
+              "y": 756
+            },
+            {
+              "x": 236,
+              "y": 920
+            }
+          ],
+          "source": {
+            "x": 208,
+            "y": 732
+          },
+          "target": {
+            "x": 236,
+            "y": 920
+          },
+          "label": {
+            "x": 157.5,
+            "y": 838
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٧. سحب الرسالة"
+        }
+      }
+    },
+    {
+      "id": "edge-relay-broker-1",
+      "source": "relay",
+      "target": "broker",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "٨. إرسال بنفس الرقم",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٨. إرسال بنفس الرقم",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Sequence Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 920,
+            "width": 352,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 620,
+            "y": 920,
+            "width": 368,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 412,
+              "y": 976
+            },
+            {
+              "x": 620,
+              "y": 976
+            }
+          ],
+          "source": {
+            "x": 412,
+            "y": 976
+          },
+          "target": {
+            "x": 620,
+            "y": 976
+          },
+          "label": {
+            "x": 516,
+            "y": 952.5
+          },
+          "labelWidth": 180,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٨. إرسال بنفس الرقم"
+        }
+      }
+    },
+    {
+      "id": "edge-broker-execs-1",
+      "source": "broker",
+      "target": "execs",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "٩. تقرير التنفيذ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "٩. تقرير التنفيذ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Sequence Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 620,
+            "y": 920,
+            "width": 368,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1180,
+            "y": 920,
+            "width": 272,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 988,
+              "y": 976
+            },
+            {
+              "x": 1180,
+              "y": 976
+            }
+          ],
+          "source": {
+            "x": 988,
+            "y": 976
+          },
+          "target": {
+            "x": 1180,
+            "y": 976
+          },
+          "label": {
+            "x": 1084,
+            "y": 952.5
+          },
+          "labelWidth": 154,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "٩. تقرير التنفيذ"
+        }
+      }
+    },
+    {
+      "id": "edge-execs-settle-1",
+      "source": "execs",
+      "target": "settle",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "١٠. تسوية",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "١٠. تسوية",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1180,
+            "y": 920,
+            "width": 272,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1740,
+            "y": 920,
+            "width": 288,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1452,
+              "y": 976
+            },
+            {
+              "x": 1740,
+              "y": 976
+            }
+          ],
+          "source": {
+            "x": 1452,
+            "y": 976
+          },
+          "target": {
+            "x": 1740,
+            "y": 976
+          },
+          "label": {
+            "x": 1596,
+            "y": 952.5
+          },
+          "labelWidth": 95,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "١٠. تسوية"
+        }
+      }
+    },
+    {
+      "id": "edge-settle-ledger-1",
+      "source": "settle",
+      "target": "ledger",
+      "sourceHandle": "top",
+      "targetHandle": "left",
+      "label": "قيد التسوية",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "قيد التسوية",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1740,
+            "y": 920,
+            "width": 288,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1740,
+            "y": 60,
+            "width": 264,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1884,
+              "y": 920
+            },
+            {
+              "x": 1884,
+              "y": 896
+            },
+            {
+              "x": 1716,
+              "y": 896
+            },
+            {
+              "x": 1716,
+              "y": 116
+            },
+            {
+              "x": 1740,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 1884,
+            "y": 920
+          },
+          "target": {
+            "x": 1740,
+            "y": 116
+          },
+          "label": {
+            "x": 1650,
+            "y": 506
+          },
+          "labelWidth": 112,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "قيد التسوية"
+        }
+      }
+    },
+    {
+      "id": "edge-recon-settle-1",
+      "source": "recon",
+      "target": "settle",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "label": "١١. مقارنة الأرصدة",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "١١. مقارنة الأرصدة",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Pulse",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1740,
+            "y": 1220,
+            "width": 320,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1740,
+            "y": 920,
+            "width": 288,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1900,
+              "y": 1220
+            },
+            {
+              "x": 1900,
+              "y": 1196
+            },
+            {
+              "x": 1884,
+              "y": 1196
+            },
+            {
+              "x": 1884,
+              "y": 1032
+            }
+          ],
+          "source": {
+            "x": 1900,
+            "y": 1220
+          },
+          "target": {
+            "x": 1884,
+            "y": 1032
+          },
+          "label": {
+            "x": 1788.5,
+            "y": 1114
+          },
+          "labelWidth": 171,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "١١. مقارنة الأرصدة"
+        }
+      }
+    },
+    {
+      "id": "edge-recon-halt-1",
+      "source": "recon",
+      "target": "halt",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "فرق مؤكد",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "فرق مؤكد",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Pulse",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1740,
+            "y": 1220,
+            "width": 320,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1180,
+            "y": 1220,
+            "width": 256,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1740,
+              "y": 1276
+            },
+            {
+              "x": 1436,
+              "y": 1276
+            }
+          ],
+          "source": {
+            "x": 1740,
+            "y": 1276
+          },
+          "target": {
+            "x": 1436,
+            "y": 1276
+          },
+          "label": {
+            "x": 1588,
+            "y": 1252.5
+          },
+          "labelWidth": 86,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "فرق مؤكد"
+        }
+      }
+    },
+    {
+      "id": "edge-sim-recon-1",
+      "source": "sim",
+      "target": "recon",
+      "sourceHandle": "right",
+      "targetHandle": "bottom",
+      "label": "١٢. فحص الثوابت",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "١٢. فحص الثوابت",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Orbit",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 620,
+            "y": 1220,
+            "width": 232,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1740,
+            "y": 1220,
+            "width": 320,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 852,
+              "y": 1276
+            },
+            {
+              "x": 876,
+              "y": 1276
+            },
+            {
+              "x": 876,
+              "y": 1356
+            },
+            {
+              "x": 1900,
+              "y": 1356
+            },
+            {
+              "x": 1900,
+              "y": 1332
+            }
+          ],
+          "source": {
+            "x": 852,
+            "y": 1276
+          },
+          "target": {
+            "x": 1900,
+            "y": 1332
+          },
+          "label": {
+            "x": 1388,
+            "y": 1379.5
+          },
+          "labelWidth": 146,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "١٢. فحص الثوابت"
+        }
+      }
+    },
+    {
+      "id": "edge-sim-done-1",
+      "source": "sim",
+      "target": "done",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "كله سليم",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "كله سليم",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Sequential Glow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 620,
+            "y": 1220,
+            "width": 232,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 100,
+            "y": 1240,
+            "width": 272,
+            "height": 140
+          },
+          "points": [
+            {
+              "x": 620,
+              "y": 1276
+            },
+            {
+              "x": 396,
+              "y": 1276
+            },
+            {
+              "x": 396,
+              "y": 1310
+            },
+            {
+              "x": 372,
+              "y": 1310
+            }
+          ],
+          "source": {
+            "x": 620,
+            "y": 1276
+          },
+          "target": {
+            "x": 372,
+            "y": 1310
+          },
+          "label": {
+            "x": 508,
+            "y": 1252.5
+          },
+          "labelWidth": 86,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "كله سليم"
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — رحلة طلب واحد بالتفصيل",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "ابدأ هنا: المثال اللي هنمشي بيه",
+              "description": "أحمد عايز يشتري سهم البنك التجاري الدولي بـ ١٠٠٠ جنيه، ومنى عايزة تبيع ٥ أسهم منه. سعر السهم ٨٠٫١٥ جنيه. هنتابع الطلبين من أول خطوة لآخر خطوة.",
+              "targets": [
+                {
+                  "targetId": "start",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "customer",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "١. الإيداع",
+              "description": "الإدارة بتسجّل إيداع أحمد بعد ما السمسار يأكد إن الفلوس وصلت. الإيداع قيد في الدفتر: حساب السمسار بالسالب وحساب أحمد بالموجب، والمجموع صفر.",
+              "targets": [
+                {
+                  "targetId": "admin",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "api",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-start-admin-1",
+                  "targetKind": "edge"
+                },
+                {
+                  "targetId": "edge-admin-api-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "٢. الطلب",
+              "description": "أحمد بيبعت طلب شرا بـ ١٠٠٠٠٠ قرش، ومعاه مفتاحه الخاص ومفتاح منع تكرار. لو النت قطع وبعت نفس الطلب تاني بنفس المفتاح، بيرجعله نفس الطلب ومفيش طلب جديد.",
+              "targets": [
+                {
+                  "targetId": "customer",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "api",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-customer-api-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "٣. الحفظ والحجز",
+              "description": "في معاملة واحدة: الطلب بيتحفظ، والـ ١٠٠٠ جنيه بتتنقل من رصيد أحمد المتاح لرصيد محجوز بتحديث مشروط. لو الرصيد مش كفاية، صفر صفوف بتتغير والطلب بيترفض. نفس الكلام لأسهم منى.",
+              "targets": [
+                {
+                  "targetId": "api",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "orders",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "ledger",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-api-orders-1",
+                  "targetKind": "edge"
+                },
+                {
+                  "targetId": "edge-orders-ledger-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-5",
+              "title": "قاعدة البيانات بتحمي نفسها",
+              "description": "البرنامج بيتصل بحساب محدود مايقدرش يعدّل أو يمسح أي قيد. حتى لو في الكود غلطة، قاعدة البيانات هترفض. التصحيح بيبقى بقيد عكسي بس.",
+              "targets": [
+                {
+                  "targetId": "ledger",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "db",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-ledger-db-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-6",
+              "title": "٤. العامل بيصحى",
+              "description": "كل دقيقة العامل بيسحب الطلبات المفتوحة لكل سهم بقفل يتخطى الصفوف المقفولة، علشان عاملين مايمسكوش نفس الطلب.",
+              "targets": [
+                {
+                  "targetId": "worker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "orders",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-worker-orders-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-7",
+              "title": "٥. التخطيط بالهامش",
+              "description": "المحرك بيحسب نصيب أحمد بسعر أعلى ١٪ (٨٠٫٩٥١٥) علشان لو السعر طلع: ١٢٫٣٥٣٠٧٥ سهم. منى بتبيع ٥. الصافي ٧٫٣٥٣٠٧٥ سهم، والسمسار مابيبيعش كسور، فبنطلب ٨ أسهم كاملة.",
+              "targets": [
+                {
+                  "targetId": "worker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "engine",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-worker-engine-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-8",
+              "title": "٦. الرسالة المؤجلة",
+              "description": "أمر شرا ٨ أسهم بيتكتب كرسالة في نفس معاملة الدفعة. لو البرنامج وقع بعدها على طول، الرسالة لسه محفوظة ومش هتضيع.",
+              "targets": [
+                {
+                  "targetId": "engine",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "outbox",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-engine-outbox-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-9",
+              "title": "٧. الناقل بيسحب الرسالة",
+              "description": "الناقل بيسحب الرسائل اللي لسه ماتبعتتش بقفل يتخطى المقفول. لو ناقلين اشتغلوا مع بعض، كل رسالة بتروح لواحد بس.",
+              "targets": [
+                {
+                  "targetId": "outbox",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "relay",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-outbox-relay-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-10",
+              "title": "٨. الإرسال للسمسار",
+              "description": "الأمر بيتبعت بنفس الرقم كل مرة. لو السمسار واقع أو الرد ضاع، الناقل بيعيد المحاولة بعدين، والسمسار بيعرف إنها إعادة ومابينفذش مرتين.",
+              "targets": [
+                {
+                  "targetId": "relay",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-relay-broker-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-11",
+              "title": "٩. تقرير التنفيذ",
+              "description": "السمسار نفّذ ٨ أسهم بـ ٨٠٫١٥ = ٦٤١٫٢٠ جنيه. كل تنفيذ ليه رقم فريد، فلو التقرير جه مرتين بيتسجل مرة واحدة.",
+              "targets": [
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "execs",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-broker-execs-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-12",
+              "title": "١٠. التسوية في قيد واحد",
+              "description": "أحمد بيدفع ١٠٠٠ جنيه وياخد ١٢٫٤٧٦٦٠٦ سهم. منى بتاخد ٤٠٠٫٧٥ جنيه. البيت بياخد الكسر الباقي ٠٫٥٢٣٣٩٤ سهم ويدفع ٤١٫٩٥ جنيه. ١٣ سهم داخلين = ١٣ سهم متوزعين، والفلوس مجموعها صفر.",
+              "targets": [
+                {
+                  "targetId": "execs",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "settle",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "ledger",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-execs-settle-1",
+                  "targetKind": "edge"
+                },
+                {
+                  "targetId": "edge-settle-ledger-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-13",
+              "title": "١١. المطابقة",
+              "description": "أرصدتنا من الدفتر بتتقارن بأرصدة السمسار. أمر لسه في الطريق مش فرق. فرق مؤكد بيوقف السهم ده بس لحد ما حد يراجعه ويكتب ملاحظة.",
+              "targets": [
+                {
+                  "targetId": "recon",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "settle",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "halt",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-recon-settle-1",
+                  "targetKind": "edge"
+                },
+                {
+                  "targetId": "edge-recon-halt-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-14",
+              "title": "١٢. الفاحص المستقل",
+              "description": "المحاكاة بتكرر ده آلاف المرات بأعطال وانهيارات وطلبات متوازية. بعد كل دورة فاحص مكتوب بـ SQL عادي بيتأكد من الثوابت الخمسة من غير ما يستخدم كود الدفتر.",
+              "targets": [
+                {
+                  "targetId": "sim",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "recon",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-sim-recon-1",
+                  "targetKind": "edge"
+                }
+              ]
+            },
+            {
+              "id": "beat-15",
+              "title": "النهاية",
+              "description": "١٢٠ تشغيلة، صفر مخالفات: مجموع كل أصل صفر، القيود متتغيرتش، مفيش رصيد سالب، مفيش تنفيذ مرتين، وأرصدتنا مطابقة للسمسار.",
+              "targets": [
+                {
+                  "targetId": "sim",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "done",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "edge-sim-done-1",
+                  "targetKind": "edge"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

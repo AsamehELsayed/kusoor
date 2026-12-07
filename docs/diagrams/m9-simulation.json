@@ -1,0 +1,220 @@
+{
+  "name": "كسور — المحاكاة وفحص الثوابت (م٩)",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "seed",
+      "label": "بذرة + سيناريو",
+      "type": "terminator",
+      "position": {
+        "x": 2000,
+        "y": 60
+      }
+    },
+    {
+      "id": "reset",
+      "label": "قاعدة بيانات نضيفة وسمسار وهمي بأعطال",
+      "type": "process",
+      "position": {
+        "x": 1450,
+        "y": 60
+      }
+    },
+    {
+      "id": "users",
+      "label": "إيداعات المستخدمين (السمسار الأول ثم الدفتر)",
+      "type": "process",
+      "position": {
+        "x": 900,
+        "y": 60
+      }
+    },
+    {
+      "id": "orders",
+      "label": "طلبات شرا وبيع عشوائية بمفاتيح منع تكرار",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 60
+      }
+    },
+    {
+      "id": "tick",
+      "label": "دورة العامل: دفعات ثم إرسال ثم مطابقة",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 360
+      }
+    },
+    {
+      "id": "faults",
+      "label": "أعطال: رفض، جزئي، ضياع رد، تكرار، وقوع، انهيار",
+      "type": "data",
+      "position": {
+        "x": 900,
+        "y": 360
+      }
+    },
+    {
+      "id": "check",
+      "label": "فحص كل دورة: الثوابت ١ و٢ و٣",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 660
+      }
+    },
+    {
+      "id": "ok",
+      "label": "كله سليم؟",
+      "type": "decision",
+      "position": {
+        "x": 900,
+        "y": 660
+      }
+    },
+    {
+      "id": "fail",
+      "label": "فشل: تسجيل الدورة والبذرة والفحص",
+      "type": "terminator",
+      "position": {
+        "x": 1450,
+        "y": 660
+      }
+    },
+    {
+      "id": "more",
+      "label": "فاضل دورات؟",
+      "type": "decision",
+      "position": {
+        "x": 350,
+        "y": 960
+      }
+    },
+    {
+      "id": "drain",
+      "label": "تصفية: السمسار يرجع وكل الرسايل تتبعت",
+      "type": "process",
+      "position": {
+        "x": 900,
+        "y": 960
+      }
+    },
+    {
+      "id": "final",
+      "label": "فحص نهائي: السمسار = الدفتر، تنفيذ مرة واحدة",
+      "type": "process",
+      "position": {
+        "x": 1450,
+        "y": 960
+      }
+    },
+    {
+      "id": "report",
+      "label": "تقرير JSON وبصمة للتكرار",
+      "type": "terminator",
+      "position": {
+        "x": 2000,
+        "y": 960
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "seed",
+      "target": "reset"
+    },
+    {
+      "source": "reset",
+      "target": "users"
+    },
+    {
+      "source": "users",
+      "target": "orders"
+    },
+    {
+      "source": "orders",
+      "target": "tick"
+    },
+    {
+      "source": "faults",
+      "target": "tick"
+    },
+    {
+      "source": "tick",
+      "target": "check"
+    },
+    {
+      "source": "check",
+      "target": "ok"
+    },
+    {
+      "source": "ok",
+      "target": "fail",
+      "label": "لأ"
+    },
+    {
+      "source": "ok",
+      "target": "more",
+      "label": "أيوه"
+    },
+    {
+      "source": "more",
+      "target": "orders",
+      "label": "أيوه"
+    },
+    {
+      "source": "more",
+      "target": "drain",
+      "label": "لأ"
+    },
+    {
+      "source": "drain",
+      "target": "final"
+    },
+    {
+      "source": "final",
+      "target": "report"
+    }
+  ],
+  "beats": [
+    {
+      "title": "التجهيز",
+      "description": "كل تشغيلة بتبدأ من بذرة. نفس البذرة بتدي نفس الأعطال ونفس الطلبات، فأي فشل يتكرر بالظبط.",
+      "nodeIds": [
+        "seed",
+        "reset",
+        "users"
+      ]
+    },
+    {
+      "title": "الدورات تحت أعطال",
+      "description": "في كل دورة طلبات جديدة، والعامل بيقفل الدفعات ويبعت للسمسار ويطابق. السمسار الوهمي بيرمي الأعطال حسب السيناريو.",
+      "nodeIds": [
+        "orders",
+        "tick",
+        "faults"
+      ]
+    },
+    {
+      "title": "الفحص بعد كل دورة",
+      "description": "فاحص مستقل بيقرا الجداول بـ SQL مباشر، مش بكود النظام، ويتأكد من الثوابت اللي لازم تفضل سليمة في كل لحظة.",
+      "nodeIds": [
+        "check",
+        "ok",
+        "fail",
+        "more"
+      ]
+    },
+    {
+      "title": "التصفية والفحص النهائي",
+      "description": "في الآخر السمسار بيرجع سليم، وكل حاجة بتتصفى، وبنقارن الدفتر بدفتر السمسار الوهمي نفسه، وبنطلع بصمة للنتيجة.",
+      "nodeIds": [
+        "drain",
+        "final",
+        "report"
+      ]
+    }
+  ]
+}

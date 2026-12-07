@@ -1,0 +1,25 @@
+PASS  health check                                               200
+PASS  admin creates a key for user 1250490900                    201
+PASS  admin creates a key for user 2250490900                    201
+PASS  a wrong admin token is refused                             403
+PASS  deposit 50,000 EGP for 1250490900, then the same deposit again 201 then 201
+PASS  deposit 50,000 EGP for 2250490900, then the same deposit again 201 then 201
+PASS  the retried deposit counted once                           available 5000000 reserved 0
+PASS  alice buys COMI for 12,345.67 EGP                          202 order 1
+PASS  the same request again returns the same order              202 order 1
+PASS  the same key with other data is a conflict                 409
+PASS  money reserved once                                        available 3765433 reserved 1234567
+PASS  no key: refused                                            401
+PASS  bob cannot see alice's order                               404
+PASS  buying with more than the balance is refused               422
+PASS  unknown ticker is refused                                  422
+PASS  a body naming another user is refused                      400
+PASS  bob buys FWRY for 7,777.77 EGP                             202
+PASS  alice's order is settled by the worker                     partially_filled
+PASS  alice paid at most what she reserved                       paid 1226295
+PASS  alice's cash = deposit - paid, nothing left reserved       available 3773705 reserved 0
+PASS  alice's COMI units = filled units                          153000000 units
+PASS  no asset is halted by reconciliation                       null
+
+0 failures
+exit 0
