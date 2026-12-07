@@ -91,3 +91,38 @@ SELECT * FROM outbox WHERE published_at IS NULL AND needs_attention ORDER BY id;
 
 -- name: GetExecution :one
 SELECT * FROM executions WHERE broker_exec_id = $1;
+
+-- A user's latest orders, with how far each one's batch has got.
+-- name: ListUserOrders :many
+SELECT sqlc.embed(o), b.status AS batch_status, bo.status AS broker_status
+FROM orders o
+LEFT JOIN batches b ON b.id = o.batch_id
+LEFT JOIN broker_orders bo ON bo.batch_id = b.id
+WHERE o.user_id = $1
+ORDER BY o.id DESC
+LIMIT 50;
+
+-- The queries below feed the demo screen only. They read and never write.
+-- name: RecentBatches :many
+SELECT * FROM batches ORDER BY id DESC LIMIT 20;
+
+-- name: BrokerOrdersForBatches :many
+SELECT * FROM broker_orders WHERE batch_id = ANY(sqlc.arg(batch_ids)::bigint[]) ORDER BY batch_id;
+
+-- name: ExecutionsForBatches :many
+SELECT bo.batch_id, e.units, e.cost
+FROM executions e
+JOIN broker_orders bo ON bo.id = e.broker_order_id
+WHERE bo.batch_id = ANY(sqlc.arg(batch_ids)::bigint[])
+ORDER BY e.id;
+
+-- name: OrdersForBatches :many
+SELECT * FROM orders WHERE batch_id = ANY(sqlc.arg(batch_ids)::bigint[]) ORDER BY id;
+
+-- name: SettlementLinesForBatches :many
+SELECT je.batch_id, a.owner_type, a.user_id, l.asset, l.amount
+FROM journal_entries je
+JOIN journal_lines l ON l.entry_id = je.id
+JOIN accounts a ON a.id = l.account_id
+WHERE je.kind = 'settlement' AND je.batch_id = ANY(sqlc.arg(batch_ids)::bigint[])
+ORDER BY je.batch_id, l.asset, l.id;

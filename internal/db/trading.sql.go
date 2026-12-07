@@ -46,6 +46,37 @@ func (q *Queries) BatchOrders(ctx context.Context, batchID *int64) ([]Order, err
 	return items, nil
 }
 
+const brokerOrdersForBatches = `-- name: BrokerOrdersForBatches :many
+SELECT id, batch_id, side, whole_shares, status, created_at FROM broker_orders WHERE batch_id = ANY($1::bigint[]) ORDER BY batch_id
+`
+
+func (q *Queries) BrokerOrdersForBatches(ctx context.Context, batchIds []int64) ([]BrokerOrder, error) {
+	rows, err := q.db.Query(ctx, brokerOrdersForBatches, batchIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []BrokerOrder
+	for rows.Next() {
+		var i BrokerOrder
+		if err := rows.Scan(
+			&i.ID,
+			&i.BatchID,
+			&i.Side,
+			&i.WholeShares,
+			&i.Status,
+			&i.CreatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const claimOpenOrders = `-- name: ClaimOpenOrders :many
 SELECT id, user_id, client_order_id, side, ticker, amount, qty, status, batch_id, filled_units, cash, created_at FROM orders
 WHERE ticker = $1 AND status = 'open'
@@ -140,6 +171,40 @@ func (q *Queries) ExecutionTotals(ctx context.Context, brokerOrderID int64) (Exe
 	var i ExecutionTotalsRow
 	err := row.Scan(&i.Units, &i.Cost)
 	return i, err
+}
+
+const executionsForBatches = `-- name: ExecutionsForBatches :many
+SELECT bo.batch_id, e.units, e.cost
+FROM executions e
+JOIN broker_orders bo ON bo.id = e.broker_order_id
+WHERE bo.batch_id = ANY($1::bigint[])
+ORDER BY e.id
+`
+
+type ExecutionsForBatchesRow struct {
+	BatchID int64 `json:"batch_id"`
+	Units   int64 `json:"units"`
+	Cost    int64 `json:"cost"`
+}
+
+func (q *Queries) ExecutionsForBatches(ctx context.Context, batchIds []int64) ([]ExecutionsForBatchesRow, error) {
+	rows, err := q.db.Query(ctx, executionsForBatches, batchIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ExecutionsForBatchesRow
+	for rows.Next() {
+		var i ExecutionsForBatchesRow
+		if err := rows.Scan(&i.BatchID, &i.Units, &i.Cost); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const finishOrder = `-- name: FinishOrder :execrows
@@ -424,6 +489,58 @@ func (q *Queries) InsertOutbox(ctx context.Context, arg InsertOutboxParams) erro
 	return err
 }
 
+const listUserOrders = `-- name: ListUserOrders :many
+SELECT o.id, o.user_id, o.client_order_id, o.side, o.ticker, o.amount, o.qty, o.status, o.batch_id, o.filled_units, o.cash, o.created_at, b.status AS batch_status, bo.status AS broker_status
+FROM orders o
+LEFT JOIN batches b ON b.id = o.batch_id
+LEFT JOIN broker_orders bo ON bo.batch_id = b.id
+WHERE o.user_id = $1
+ORDER BY o.id DESC
+LIMIT 50
+`
+
+type ListUserOrdersRow struct {
+	Order        Order   `json:"order"`
+	BatchStatus  *string `json:"batch_status"`
+	BrokerStatus *string `json:"broker_status"`
+}
+
+// A user's latest orders, with how far each one's batch has got.
+func (q *Queries) ListUserOrders(ctx context.Context, userID int64) ([]ListUserOrdersRow, error) {
+	rows, err := q.db.Query(ctx, listUserOrders, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUserOrdersRow
+	for rows.Next() {
+		var i ListUserOrdersRow
+		if err := rows.Scan(
+			&i.Order.ID,
+			&i.Order.UserID,
+			&i.Order.ClientOrderID,
+			&i.Order.Side,
+			&i.Order.Ticker,
+			&i.Order.Amount,
+			&i.Order.Qty,
+			&i.Order.Status,
+			&i.Order.BatchID,
+			&i.Order.FilledUnits,
+			&i.Order.Cash,
+			&i.Order.CreatedAt,
+			&i.BatchStatus,
+			&i.BrokerStatus,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const markOrderBatched = `-- name: MarkOrderBatched :execrows
 UPDATE orders SET status = 'batched', batch_id = $2 WHERE id = $1 AND status = 'open'
 `
@@ -448,6 +565,78 @@ UPDATE outbox SET published_at = now() WHERE id = $1
 func (q *Queries) MarkPublished(ctx context.Context, id int64) error {
 	_, err := q.db.Exec(ctx, markPublished, id)
 	return err
+}
+
+const ordersForBatches = `-- name: OrdersForBatches :many
+SELECT id, user_id, client_order_id, side, ticker, amount, qty, status, batch_id, filled_units, cash, created_at FROM orders WHERE batch_id = ANY($1::bigint[]) ORDER BY id
+`
+
+func (q *Queries) OrdersForBatches(ctx context.Context, batchIds []int64) ([]Order, error) {
+	rows, err := q.db.Query(ctx, ordersForBatches, batchIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Order
+	for rows.Next() {
+		var i Order
+		if err := rows.Scan(
+			&i.ID,
+			&i.UserID,
+			&i.ClientOrderID,
+			&i.Side,
+			&i.Ticker,
+			&i.Amount,
+			&i.Qty,
+			&i.Status,
+			&i.BatchID,
+			&i.FilledUnits,
+			&i.Cash,
+			&i.CreatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const recentBatches = `-- name: RecentBatches :many
+SELECT id, ticker, status, ref_price, buy_units, sell_units, created_at, settled_at, margin_bps FROM batches ORDER BY id DESC LIMIT 20
+`
+
+// The queries below feed the demo screen only. They read and never write.
+func (q *Queries) RecentBatches(ctx context.Context) ([]Batch, error) {
+	rows, err := q.db.Query(ctx, recentBatches)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Batch
+	for rows.Next() {
+		var i Batch
+		if err := rows.Scan(
+			&i.ID,
+			&i.Ticker,
+			&i.Status,
+			&i.RefPrice,
+			&i.BuyUnits,
+			&i.SellUnits,
+			&i.CreatedAt,
+			&i.SettledAt,
+			&i.MarginBps,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const recordOutboxFailure = `-- name: RecordOutboxFailure :exec
@@ -515,6 +704,49 @@ func (q *Queries) SetBrokerOrderStatus(ctx context.Context, arg SetBrokerOrderSt
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const settlementLinesForBatches = `-- name: SettlementLinesForBatches :many
+SELECT je.batch_id, a.owner_type, a.user_id, l.asset, l.amount
+FROM journal_entries je
+JOIN journal_lines l ON l.entry_id = je.id
+JOIN accounts a ON a.id = l.account_id
+WHERE je.kind = 'settlement' AND je.batch_id = ANY($1::bigint[])
+ORDER BY je.batch_id, l.asset, l.id
+`
+
+type SettlementLinesForBatchesRow struct {
+	BatchID   *int64 `json:"batch_id"`
+	OwnerType string `json:"owner_type"`
+	UserID    *int64 `json:"user_id"`
+	Asset     string `json:"asset"`
+	Amount    int64  `json:"amount"`
+}
+
+func (q *Queries) SettlementLinesForBatches(ctx context.Context, batchIds []int64) ([]SettlementLinesForBatchesRow, error) {
+	rows, err := q.db.Query(ctx, settlementLinesForBatches, batchIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []SettlementLinesForBatchesRow
+	for rows.Next() {
+		var i SettlementLinesForBatchesRow
+		if err := rows.Scan(
+			&i.BatchID,
+			&i.OwnerType,
+			&i.UserID,
+			&i.Asset,
+			&i.Amount,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const stuckOutbox = `-- name: StuckOutbox :many

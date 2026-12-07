@@ -46,7 +46,14 @@ goose up
 go run ./cmd/api
 ```
 
-## تجربة سريعة
+## صفحة التجربة
+صفحة في المتصفح تجرب منها الإيداع والطلبات وتشوف الدفعات وقيودها. محتاجة Node كمان.
+```powershell
+./scripts/demo.ps1
+```
+افتح `http://127.0.0.1:8080` والصق مفتاح الإدارة اللي السكربت طبعه. كل تشغيلة بتبدأ بقاعدة تجربة فاضية اسمها `kusoor_demo`. وضع التجربة بيشتغل على جهازك بس.
+
+## تجربة سريعة من سطر الأوامر
 المستخدم بيدخل بمفتاح شخصي بتطلعه الإدارة. الإيداع عملية إدارة.
 ```powershell
 $admin = @{ Authorization = "Bearer $env:ADMIN_TOKEN" }
@@ -65,6 +72,7 @@ Invoke-RestMethod -Uri http://localhost:8080/v1/balances -Headers $user
 |---|---|---|
 | `POST /v1/orders` | مستخدم | أمر شراء (`amount_piastres`) أو بيع (`qty_units`) |
 | `GET /v1/orders/{id}` | مستخدم | أوامره هو بس |
+| `GET /v1/orders` | مستخدم | آخر ٥٠ أمر ليه |
 | `GET /v1/balances` | مستخدم | أرصدته |
 | `POST /v1/admin/users/{id}/keys` | إدارة | مفتاح جديد |
 | `DELETE /v1/admin/keys/{id}` | إدارة | إلغاء مفتاح |

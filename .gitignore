@@ -9,3 +9,7 @@ coverage.out
 __pycache__/
 # old material from the rejected first idea, kept locally only
 _old/
+
+# front end
+web/node_modules/
+web/dist/

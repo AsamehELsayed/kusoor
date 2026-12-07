@@ -37,6 +37,7 @@ type Config struct {
 	AdminToken string    // at least MinAdminToken characters
 	Broker     Depositor // where confirmed deposits land first
 	MaxBody    int64     // bytes; default 64 KiB
+	Demo       *Demo     // nil unless this is a local try-out
 }
 
 // MinAdminToken is the shortest admin token the server accepts.
@@ -52,6 +53,11 @@ func New(cfg Config) (*Server, error) {
 	}
 	if cfg.MaxBody <= 0 {
 		cfg.MaxBody = 64 << 10
+	}
+	if cfg.Demo != nil {
+		if err := checkDemo(cfg.Demo); err != nil {
+			return nil, err
+		}
 	}
 	return &Server{cfg: cfg}, nil
 }
@@ -73,6 +79,7 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("ok")) })
 	mux.HandleFunc("POST /v1/orders", s.user(s.placeOrder))
+	mux.HandleFunc("GET /v1/orders", s.user(s.listOrders))
 	mux.HandleFunc("GET /v1/orders/{id}", s.user(s.getOrder))
 	mux.HandleFunc("GET /v1/balances", s.user(s.balances))
 	mux.HandleFunc("POST /v1/admin/users/{id}/keys", s.admin(s.createKey))
@@ -80,6 +87,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /v1/admin/deposits", s.admin(s.deposit))
 	mux.HandleFunc("GET /v1/admin/halts", s.admin(s.halts))
 	mux.HandleFunc("POST /v1/admin/halts/{asset}/resolve", s.admin(s.resolveHalt))
+	if s.cfg.Demo != nil {
+		s.demoRoutes(mux)
+	}
 	return s.recoverMW(headers(mux))
 }
 
@@ -257,6 +267,15 @@ func (s *Server) getOrder(w http.ResponseWriter, r *http.Request, uid int64) {
 		return
 	}
 	writeJSON(w, http.StatusOK, o)
+}
+
+func (s *Server) listOrders(w http.ResponseWriter, r *http.Request, uid int64) {
+	rows, err := s.cfg.App.UserOrders(r.Context(), uid)
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, rows)
 }
 
 func (s *Server) balances(w http.ResponseWriter, r *http.Request, uid int64) {

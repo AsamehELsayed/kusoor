@@ -58,11 +58,19 @@ func main() {
 	}
 	go (&worker.Worker{App: a, Interval: interval}).Run(ctx)
 
-	api, err := httpapi.New(httpapi.Config{App: a, AdminToken: mustEnv("ADMIN_TOKEN"), Broker: fake})
+	addr := envOr("HTTP_ADDR", ":8080")
+	cfgAPI := httpapi.Config{App: a, AdminToken: mustEnv("ADMIN_TOKEN"), Broker: fake}
+	if os.Getenv("DEMO_MODE") == "1" {
+		if err := httpapi.CheckDemoAddr(addr); err != nil {
+			log.Fatal(err)
+		}
+		cfgAPI.Demo = &httpapi.Demo{Dir: envOr("WEB_DIR", "web/dist"), Tickers: []string{"COMI", "FWRY", "TMGH"}}
+	}
+	api, err := httpapi.New(cfgAPI)
 	if err != nil {
 		log.Fatal(err)
 	}
-	srv := api.HTTPServer(envOr("HTTP_ADDR", ":8080"))
+	srv := api.HTTPServer(addr)
 	go func() {
 		<-ctx.Done()
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)

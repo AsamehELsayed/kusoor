@@ -1,0 +1,141 @@
+{
+  "name": "كسور — واجهة التجربة (م١٠)",
+  "diagramType": "architecture",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "المتصفح: صفحة التجربة",
+      "type": "arch-frontend",
+      "position": {
+        "x": 1360,
+        "y": 300
+      }
+    },
+    {
+      "id": "server",
+      "label": "سيرفر جو على الجهاز بس",
+      "type": "arch-backend",
+      "position": {
+        "x": 700,
+        "y": 300
+      }
+    },
+    {
+      "id": "files",
+      "label": "ملفات الواجهة المبنية",
+      "type": "arch-frontend",
+      "position": {
+        "x": 704,
+        "y": 40
+      }
+    },
+    {
+      "id": "old",
+      "label": "المسارات الحالية: إيداع، طلب، أرصدة، إيقاف",
+      "type": "arch-backend",
+      "position": {
+        "x": 620,
+        "y": 560
+      }
+    },
+    {
+      "id": "read",
+      "label": "مسارات قراءة جديدة: طلباتي، أسعار، دفعات",
+      "type": "arch-backend",
+      "position": {
+        "x": 40,
+        "y": 300
+      }
+    },
+    {
+      "id": "app",
+      "label": "طبقة التطبيق والعامل",
+      "type": "arch-backend",
+      "position": {
+        "x": 708,
+        "y": 820
+      }
+    },
+    {
+      "id": "db",
+      "label": "قاعدة بيانات التجربة",
+      "type": "arch-backend",
+      "position": {
+        "x": 60,
+        "y": 820
+      }
+    },
+    {
+      "id": "broker",
+      "label": "السمسار الوهمي",
+      "type": "arch-external",
+      "position": {
+        "x": 1360,
+        "y": 820
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "browser",
+      "target": "server"
+    },
+    {
+      "source": "server",
+      "target": "files"
+    },
+    {
+      "source": "server",
+      "target": "old"
+    },
+    {
+      "source": "server",
+      "target": "read"
+    },
+    {
+      "source": "old",
+      "target": "app"
+    },
+    {
+      "source": "app",
+      "target": "db"
+    },
+    {
+      "source": "read",
+      "target": "db",
+      "label": "قراءة بس"
+    },
+    {
+      "source": "app",
+      "target": "broker"
+    }
+  ],
+  "beats": [
+    {
+      "title": "سيرفر واحد",
+      "description": "نفس سيرفر جو بيقدّم الصفحة وبيرد على طلباتها، وعلى الجهاز بس.",
+      "nodeIds": [
+        "browser",
+        "server",
+        "files"
+      ]
+    },
+    {
+      "title": "الكتابة",
+      "description": "أي تغيير في الفلوس بيعدي من المسارات الحالية بنفس الحماية.",
+      "nodeIds": [
+        "old",
+        "app",
+        "broker"
+      ]
+    },
+    {
+      "title": "القراءة",
+      "description": "المسارات الجديدة بتقرا بس علشان تبان الدفعات والقيود.",
+      "nodeIds": [
+        "read",
+        "db"
+      ]
+    }
+  ]
+}

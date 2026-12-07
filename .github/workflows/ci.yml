@@ -52,3 +52,18 @@ jobs:
           go run -tags="$GOOSE_TAGS" "$GOOSE" -dir db/migrations postgres "$DATABASE_URL" up
 
       - run: go test -race -count=1 ./...
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
