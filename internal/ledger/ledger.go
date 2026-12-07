@@ -118,24 +118,14 @@ func Post(ctx context.Context, tx pgx.Tx, e Entry) (int64, error) {
 	if err := e.validate(); err != nil {
 		return 0, err
 	}
+	accts, err := perAccount(e.Lines)
+	if err != nil {
+		return 0, err
+	}
 
 	q := db.New(tx)
-	// A line that moves nothing is not stored, so the database never sees its
-	// asset. Check it here against the account.
-	for i, l := range e.Lines {
-		if l.Amount != 0 {
-			continue
-		}
-		asset, err := q.AccountAsset(ctx, l.AccountID)
-		if errors.Is(err, pgx.ErrNoRows) {
-			return 0, fmt.Errorf("%w: line %d uses unknown account %d", ErrInvalid, i, l.AccountID)
-		}
-		if err != nil {
-			return 0, fmt.Errorf("account asset: %w", err)
-		}
-		if asset != l.Asset {
-			return 0, fmt.Errorf("%w: line %d says %s but account %d holds %s", ErrInvalid, i, l.Asset, l.AccountID, asset)
-		}
+	if err := checkZeroLines(ctx, q, e.Lines); err != nil {
+		return 0, err
 	}
 	id, err := q.InsertEntry(ctx, db.InsertEntryParams{Kind: e.Kind, IdempotencyKey: e.Key, BatchID: e.BatchID, ReversesID: e.ReversesID})
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -160,24 +150,145 @@ func Post(ctx context.Context, tx pgx.Tx, e Entry) (int64, error) {
 	if err := q.InsertLines(ctx, ins); err != nil {
 		return 0, fmt.Errorf("insert lines: %w", err)
 	}
-	// Balances are updated in account order. Two entries that touch the same
-	// accounts in opposite order would otherwise lock them in opposite order
-	// and deadlock.
-	lines := append([]Line(nil), e.Lines...)
-	sort.SliceStable(lines, func(a, b int) bool { return lines[a].AccountID < lines[b].AccountID })
-	for _, l := range lines {
-		n, err := q.ApplyLine(ctx, db.ApplyLineParams{AccountID: l.AccountID, Used: l.Used, Amount: l.Amount})
-		if isConstraint(err, pgCheckFailed, balanceCheck) {
-			return 0, fmt.Errorf("%w: account %d", ErrInsufficient, l.AccountID)
-		}
-		if err != nil {
-			return 0, fmt.Errorf("apply line to account %d: %w", l.AccountID, err)
-		}
-		if n != 1 {
-			return 0, fmt.Errorf("apply line to account %d: reservation smaller than %d", l.AccountID, l.Used)
-		}
+	if err := applyBalances(ctx, q, accts); err != nil {
+		return 0, err
 	}
 	return id, nil
+}
+
+// checkZeroLines checks, in one query, the asset of every line that moves
+// nothing. Such a line is not stored, so the database never sees its asset.
+func checkZeroLines(ctx context.Context, q *db.Queries, lines []Line) error {
+	var ids []int64
+	for _, l := range lines {
+		if l.Amount == 0 {
+			ids = append(ids, l.AccountID)
+		}
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	rows, err := q.AccountAssets(ctx, ids)
+	if err != nil {
+		return fmt.Errorf("account assets: %w", err)
+	}
+	assets := make(map[int64]string, len(rows))
+	for _, r := range rows {
+		assets[r.ID] = r.Asset
+	}
+	for i, l := range lines {
+		if l.Amount != 0 {
+			continue
+		}
+		asset, ok := assets[l.AccountID]
+		if !ok {
+			return fmt.Errorf("%w: line %d uses unknown account %d", ErrInvalid, i, l.AccountID)
+		}
+		if asset != l.Asset {
+			return fmt.Errorf("%w: line %d says %s but account %d holds %s", ErrInvalid, i, l.Asset, l.AccountID, asset)
+		}
+	}
+	return nil
+}
+
+// move is what one entry does to one account: the sum of its lines.
+type move struct {
+	accountID    int64
+	used, amount int64
+}
+
+// perAccount sums the lines of each account and returns them in account
+// order. A sum that does not fit in int64 is refused: every asset can sum to
+// zero while one account's own lines overflow.
+func perAccount(lines []Line) ([]move, error) {
+	byID := map[int64]*move{}
+	var out []*move
+	for _, l := range lines {
+		m := byID[l.AccountID]
+		if m == nil {
+			m = &move{accountID: l.AccountID}
+			byID[l.AccountID] = m
+			out = append(out, m)
+		}
+		var ok bool
+		if m.used, ok = add(m.used, l.Used); !ok {
+			return nil, fmt.Errorf("%w: reservation used on account %d", ErrOverflow, l.AccountID)
+		}
+		if m.amount, ok = add(m.amount, l.Amount); !ok {
+			return nil, fmt.Errorf("%w: lines of account %d", ErrOverflow, l.AccountID)
+		}
+	}
+	sort.Slice(out, func(a, b int) bool { return out[a].accountID < out[b].accountID })
+	moves := make([]move, len(out))
+	for i, m := range out {
+		moves[i] = *m
+	}
+	return moves, nil
+}
+
+// add returns a+b and whether it fit in int64.
+func add(a, b int64) (int64, bool) {
+	if (b > 0 && a > math.MaxInt64-b) || (b < 0 && a < math.MinInt64-b) {
+		return 0, false
+	}
+	return a + b, true
+}
+
+// applyBalances updates every account of an entry with a fixed number of
+// statements, whatever the number of lines:
+//  1. lock the balance rows in account order (two entries on the same
+//     accounts lock them in the same order, so they cannot deadlock);
+//  2. check each account in that order: the reservation covers what the entry
+//     uses, and available does not go below zero (brokers may);
+//  3. one conditional update for all of them, and every row must change.
+//
+// Only where each account ends up is checked, not the order of its lines: the
+// entry is atomic, so nobody can see a state between two of its lines.
+func applyBalances(ctx context.Context, q *db.Queries, moves []move) error {
+	ids := make([]int64, len(moves))
+	used := make([]int64, len(moves))
+	amounts := make([]int64, len(moves))
+	for i, m := range moves {
+		ids[i], used[i], amounts[i] = m.accountID, m.used, m.amount
+	}
+	rows, err := q.LockBalances(ctx, ids)
+	if err != nil {
+		return fmt.Errorf("lock balances: %w", err)
+	}
+	locked := make(map[int64]db.LockBalancesRow, len(rows))
+	for _, r := range rows {
+		locked[r.AccountID] = r
+	}
+	for _, m := range moves {
+		r, ok := locked[m.accountID]
+		if !ok {
+			return fmt.Errorf("%w: account %d has no balance", ErrInvalid, m.accountID)
+		}
+		if r.Reserved < m.used {
+			return fmt.Errorf("apply to account %d: reservation %d smaller than %d", m.accountID, r.Reserved, m.used)
+		}
+		after, ok := add(r.Available, m.used)
+		if ok {
+			after, ok = add(after, m.amount)
+		}
+		if !ok {
+			return fmt.Errorf("%w: balance of account %d", ErrOverflow, m.accountID)
+		}
+		if after < 0 && r.OwnerType != OwnerBroker {
+			return fmt.Errorf("%w: account %d", ErrInsufficient, m.accountID)
+		}
+	}
+	n, err := q.ApplyBalances(ctx, db.ApplyBalancesParams{AccountIds: ids, Used: used, Amounts: amounts})
+	if isConstraint(err, pgCheckFailed, balanceCheck) {
+		return fmt.Errorf("%w: %v", ErrInsufficient, err)
+	}
+	if err != nil {
+		return fmt.Errorf("apply balances: %w", err)
+	}
+	if n != int64(len(moves)) {
+		return fmt.Errorf("apply balances: %d of %d accounts changed", n, len(moves))
+	}
+	return nil
 }
 
 // Reverse posts a new entry that undoes entryID: the same accounts with the

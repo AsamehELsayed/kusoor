@@ -11,15 +11,34 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const accountAsset = `-- name: AccountAsset :one
-SELECT asset FROM accounts WHERE id = $1
+const accountAssets = `-- name: AccountAssets :many
+SELECT id, asset FROM accounts WHERE id = ANY($1::bigint[])
 `
 
-func (q *Queries) AccountAsset(ctx context.Context, id int64) (string, error) {
-	row := q.db.QueryRow(ctx, accountAsset, id)
-	var asset string
-	err := row.Scan(&asset)
-	return asset, err
+type AccountAssetsRow struct {
+	ID    int64  `json:"id"`
+	Asset string `json:"asset"`
+}
+
+// The assets of many accounts at once (Post checks lines that move nothing).
+func (q *Queries) AccountAssets(ctx context.Context, ids []int64) ([]AccountAssetsRow, error) {
+	rows, err := q.db.Query(ctx, accountAssets, ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []AccountAssetsRow
+	for rows.Next() {
+		var i AccountAssetsRow
+		if err := rows.Scan(&i.ID, &i.Asset); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const accountLineSum = `-- name: AccountLineSum :one
@@ -33,24 +52,31 @@ func (q *Queries) AccountLineSum(ctx context.Context, accountID int64) (int64, e
 	return column_1, err
 }
 
-const applyLine = `-- name: ApplyLine :execrows
-UPDATE balances
-SET reserved = reserved - $1,
-    available = available + $1 + $2,
-    version = version + 1
-WHERE account_id = $3 AND reserved >= $1
+const applyBalances = `-- name: ApplyBalances :execrows
+UPDATE balances b
+SET reserved = b.reserved - u.used,
+    available = b.available + u.used + u.amount,
+    version = b.version + 1
+FROM (SELECT unnest($1::bigint[]) AS account_id,
+             unnest($2::bigint[]) AS used,
+             unnest($3::bigint[]) AS amount) u
+WHERE b.account_id = u.account_id
+  AND b.reserved >= u.used
+  AND (b.owner_type = 'broker' OR b.available + u.used + u.amount >= 0)
 `
 
-type ApplyLineParams struct {
-	Used      int64 `json:"used"`
-	Amount    int64 `json:"amount"`
-	AccountID int64 `json:"account_id"`
+type ApplyBalancesParams struct {
+	AccountIds []int64 `json:"account_ids"`
+	Used       []int64 `json:"used"`
+	Amounts    []int64 `json:"amounts"`
 }
 
-// Moves `used` out of reserved and applies the journal amount to available:
-// reserved -= used; available += used + amount.
-func (q *Queries) ApplyLine(ctx context.Context, arg ApplyLineParams) (int64, error) {
-	result, err := q.db.Exec(ctx, applyLine, arg.Used, arg.Amount, arg.AccountID)
+// One update for every account of an entry. Per account: reserved -= used;
+// available += used + amount. The arrays hold one row per account (Post sums
+// the lines first). The conditions repeat the checks Post already made, so a
+// row that does not fit is skipped and Post sees fewer rows than accounts.
+func (q *Queries) ApplyBalances(ctx context.Context, arg ApplyBalancesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, applyBalances, arg.AccountIds, arg.Used, arg.Amounts)
 	if err != nil {
 		return 0, err
 	}
@@ -396,6 +422,48 @@ func (q *Queries) JournalWatermark(ctx context.Context) (int64, error) {
 	var column_1 int64
 	err := row.Scan(&column_1)
 	return column_1, err
+}
+
+const lockBalances = `-- name: LockBalances :many
+SELECT account_id, owner_type, available, reserved
+FROM balances
+WHERE account_id = ANY($1::bigint[])
+ORDER BY account_id
+FOR UPDATE
+`
+
+type LockBalancesRow struct {
+	AccountID int64  `json:"account_id"`
+	OwnerType string `json:"owner_type"`
+	Available int64  `json:"available"`
+	Reserved  int64  `json:"reserved"`
+}
+
+// Locks the balance rows of an entry in account order, so two entries that
+// touch the same accounts always lock them in the same order (no deadlock).
+func (q *Queries) LockBalances(ctx context.Context, accountIds []int64) ([]LockBalancesRow, error) {
+	rows, err := q.db.Query(ctx, lockBalances, accountIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []LockBalancesRow
+	for rows.Next() {
+		var i LockBalancesRow
+		if err := rows.Scan(
+			&i.AccountID,
+			&i.OwnerType,
+			&i.Available,
+			&i.Reserved,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const nextReconciliationRun = `-- name: NextReconciliationRun :one

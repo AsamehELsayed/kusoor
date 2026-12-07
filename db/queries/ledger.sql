@@ -34,14 +34,30 @@ UPDATE balances
 SET available = available - sqlc.arg(amount), reserved = reserved + sqlc.arg(amount), version = version + 1
 WHERE account_id = sqlc.arg(account_id) AND available >= sqlc.arg(amount);
 
--- Moves `used` out of reserved and applies the journal amount to available:
--- reserved -= used; available += used + amount.
--- name: ApplyLine :execrows
-UPDATE balances
-SET reserved = reserved - sqlc.arg(used),
-    available = available + sqlc.arg(used) + sqlc.arg(amount),
-    version = version + 1
-WHERE account_id = sqlc.arg(account_id) AND reserved >= sqlc.arg(used);
+-- Locks the balance rows of an entry in account order, so two entries that
+-- touch the same accounts always lock them in the same order (no deadlock).
+-- name: LockBalances :many
+SELECT account_id, owner_type, available, reserved
+FROM balances
+WHERE account_id = ANY(sqlc.arg(account_ids)::bigint[])
+ORDER BY account_id
+FOR UPDATE;
+
+-- One update for every account of an entry. Per account: reserved -= used;
+-- available += used + amount. The arrays hold one row per account (Post sums
+-- the lines first). The conditions repeat the checks Post already made, so a
+-- row that does not fit is skipped and Post sees fewer rows than accounts.
+-- name: ApplyBalances :execrows
+UPDATE balances b
+SET reserved = b.reserved - u.used,
+    available = b.available + u.used + u.amount,
+    version = b.version + 1
+FROM (SELECT unnest(sqlc.arg(account_ids)::bigint[]) AS account_id,
+             unnest(sqlc.arg(used)::bigint[]) AS used,
+             unnest(sqlc.arg(amounts)::bigint[]) AS amount) u
+WHERE b.account_id = u.account_id
+  AND b.reserved >= u.used
+  AND (b.owner_type = 'broker' OR b.available + u.used + u.amount >= 0);
 
 -- name: AccountLineSum :one
 SELECT COALESCE(sum(amount), 0)::bigint FROM journal_lines WHERE account_id = $1;
@@ -133,8 +149,9 @@ FROM journal_lines l JOIN journal_entries e ON e.id = l.entry_id
 WHERE e.idempotency_key = $1
 ORDER BY l.id;
 
--- name: AccountAsset :one
-SELECT asset FROM accounts WHERE id = $1;
+-- The assets of many accounts at once (Post checks lines that move nothing).
+-- name: AccountAssets :many
+SELECT id, asset FROM accounts WHERE id = ANY(sqlc.arg(ids)::bigint[]);
 
 -- name: InsertAPIKey :one
 INSERT INTO api_keys (user_id, key_hash) VALUES ($1, $2) RETURNING id;

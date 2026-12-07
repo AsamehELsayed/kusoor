@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "م٩٫٢ — تحديث الأرصدة قبل وبعد",
+    "diagramType": "architecture"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "b_post",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "data": {
+        "label": "قبل: قيد التسوية فيه ٢٠٠٠٠ سطر",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 112
+      }
+    },
+    {
+      "id": "b_sort",
+      "position": {
+        "x": 640,
+        "y": 60
+      },
+      "data": {
+        "label": "ترتيب السطور برقم الحساب",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 232,
+        "height": 112
+      }
+    },
+    {
+      "id": "b_upd",
+      "position": {
+        "x": 1220,
+        "y": 60
+      },
+      "data": {
+        "label": "جملة تحديث لكل سطر: ٢٠٠٠٠ رحلة",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 112
+      }
+    },
+    {
+      "id": "b_res",
+      "position": {
+        "x": 1800,
+        "y": 60
+      },
+      "data": {
+        "label": "حوالي ٠٫٧ مللي ثانية لكل سطر",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_sum",
+      "position": {
+        "x": 60,
+        "y": 420
+      },
+      "data": {
+        "label": "بعد: جمع سطور كل حساب في الذاكرة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 296,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_lock",
+      "position": {
+        "x": 640,
+        "y": 420
+      },
+      "data": {
+        "label": "جملة قفل واحدة بترتيب الحساب",
+        "type": "arch-security",
+        "fillColor": "#ffffff",
+        "strokeColor": "#ea580c"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_chk",
+      "position": {
+        "x": 1220,
+        "y": 420
+      },
+      "data": {
+        "label": "فحص الحجز والرصيد السالب لكل حساب",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 304,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_upd",
+      "position": {
+        "x": 1800,
+        "y": 420
+      },
+      "data": {
+        "label": "جملة تحديث واحدة لكل الحسابات",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 272,
+        "height": 112
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-b_post-b_sort-1",
+      "source": "b_post",
+      "target": "b_sort",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "منع القفل المتبادل",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "منع القفل المتبادل",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 60,
+            "width": 280,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 640,
+            "y": 60,
+            "width": 232,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 340,
+              "y": 116
+            },
+            {
+              "x": 640,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 340,
+            "y": 116
+          },
+          "target": {
+            "x": 640,
+            "y": 116
+          },
+          "label": {
+            "x": 490,
+            "y": 92.5
+          },
+          "labelWidth": 171,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "منع القفل المتبادل"
+        }
+      }
+    },
+    {
+      "id": "edge-b_sort-b_upd-2",
+      "source": "b_sort",
+      "target": "b_upd",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "سطر سطر",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "سطر سطر",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 640,
+            "y": 60,
+            "width": 232,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1220,
+            "y": 60,
+            "width": 280,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 872,
+              "y": 116
+            },
+            {
+              "x": 1220,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 872,
+            "y": 116
+          },
+          "target": {
+            "x": 1220,
+            "y": 116
+          },
+          "label": {
+            "x": 1046,
+            "y": 92.5
+          },
+          "labelWidth": 78,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "سطر سطر"
+        }
+      }
+    },
+    {
+      "id": "edge-b_upd-b_res-3",
+      "source": "b_upd",
+      "target": "b_res",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "نمو مع السطور",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "نمو مع السطور",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1220,
+            "y": 60,
+            "width": 280,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1800,
+            "y": 60,
+            "width": 264,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1500,
+              "y": 116
+            },
+            {
+              "x": 1800,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 1500,
+            "y": 116
+          },
+          "target": {
+            "x": 1800,
+            "y": 116
+          },
+          "label": {
+            "x": 1650,
+            "y": 92.5
+          },
+          "labelWidth": 129,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "نمو مع السطور"
+        }
+      }
+    },
+    {
+      "id": "edge-a_sum-a_lock-4",
+      "source": "a_sum",
+      "target": "a_lock",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "مصفوفة حسابات",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "مصفوفة حسابات",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 420,
+            "width": 296,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 640,
+            "y": 420,
+            "width": 264,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 356,
+              "y": 476
+            },
+            {
+              "x": 640,
+              "y": 476
+            }
+          ],
+          "source": {
+            "x": 356,
+            "y": 476
+          },
+          "target": {
+            "x": 640,
+            "y": 476
+          },
+          "label": {
+            "x": 498,
+            "y": 452.5
+          },
+          "labelWidth": 129,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "مصفوفة حسابات"
+        }
+      }
+    },
+    {
+      "id": "edge-a_lock-a_chk-5",
+      "source": "a_lock",
+      "target": "a_chk",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "الأرصدة الحالية",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "الأرصدة الحالية",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 640,
+            "y": 420,
+            "width": 264,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1220,
+            "y": 420,
+            "width": 304,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 904,
+              "y": 476
+            },
+            {
+              "x": 1220,
+              "y": 476
+            }
+          ],
+          "source": {
+            "x": 904,
+            "y": 476
+          },
+          "target": {
+            "x": 1220,
+            "y": 476
+          },
+          "label": {
+            "x": 1062,
+            "y": 452.5
+          },
+          "labelWidth": 146,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "الأرصدة الحالية"
+        }
+      }
+    },
+    {
+      "id": "edge-a_chk-a_upd-6",
+      "source": "a_chk",
+      "target": "a_upd",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "عدد الصفوف يتطابق",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "عدد الصفوف يتطابق",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1220,
+            "y": 420,
+            "width": 304,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1800,
+            "y": 420,
+            "width": 272,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1524,
+              "y": 476
+            },
+            {
+              "x": 1800,
+              "y": 476
+            }
+          ],
+          "source": {
+            "x": 1524,
+            "y": 476
+          },
+          "target": {
+            "x": 1800,
+            "y": 476
+          },
+          "label": {
+            "x": 1662,
+            "y": 452.5
+          },
+          "labelWidth": 163,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "عدد الصفوف يتطابق"
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "م٩٫٢ — تحديث الأرصدة قبل وبعد",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "قبل: رحلة لكل سطر",
+              "description": "بعد ما السطور اتكتبت في جملة واحدة، كان كل سطر لسه بيحدّث رصيده بجملة لوحده، فعدد الرحلات لقاعدة البيانات بيساوي عدد السطور.",
+              "targets": [
+                {
+                  "targetId": "b_post",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "b_sort",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "b_upd",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "b_res",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "بعد: عدد ثابت من الجمل",
+              "description": "البرنامج بيجمع سطور كل حساب، يقفل الصفوف بترتيب الحساب في جملة، يفحص، ويحدّث الكل في جملة تانية.",
+              "targets": [
+                {
+                  "targetId": "a_sum",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_lock",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_chk",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_upd",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "نفس الضمانات",
+              "description": "ترتيب القفل لسه بالحساب، والحجز لازم يكفي، والرصيد المتاح مايبقاش سالب. والفرق الوحيد إن الحالة النهائية لكل حساب هي اللي بتتفحص.",
+              "targets": [
+                {
+                  "targetId": "a_lock",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_chk",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}
