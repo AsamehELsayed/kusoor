@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "م٩٫١ — فحص الاتزان قبل وبعد",
+    "diagramType": "architecture"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "b_post",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "data": {
+        "label": "قبل: التسوية بتكتب ٢٠٠٠٠ سطر واحد واحد",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 344,
+        "height": 112
+      }
+    },
+    {
+      "id": "b_line",
+      "position": {
+        "x": 640,
+        "y": 60
+      },
+      "data": {
+        "label": "فحص مستني لكل سطر: ٢٠٠٠٠ فحص",
+        "type": "arch-security",
+        "fillColor": "#ffffff",
+        "strokeColor": "#ea580c"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 112
+      }
+    },
+    {
+      "id": "b_scan",
+      "position": {
+        "x": 1220,
+        "y": 60
+      },
+      "data": {
+        "label": "كل فحص بيقرا القيد كله: ٢٠٠٠٠ × ٢٠٠٠٠ قراية",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 384,
+        "height": 112
+      }
+    },
+    {
+      "id": "b_res",
+      "position": {
+        "x": 1800,
+        "y": 60
+      },
+      "data": {
+        "label": "١٠٠٠٠ طلب: حوالي ١٥ دقيقة",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 240,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_post",
+      "position": {
+        "x": 60,
+        "y": 420
+      },
+      "data": {
+        "label": "بعد: كل سطور القيد في جملة واحدة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 296,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_stmt",
+      "position": {
+        "x": 640,
+        "y": 420
+      },
+      "data": {
+        "label": "فحص واحد في آخر الجملة",
+        "type": "arch-security",
+        "fillColor": "#ffffff",
+        "strokeColor": "#ea580c"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 216,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_scan",
+      "position": {
+        "x": 1220,
+        "y": 420
+      },
+      "data": {
+        "label": "بيقرا كل قيد اتلمس مرة واحدة",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 112
+      }
+    },
+    {
+      "id": "a_res",
+      "position": {
+        "x": 1800,
+        "y": 420
+      },
+      "data": {
+        "label": "كتابة وفحص ٢٠٠٠٠ سطر: نص ثانية",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 112
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-b_post-b_line-1",
+      "source": "b_post",
+      "target": "b_line",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "كل سطر",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "كل سطر",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 60,
+            "width": 344,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 640,
+            "y": 60,
+            "width": 264,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 404,
+              "y": 116
+            },
+            {
+              "x": 640,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 404,
+            "y": 116
+          },
+          "target": {
+            "x": 640,
+            "y": 116
+          },
+          "label": {
+            "x": 522,
+            "y": 92.5
+          },
+          "labelWidth": 69,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "كل سطر"
+        }
+      }
+    },
+    {
+      "id": "edge-b_line-b_scan-2",
+      "source": "b_line",
+      "target": "b_scan",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "عند الحفظ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "عند الحفظ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 640,
+            "y": 60,
+            "width": 264,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1220,
+            "y": 60,
+            "width": 384,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 904,
+              "y": 116
+            },
+            {
+              "x": 1220,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 904,
+            "y": 116
+          },
+          "target": {
+            "x": 1220,
+            "y": 116
+          },
+          "label": {
+            "x": 1062,
+            "y": 92.5
+          },
+          "labelWidth": 95,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "عند الحفظ"
+        }
+      }
+    },
+    {
+      "id": "edge-b_scan-b_res-3",
+      "source": "b_scan",
+      "target": "b_res",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "تربيع",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "تربيع",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1220,
+            "y": 60,
+            "width": 384,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1800,
+            "y": 60,
+            "width": 240,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1604,
+              "y": 116
+            },
+            {
+              "x": 1800,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 1604,
+            "y": 116
+          },
+          "target": {
+            "x": 1800,
+            "y": 116
+          },
+          "label": {
+            "x": 1702,
+            "y": 92.5
+          },
+          "labelWidth": 61,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "تربيع"
+        }
+      }
+    },
+    {
+      "id": "edge-a_post-a_stmt-4",
+      "source": "a_post",
+      "target": "a_stmt",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "جملة واحدة",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "جملة واحدة",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 420,
+            "width": 296,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 640,
+            "y": 420,
+            "width": 216,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 356,
+              "y": 476
+            },
+            {
+              "x": 640,
+              "y": 476
+            }
+          ],
+          "source": {
+            "x": 356,
+            "y": 476
+          },
+          "target": {
+            "x": 640,
+            "y": 476
+          },
+          "label": {
+            "x": 498,
+            "y": 452.5
+          },
+          "labelWidth": 103,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "جملة واحدة"
+        }
+      }
+    },
+    {
+      "id": "edge-a_stmt-a_scan-5",
+      "source": "a_stmt",
+      "target": "a_scan",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "فورًا",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "فورًا",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 640,
+            "y": 420,
+            "width": 216,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1220,
+            "y": 420,
+            "width": 264,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 856,
+              "y": 476
+            },
+            {
+              "x": 1220,
+              "y": 476
+            }
+          ],
+          "source": {
+            "x": 856,
+            "y": 476
+          },
+          "target": {
+            "x": 1220,
+            "y": 476
+          },
+          "label": {
+            "x": 1038,
+            "y": 452.5
+          },
+          "labelWidth": 61,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "فورًا"
+        }
+      }
+    },
+    {
+      "id": "edge-a_scan-a_res-6",
+      "source": "a_scan",
+      "target": "a_res",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "نمو خطي",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "نمو خطي",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1220,
+            "y": 420,
+            "width": 264,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1800,
+            "y": 420,
+            "width": 280,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1484,
+              "y": 476
+            },
+            {
+              "x": 1800,
+              "y": 476
+            }
+          ],
+          "source": {
+            "x": 1484,
+            "y": 476
+          },
+          "target": {
+            "x": 1800,
+            "y": 476
+          },
+          "label": {
+            "x": 1642,
+            "y": 452.5
+          },
+          "labelWidth": 78,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "نمو خطي"
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "م٩٫١ — فحص الاتزان قبل وبعد",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "قبل: فحص لكل سطر",
+              "description": "الفحص كان مستني لحد الحفظ، وبيشتغل مرة لكل سطر. كل مرة بيقرا كل سطور القيد، فقيد فيه N سطر بيعمل N × N قراية.",
+              "targets": [
+                {
+                  "targetId": "b_post",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "b_line",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "b_scan",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "b_res",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "بعد: فحص لكل جملة",
+              "description": "البرنامج بيكتب سطور القيد كلها في جملة واحدة، والفحص بيشتغل مرة في آخرها وبيقرا كل قيد اتلمس مرة واحدة.",
+              "targets": [
+                {
+                  "targetId": "a_post",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_stmt",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_scan",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "a_res",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "أشد من الأول",
+              "description": "قيد مش متزن مايقدرش يعيش ولا جوه المعاملة، لأن الجملة نفسها بتترفض. والحساب المحدود للبرنامج مايقدرش يعطّل الفحص ولا يبدّله.",
+              "targets": [
+                {
+                  "targetId": "a_stmt",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

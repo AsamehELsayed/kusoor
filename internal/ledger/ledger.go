@@ -147,12 +147,18 @@ func Post(ctx context.Context, tx pgx.Tx, e Entry) (int64, error) {
 	if err != nil {
 		return 0, fmt.Errorf("insert entry: %w", err)
 	}
+	// One statement for all lines: the database checks the entry's balance once
+	// per statement, so the whole entry must arrive together.
+	ins := db.InsertLinesParams{EntryID: id}
 	for _, l := range e.Lines {
 		if l.Amount != 0 {
-			if err := q.InsertLine(ctx, db.InsertLineParams{EntryID: id, AccountID: l.AccountID, Asset: l.Asset, Amount: l.Amount}); err != nil {
-				return 0, fmt.Errorf("insert line: %w", err)
-			}
+			ins.AccountIds = append(ins.AccountIds, l.AccountID)
+			ins.Assets = append(ins.Assets, l.Asset)
+			ins.Amounts = append(ins.Amounts, l.Amount)
 		}
+	}
+	if err := q.InsertLines(ctx, ins); err != nil {
+		return 0, fmt.Errorf("insert lines: %w", err)
 	}
 	// Balances are updated in account order. Two entries that touch the same
 	// accounts in opposite order would otherwise lock them in opposite order

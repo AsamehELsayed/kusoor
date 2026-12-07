@@ -74,6 +74,11 @@ func TestAppRoleCannotChangeHistoryButDoesTheWork(t *testing.T) {
 		{"create table", `CREATE TABLE evil (id int)`},
 		{"drop trigger", `DROP TRIGGER journal_lines_append_only ON journal_lines`},
 		{"disable trigger", `ALTER TABLE journal_lines DISABLE TRIGGER ALL`},
+		{"disable balance check", `ALTER TABLE journal_lines DISABLE TRIGGER journal_lines_balanced`},
+		{"drop balance check", `DROP TRIGGER journal_lines_balanced ON journal_lines`},
+		{"replace balance check", `CREATE OR REPLACE FUNCTION check_entries_balanced() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RETURN NULL; END $$`},
+		{"unbalanced entry", `WITH e AS (INSERT INTO journal_entries (kind, idempotency_key) VALUES ('bad', 'bad-app') RETURNING id)
+			INSERT INTO journal_lines (entry_id, account_id, asset, amount) SELECT id, 1, 'EGP', 5 FROM e`},
 	} {
 		if _, err := a.Pool.Exec(ctx, c.sql); err == nil {
 			t.Errorf("%s should be refused for the app role", c.name)

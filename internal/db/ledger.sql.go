@@ -317,23 +317,29 @@ func (q *Queries) InsertEntry(ctx context.Context, arg InsertEntryParams) (int64
 	return id, err
 }
 
-const insertLine = `-- name: InsertLine :exec
-INSERT INTO journal_lines (entry_id, account_id, asset, amount) VALUES ($1, $2, $3, $4)
+const insertLines = `-- name: InsertLines :exec
+INSERT INTO journal_lines (entry_id, account_id, asset, amount)
+SELECT $1::bigint, unnest($2::bigint[]),
+       unnest($3::text[]), unnest($4::bigint[])
 `
 
-type InsertLineParams struct {
-	EntryID   int64  `json:"entry_id"`
-	AccountID int64  `json:"account_id"`
-	Asset     string `json:"asset"`
-	Amount    int64  `json:"amount"`
+type InsertLinesParams struct {
+	EntryID    int64    `json:"entry_id"`
+	AccountIds []int64  `json:"account_ids"`
+	Assets     []string `json:"assets"`
+	Amounts    []int64  `json:"amounts"`
 }
 
-func (q *Queries) InsertLine(ctx context.Context, arg InsertLineParams) error {
-	_, err := q.db.Exec(ctx, insertLine,
+// All lines of an entry go in one statement: the balance check runs once per
+// statement and the statement must leave the entry balanced (00009).
+// The three arrays have the same length (Post builds them together), so the
+// unnests run side by side.
+func (q *Queries) InsertLines(ctx context.Context, arg InsertLinesParams) error {
+	_, err := q.db.Exec(ctx, insertLines,
 		arg.EntryID,
-		arg.AccountID,
-		arg.Asset,
-		arg.Amount,
+		arg.AccountIds,
+		arg.Assets,
+		arg.Amounts,
 	)
 	return err
 }

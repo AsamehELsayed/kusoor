@@ -86,6 +86,7 @@ func TestInvariantsCatchCorruption(t *testing.T) {
 		after  func(*Checker)
 	}{
 		{want: "SumZero", damage: []string{
+			`ALTER TABLE journal_lines DISABLE TRIGGER journal_lines_balanced`,
 			`INSERT INTO journal_lines (entry_id, account_id, asset, amount)
 			 SELECT entry_id, account_id, asset, 1 FROM journal_lines ORDER BY id LIMIT 1`}},
 		{want: "Immutable", damage: []string{

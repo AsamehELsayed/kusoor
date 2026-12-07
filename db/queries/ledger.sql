@@ -19,8 +19,14 @@ VALUES ($1, $2, $3, $4)
 ON CONFLICT (idempotency_key) DO NOTHING
 RETURNING id;
 
--- name: InsertLine :exec
-INSERT INTO journal_lines (entry_id, account_id, asset, amount) VALUES ($1, $2, $3, $4);
+-- All lines of an entry go in one statement: the balance check runs once per
+-- statement and the statement must leave the entry balanced (00009).
+-- name: InsertLines :exec
+INSERT INTO journal_lines (entry_id, account_id, asset, amount)
+-- The three arrays have the same length (Post builds them together), so the
+-- unnests run side by side.
+SELECT sqlc.arg(entry_id)::bigint, unnest(sqlc.arg(account_ids)::bigint[]),
+       unnest(sqlc.arg(assets)::text[]), unnest(sqlc.arg(amounts)::bigint[]);
 
 -- Conditional update: succeeds only if there is enough available balance.
 -- name: Reserve :execrows
