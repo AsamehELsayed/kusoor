@@ -1,7 +1,7 @@
 {
   "schemaVersion": 5,
   "meta": {
-    "name": "كسور — خريطة المراحل",
+    "name": "كسور — خريطة المراحل: الباك والفرونت",
     "diagramType": "flowchart"
   },
   "canvas": {},
@@ -13,12 +13,12 @@
         "y": 60
       },
       "data": {
-        "label": "٠. خريطة المشروع والرسومات",
+        "label": "٠. الخريطة والرسومات",
         "type": "terminator"
       },
       "type": "customShape",
       "style": {
-        "width": 283.42857142857144,
+        "width": 228.5714285714286,
         "height": 84
       }
     },
@@ -29,12 +29,12 @@
         "y": 60
       },
       "data": {
-        "label": "١. قلب المحرك: الحساب والتقريب والتوزيع",
+        "label": "١. حساب المحرك",
         "type": "process"
       },
       "type": "customShape",
       "style": {
-        "width": 352,
+        "width": 160,
         "height": 80
       }
     },
@@ -45,12 +45,12 @@
         "y": 60
       },
       "data": {
-        "label": "٢. الدفتر: القيود والأرصدة والثوابت",
+        "label": "٢. الدفتر والثوابت",
         "type": "process"
       },
       "type": "customShape",
       "style": {
-        "width": 320,
+        "width": 184,
         "height": 80
       }
     },
@@ -61,12 +61,12 @@
         "y": 330
       },
       "data": {
-        "label": "٣. الطلبات والحجز ومنع التكرار",
+        "label": "٣. الطلبات ومنع التكرار",
         "type": "process"
       },
       "type": "customShape",
       "style": {
-        "width": 280,
+        "width": 224,
         "height": 80
       }
     },
@@ -77,12 +77,12 @@
         "y": 330
       },
       "data": {
-        "label": "٤. الدفعات والتسوية وهامش الأمان",
+        "label": "٤. الدفعات والتسوية",
         "type": "process"
       },
       "type": "customShape",
       "style": {
-        "width": 296,
+        "width": 192,
         "height": 80
       }
     },
@@ -93,12 +93,12 @@
         "y": 330
       },
       "data": {
-        "label": "٥. السمسار الوهمي والرسائل المؤجلة",
+        "label": "٥. السمسار والرسائل المؤجلة",
         "type": "process"
       },
       "type": "customShape",
       "style": {
-        "width": 312,
+        "width": 256,
         "height": 80
       }
     },
@@ -125,12 +125,12 @@
         "y": 600
       },
       "data": {
-        "label": "٧. الواجهة والعامل ومراجعة الأمان",
+        "label": "٧. المسارات والعامل والأمان",
         "type": "process"
       },
       "type": "customShape",
       "style": {
-        "width": 304,
+        "width": 256,
         "height": 80
       }
     },
@@ -141,13 +141,77 @@
         "y": 600
       },
       "data": {
-        "label": "٨. التجهيز للعرض",
+        "label": "٨. التكامل المستمر والتعريف",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 256,
+        "height": 80
+      }
+    },
+    {
+      "id": "m9",
+      "position": {
+        "x": 500,
+        "y": 870
+      },
+      "data": {
+        "label": "٩. المحاكاة والفحوصات",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 208,
+        "height": 80
+      }
+    },
+    {
+      "id": "m91",
+      "position": {
+        "x": 1000,
+        "y": 870
+      },
+      "data": {
+        "label": "٩٫١ فحص الاتزان لكل قيد",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 80
+      }
+    },
+    {
+      "id": "m92",
+      "position": {
+        "x": 1500,
+        "y": 870
+      },
+      "data": {
+        "label": "٩٫٢ تحديث الأرصدة لكل قيد: مستنية موافقة",
         "type": "terminator"
       },
       "type": "customShape",
       "style": {
-        "width": 192.00000000000003,
+        "width": 411.4285714285715,
         "height": 84
+      }
+    },
+    {
+      "id": "m10",
+      "position": {
+        "x": 500,
+        "y": 1140
+      },
+      "data": {
+        "label": "١٠. صفحة التجربة (فرونت): مستنية موافقة",
+        "type": "data"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 352,
+        "height": 80
       }
     }
   ],
@@ -168,13 +232,13 @@
           "sourceBounds": {
             "x": 1500,
             "y": 60,
-            "width": 283.42857142857144,
+            "width": 228.5714285714286,
             "height": 84
           },
           "targetBounds": {
             "x": 1000,
             "y": 60,
-            "width": 352,
+            "width": 160,
             "height": 80
           },
           "points": [
@@ -183,15 +247,15 @@
               "y": 102
             },
             {
-              "x": 1376,
+              "x": 1184,
               "y": 102
             },
             {
-              "x": 1376,
+              "x": 1184,
               "y": 100
             },
             {
-              "x": 1352,
+              "x": 1160,
               "y": 100
             }
           ],
@@ -200,11 +264,11 @@
             "y": 102
           },
           "target": {
-            "x": 1352,
+            "x": 1160,
             "y": 100
           },
           "label": {
-            "x": 1438,
+            "x": 1342,
             "y": 78.5
           },
           "labelWidth": 40,
@@ -235,13 +299,13 @@
           "sourceBounds": {
             "x": 1000,
             "y": 60,
-            "width": 352,
+            "width": 160,
             "height": 80
           },
           "targetBounds": {
             "x": 500,
             "y": 60,
-            "width": 320,
+            "width": 184,
             "height": 80
           },
           "points": [
@@ -250,7 +314,7 @@
               "y": 100
             },
             {
-              "x": 820,
+              "x": 684,
               "y": 100
             }
           ],
@@ -259,11 +323,11 @@
             "y": 100
           },
           "target": {
-            "x": 820,
+            "x": 684,
             "y": 100
           },
           "label": {
-            "x": 910,
+            "x": 842,
             "y": 76.5
           },
           "labelWidth": 120,
@@ -294,43 +358,43 @@
           "sourceBounds": {
             "x": 500,
             "y": 60,
-            "width": 320,
+            "width": 184,
             "height": 80
           },
           "targetBounds": {
             "x": 500,
             "y": 330,
-            "width": 280,
+            "width": 224,
             "height": 80
           },
           "points": [
             {
-              "x": 660,
+              "x": 592,
               "y": 140
             },
             {
-              "x": 660,
+              "x": 592,
               "y": 164
             },
             {
-              "x": 640,
+              "x": 612,
               "y": 164
             },
             {
-              "x": 640,
+              "x": 612,
               "y": 330
             }
           ],
           "source": {
-            "x": 660,
+            "x": 592,
             "y": 140
           },
           "target": {
-            "x": 640,
+            "x": 612,
             "y": 330
           },
           "label": {
-            "x": 540,
+            "x": 512,
             "y": 247
           },
           "labelWidth": 180,
@@ -361,18 +425,18 @@
           "sourceBounds": {
             "x": 500,
             "y": 330,
-            "width": 280,
+            "width": 224,
             "height": 80
           },
           "targetBounds": {
             "x": 1000,
             "y": 330,
-            "width": 296,
+            "width": 192,
             "height": 80
           },
           "points": [
             {
-              "x": 780,
+              "x": 724,
               "y": 370
             },
             {
@@ -381,7 +445,7 @@
             }
           ],
           "source": {
-            "x": 780,
+            "x": 724,
             "y": 370
           },
           "target": {
@@ -389,7 +453,7 @@
             "y": 370
           },
           "label": {
-            "x": 890,
+            "x": 862,
             "y": 346.5
           },
           "labelWidth": 197,
@@ -420,18 +484,18 @@
           "sourceBounds": {
             "x": 1000,
             "y": 330,
-            "width": 296,
+            "width": 192,
             "height": 80
           },
           "targetBounds": {
             "x": 1500,
             "y": 330,
-            "width": 312,
+            "width": 256,
             "height": 80
           },
           "points": [
             {
-              "x": 1296,
+              "x": 1192,
               "y": 370
             },
             {
@@ -440,7 +504,7 @@
             }
           ],
           "source": {
-            "x": 1296,
+            "x": 1192,
             "y": 370
           },
           "target": {
@@ -448,7 +512,7 @@
             "y": 370
           },
           "label": {
-            "x": 1398,
+            "x": 1346,
             "y": 346.5
           },
           "labelWidth": 120,
@@ -479,7 +543,7 @@
           "sourceBounds": {
             "x": 1500,
             "y": 330,
-            "width": 312,
+            "width": 256,
             "height": 80
           },
           "targetBounds": {
@@ -490,11 +554,11 @@
           },
           "points": [
             {
-              "x": 1656,
+              "x": 1628,
               "y": 410
             },
             {
-              "x": 1656,
+              "x": 1628,
               "y": 434
             },
             {
@@ -507,7 +571,7 @@
             }
           ],
           "source": {
-            "x": 1656,
+            "x": 1628,
             "y": 410
           },
           "target": {
@@ -550,7 +614,7 @@
           "targetBounds": {
             "x": 1000,
             "y": 600,
-            "width": 304,
+            "width": 256,
             "height": 80
           },
           "points": [
@@ -559,7 +623,7 @@
               "y": 640
             },
             {
-              "x": 1304,
+              "x": 1256,
               "y": 640
             }
           ],
@@ -568,11 +632,11 @@
             "y": 640
           },
           "target": {
-            "x": 1304,
+            "x": 1256,
             "y": 640
           },
           "label": {
-            "x": 1402,
+            "x": 1378,
             "y": 616.5
           },
           "labelWidth": 40,
@@ -601,14 +665,14 @@
           "sourceBounds": {
             "x": 1000,
             "y": 600,
-            "width": 304,
+            "width": 256,
             "height": 80
           },
           "targetBounds": {
             "x": 500,
             "y": 600,
-            "width": 192.00000000000003,
-            "height": 84
+            "width": 256,
+            "height": 80
           },
           "points": [
             {
@@ -616,16 +680,8 @@
               "y": 640
             },
             {
-              "x": 716,
+              "x": 756,
               "y": 640
-            },
-            {
-              "x": 716,
-              "y": 642
-            },
-            {
-              "x": 692,
-              "y": 642
             }
           ],
           "source": {
@@ -633,17 +689,273 @@
             "y": 640
           },
           "target": {
-            "x": 692,
-            "y": 642
+            "x": 756,
+            "y": 640
           },
           "label": {
-            "x": 858,
+            "x": 878,
             "y": 616.5
           },
           "labelWidth": 40,
           "labelHeight": 27,
           "issues": [],
           "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m8-m9-9",
+      "source": "m8",
+      "target": "m9",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 500,
+            "y": 600,
+            "width": 256,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 500,
+            "y": 870,
+            "width": 208,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 628,
+              "y": 680
+            },
+            {
+              "x": 628,
+              "y": 704
+            },
+            {
+              "x": 604,
+              "y": 704
+            },
+            {
+              "x": 604,
+              "y": 870
+            }
+          ],
+          "source": {
+            "x": 628,
+            "y": 680
+          },
+          "target": {
+            "x": 604,
+            "y": 870
+          },
+          "label": {
+            "x": 574,
+            "y": 787
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m9-m91-10",
+      "source": "m9",
+      "target": "m91",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "الحمل كشف البطء",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "الحمل كشف البطء",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 500,
+            "y": 870,
+            "width": 208,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1000,
+            "y": 870,
+            "width": 224,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 708,
+              "y": 910
+            },
+            {
+              "x": 1000,
+              "y": 910
+            }
+          ],
+          "source": {
+            "x": 708,
+            "y": 910
+          },
+          "target": {
+            "x": 1000,
+            "y": 910
+          },
+          "label": {
+            "x": 854,
+            "y": 886.5
+          },
+          "labelWidth": 146,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "الحمل كشف البطء"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m91-m92-11",
+      "source": "m91",
+      "target": "m92",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1000,
+            "y": 870,
+            "width": 224,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1500,
+            "y": 870,
+            "width": 411.4285714285715,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1224,
+              "y": 910
+            },
+            {
+              "x": 1476,
+              "y": 910
+            },
+            {
+              "x": 1476,
+              "y": 912
+            },
+            {
+              "x": 1500,
+              "y": 912
+            }
+          ],
+          "source": {
+            "x": 1224,
+            "y": 910
+          },
+          "target": {
+            "x": 1500,
+            "y": 912
+          },
+          "label": {
+            "x": 1350,
+            "y": 886.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m9-m10-12",
+      "source": "m9",
+      "target": "m10",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "بتكلم مسارات ٧",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "بتكلم مسارات ٧",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 500,
+            "y": 870,
+            "width": 208,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 500,
+            "y": 1140,
+            "width": 352,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 604,
+              "y": 950
+            },
+            {
+              "x": 604,
+              "y": 974
+            },
+            {
+              "x": 676,
+              "y": 974
+            },
+            {
+              "x": 676,
+              "y": 1140
+            }
+          ],
+          "source": {
+            "x": 604,
+            "y": 950
+          },
+          "target": {
+            "x": 676,
+            "y": 1140
+          },
+          "label": {
+            "x": 597.5,
+            "y": 1057
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "بتكلم مسارات ٧"
         },
         "preset": "Data Flow",
         "motionLoop": true,
@@ -657,7 +969,7 @@
       "scenes": [
         {
           "id": "scene-1",
-          "title": "كسور — خريطة المراحل",
+          "title": "كسور — خريطة المراحل: الباك والفرونت",
           "steps": [
             {
               "id": "beat-1",
@@ -728,11 +1040,41 @@
             },
             {
               "id": "beat-6",
-              "title": "العرض",
+              "title": "التجهيز",
               "description": "الاختبار الآلي، وملف التعريف، وملخص السيرة الذاتية.",
               "targets": [
                 {
                   "targetId": "m8",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-7",
+              "title": "الإثبات",
+              "description": "محاكاة النظام كله، وبعدها تسريع الدفتر في خطوتين.",
+              "targets": [
+                {
+                  "targetId": "m9",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m91",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m92",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-8",
+              "title": "الفرونت",
+              "description": "صفحة تجربة بالعربي بتعرض اللي السيرفر راجعه، ومابتحسبش فلوس.",
+              "targets": [
+                {
+                  "targetId": "m10",
                   "targetKind": "node"
                 }
               ]
