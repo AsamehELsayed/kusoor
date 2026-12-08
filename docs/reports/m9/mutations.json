@@ -1,0 +1,171 @@
+{
+ "M1": {
+  "exit": 1,
+  "failed_tests": [
+   "TestBankersRoundingTies",
+   "TestCostHalfEvenMatchesReference",
+   "TestDeckExample"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 142,
+  "invariant": 1,
+  "description": "التقريب البنكي بقى تقريب لفوق",
+  "file": "internal/engine/money.go"
+ },
+ "M2": {
+  "exit": 1,
+  "failed_tests": [
+   "TestBatchEndToEnd",
+   "TestTickBatchesSendsAndReconciles"
+  ],
+  "timed_out": [
+   "app",
+   "sim"
+  ],
+  "build_failed": false,
+  "seconds": 631,
+  "invariant": 1,
+  "description": "التسوية نسيت سطر فلوس البيت",
+  "file": "internal/app/app.go"
+ },
+ "M3": {
+  "exit": 1,
+  "failed_tests": [
+   "TestInvariantsCatchCorruption",
+   "TestJournalCannotBeChanged",
+   "TestJournalIsAppendOnlyAndBalanced",
+   "TestSimScenariosShort"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 135,
+  "invariant": 2,
+  "description": "شيل حماية التعديل والمسح من جدولين القيود",
+  "file": "db/migrations/00009_mutant.sql"
+ },
+ "M4": {
+  "exit": 1,
+  "failed_tests": [
+   "TestChaos",
+   "TestChaos/seed1",
+   "TestChaos/seed2",
+   "TestChaos/seed3",
+   "TestConcurrentReservations",
+   "TestFailedOrderLeavesNothingAndCanBeRetried",
+   "TestInputIsChecked",
+   "TestInvariantsCatchCorruption",
+   "TestLedgerMatchesModel",
+   "TestPlaceOrderMatchesModel",
+   "TestSellOrderReservesUnits",
+   "TestSimScenariosShort"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 187,
+  "invariant": 3,
+  "description": "الحجز من غير شرط الرصيد الكافي",
+  "file": "internal/db/ledger.sql.go"
+ },
+ "M5": {
+  "exit": 1,
+  "failed_tests": [
+   "TestInvariantsCatchCorruption",
+   "TestPlaceOrderIsIdempotent",
+   "TestPlaceOrderMatchesModel",
+   "TestRetriedOrderIsOneOrderAndAConflictIs409",
+   "TestSimScenariosShort",
+   "TestTwentyRacingRetriesMakeOneOrder"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 187,
+  "invariant": 4,
+  "description": "إعادة الطلب بتحجز مرة تانية",
+  "file": "internal/app/app.go"
+ },
+ "M6": {
+  "exit": 1,
+  "failed_tests": [
+   "TestChaos",
+   "TestChaos/seed1",
+   "TestChaos/seed2",
+   "TestChaos/seed3",
+   "TestInvariantsCatchCorruption",
+   "TestSameIDTwiceInOneReportMustAgree",
+   "TestSameIDTwiceInOneReportMustAgree/same_data",
+   "TestSimScenariosShort"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 415,
+  "invariant": 4,
+  "description": "التنفيذ المكرر مابيتشالش (رقم جديد لكل نسخة)",
+  "file": "internal/app/app.go"
+ },
+ "M7": {
+  "exit": 1,
+  "failed_tests": [
+   "TestChaos",
+   "TestChaos/seed1",
+   "TestChaos/seed2",
+   "TestChaos/seed3",
+   "TestFailedMessageWaitsForItsTime",
+   "TestInFlightIsNotAMismatch",
+   "TestMessageIsFlaggedAfterTenFailuresButNotDropped",
+   "TestSimScenariosShort"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 208,
+  "invariant": 5,
+  "description": "ضياع الرد بيتعامل كرفض نهائي (والسمسار نفّذ)",
+  "file": "internal/app/app.go"
+ },
+ "M8": {
+  "exit": 1,
+  "failed_tests": [
+   "TestAlreadyHaltedAssetIsNotReportedAgain",
+   "TestCashMismatchHaltsEverything",
+   "TestHaltsCanBeListedAndResolvedWithANote",
+   "TestMismatchHaltsOnlyThatTicker",
+   "TestRepeatedMismatchKeepsOneOpenHalt",
+   "TestResolveHalt"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 183,
+  "invariant": 5,
+  "description": "المطابقة مابتشوفش الفرق",
+  "file": "internal/app/reconcile.go"
+ },
+ "M9": {
+  "exit": 1,
+  "failed_tests": [
+   "TestTwoRelaysSendAMessageOnce"
+  ],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 162,
+  "invariant": "قاعدة",
+  "description": "سحب الرسايل من غير قفل يتخطى المقفول",
+  "file": "internal/db/trading.sql.go"
+ },
+ "M10": {
+  "exit": 0,
+  "failed_tests": [],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 151,
+  "invariant": "قاعدة",
+  "description": "تغيير حالة أمر السمسار من غير شرط الحالة القديمة",
+  "file": "internal/app/app.go"
+ },
+ "BASE": {
+  "exit": 0,
+  "failed_tests": [],
+  "timed_out": [],
+  "build_failed": false,
+  "seconds": 156
+ }
+}

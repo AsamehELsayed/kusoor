@@ -24,7 +24,7 @@
           },
           {
             "id": "accounts-1",
-            "name": "owner_type: user | house | omnibus | broker",
+            "name": "owner_type: user | house | broker",
             "isKey": false
           },
           {
@@ -66,8 +66,8 @@
           },
           {
             "id": "balances-1",
-            "name": "asset",
-            "isKey": true
+            "name": "owner_type",
+            "isKey": false
           },
           {
             "id": "balances-2",
@@ -118,11 +118,16 @@
           },
           {
             "id": "journal_entries-3",
-            "name": "batch_id (FK)",
+            "name": "batch_id",
             "isKey": false
           },
           {
             "id": "journal_entries-4",
+            "name": "reverses_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "journal_entries-5",
             "name": "created_at",
             "isKey": false
           }
@@ -179,7 +184,7 @@
       "type": "entityShape",
       "position": {
         "x": 60,
-        "y": 60
+        "y": 40
       },
       "data": {
         "label": "orders",
@@ -212,12 +217,12 @@
           },
           {
             "id": "orders-5",
-            "name": "amount_piastres",
+            "name": "amount",
             "isKey": false
           },
           {
             "id": "orders-6",
-            "name": "qty_units",
+            "name": "qty",
             "isKey": false
           },
           {
@@ -228,6 +233,16 @@
           {
             "id": "orders-8",
             "name": "batch_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "orders-9",
+            "name": "filled_units",
+            "isKey": false
+          },
+          {
+            "id": "orders-10",
+            "name": "cash",
             "isKey": false
           }
         ]
@@ -264,12 +279,27 @@
           },
           {
             "id": "batches-3",
-            "name": "window_start",
+            "name": "ref_price",
             "isKey": false
           },
           {
             "id": "batches-4",
-            "name": "net_qty_units",
+            "name": "margin_bps",
+            "isKey": false
+          },
+          {
+            "id": "batches-5",
+            "name": "buy_units",
+            "isKey": false
+          },
+          {
+            "id": "batches-6",
+            "name": "sell_units",
+            "isKey": false
+          },
+          {
+            "id": "batches-7",
+            "name": "settled_at",
             "isKey": false
           }
         ]
@@ -348,12 +378,12 @@
           },
           {
             "id": "executions-3",
-            "name": "qty_units",
+            "name": "units",
             "isKey": false
           },
           {
             "id": "executions-4",
-            "name": "price_piastres",
+            "name": "cost",
             "isKey": false
           }
         ]
@@ -390,11 +420,26 @@
           },
           {
             "id": "outbox-3",
-            "name": "created_at",
+            "name": "attempts",
             "isKey": false
           },
           {
             "id": "outbox-4",
+            "name": "next_attempt_at",
+            "isKey": false
+          },
+          {
+            "id": "outbox-5",
+            "name": "last_error",
+            "isKey": false
+          },
+          {
+            "id": "outbox-6",
+            "name": "needs_attention",
+            "isKey": false
+          },
+          {
+            "id": "outbox-7",
             "name": "published_at",
             "isKey": false
           }
@@ -422,32 +467,126 @@
           },
           {
             "id": "reconciliations-1",
-            "name": "run_date",
+            "name": "run_id",
             "isKey": false
           },
           {
             "id": "reconciliations-2",
-            "name": "asset",
+            "name": "run_at",
             "isKey": false
           },
           {
             "id": "reconciliations-3",
-            "name": "our_total",
+            "name": "asset",
             "isKey": false
           },
           {
             "id": "reconciliations-4",
-            "name": "broker_total",
+            "name": "our_total",
             "isKey": false
           },
           {
             "id": "reconciliations-5",
-            "name": "diff",
+            "name": "broker_total",
             "isKey": false
           },
           {
             "id": "reconciliations-6",
-            "name": "status",
+            "name": "diff",
+            "isKey": false
+          },
+          {
+            "id": "reconciliations-7",
+            "name": "status: match | mismatch | in_flight | stale",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "api_keys",
+      "type": "entityShape",
+      "position": {
+        "x": 1200,
+        "y": 820
+      },
+      "data": {
+        "label": "api_keys",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "api_keys-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "api_keys-1",
+            "name": "user_id",
+            "isKey": false
+          },
+          {
+            "id": "api_keys-2",
+            "name": "key_hash: sha256 (UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "api_keys-3",
+            "name": "created_at",
+            "isKey": false
+          },
+          {
+            "id": "api_keys-4",
+            "name": "revoked_at",
+            "isKey": false
+          }
+        ]
+      },
+      "style": {
+        "width": 300
+      }
+    },
+    {
+      "id": "halted_assets",
+      "type": "entityShape",
+      "position": {
+        "x": 820,
+        "y": 820
+      },
+      "data": {
+        "label": "halted_assets",
+        "type": "er-entity",
+        "entityAttributes": [
+          {
+            "id": "halted_assets-0",
+            "name": "id",
+            "isKey": true
+          },
+          {
+            "id": "halted_assets-1",
+            "name": "asset (open: UNIQUE)",
+            "isKey": false
+          },
+          {
+            "id": "halted_assets-2",
+            "name": "reconciliation_id (FK)",
+            "isKey": false
+          },
+          {
+            "id": "halted_assets-3",
+            "name": "halted_at",
+            "isKey": false
+          },
+          {
+            "id": "halted_assets-4",
+            "name": "resolved_at",
+            "isKey": false
+          },
+          {
+            "id": "halted_assets-5",
+            "name": "note",
             "isKey": false
           }
         ]
@@ -542,9 +681,9 @@
       "target": "balances",
       "sourceHandle": "bottom",
       "targetHandle": "top",
-      "label": "1 → many",
+      "label": "1 → 1",
       "data": {
-        "label": "1 → many",
+        "label": "1 → 1",
         "notation": "association",
         "routingMode": "elbow"
       }
@@ -558,6 +697,19 @@
       "label": "compared",
       "data": {
         "label": "compared",
+        "notation": "association",
+        "routingMode": "elbow"
+      }
+    },
+    {
+      "id": "r9",
+      "source": "reconciliations",
+      "target": "halted_assets",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "1 → many",
+      "data": {
+        "label": "1 → many",
         "notation": "association",
         "routingMode": "elbow"
       }
@@ -634,7 +786,7 @@
             {
               "id": "beat-5",
               "title": "الأمان",
-              "description": "الرسائل المؤجلة بتتكتب مع الأمر في نفس المعاملة، والمطابقة بتقارن الأرصدة.",
+              "description": "الرسائل المؤجلة بتتكتب مع الأمر في نفس المعاملة، والمطابقة بتقارن الأرصدة، والفرق المؤكد بيوقف الأصل.",
               "targets": [
                 {
                   "targetId": "outbox",
@@ -642,6 +794,10 @@
                 },
                 {
                   "targetId": "reconciliations",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "halted_assets",
                   "targetKind": "node"
                 }
               ]

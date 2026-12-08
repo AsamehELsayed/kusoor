@@ -1,0 +1,27 @@
+{
+  "name": "م٩٫٢ — تحديث الأرصدة قبل وبعد",
+  "diagramType": "architecture",
+  "nodes": [
+    {"id": "b_post", "label": "قبل: قيد التسوية فيه ٢٠٠٠٠ سطر", "type": "arch-backend", "position": {"x": 60, "y": 60}},
+    {"id": "b_sort", "label": "ترتيب السطور برقم الحساب", "type": "arch-backend", "position": {"x": 640, "y": 60}},
+    {"id": "b_upd", "label": "جملة تحديث لكل سطر: ٢٠٠٠٠ رحلة", "type": "arch-database", "position": {"x": 1220, "y": 60}},
+    {"id": "b_res", "label": "حوالي ٠٫٧ مللي ثانية لكل سطر", "type": "arch-external", "position": {"x": 1800, "y": 60}},
+    {"id": "a_sum", "label": "بعد: جمع سطور كل حساب في الذاكرة", "type": "arch-backend", "position": {"x": 60, "y": 420}},
+    {"id": "a_lock", "label": "جملة قفل واحدة بترتيب الحساب", "type": "arch-security", "position": {"x": 640, "y": 420}},
+    {"id": "a_chk", "label": "فحص الحجز والرصيد السالب لكل حساب", "type": "arch-backend", "position": {"x": 1220, "y": 420}},
+    {"id": "a_upd", "label": "جملة تحديث واحدة لكل الحسابات", "type": "arch-database", "position": {"x": 1800, "y": 420}}
+  ],
+  "edges": [
+    {"source": "b_post", "target": "b_sort", "label": "منع القفل المتبادل"},
+    {"source": "b_sort", "target": "b_upd", "label": "سطر سطر"},
+    {"source": "b_upd", "target": "b_res", "label": "نمو مع السطور"},
+    {"source": "a_sum", "target": "a_lock", "label": "مصفوفة حسابات"},
+    {"source": "a_lock", "target": "a_chk", "label": "الأرصدة الحالية"},
+    {"source": "a_chk", "target": "a_upd", "label": "عدد الصفوف يتطابق"}
+  ],
+  "beats": [
+    {"title": "قبل: رحلة لكل سطر", "description": "بعد ما السطور اتكتبت في جملة واحدة، كان كل سطر لسه بيحدّث رصيده بجملة لوحده، فعدد الرحلات لقاعدة البيانات بيساوي عدد السطور.", "nodeIds": ["b_post", "b_sort", "b_upd", "b_res"], "kind": "error"},
+    {"title": "بعد: عدد ثابت من الجمل", "description": "البرنامج بيجمع سطور كل حساب، يقفل الصفوف بترتيب الحساب في جملة، يفحص، ويحدّث الكل في جملة تانية.", "nodeIds": ["a_sum", "a_lock", "a_chk", "a_upd"], "kind": "data-flow"},
+    {"title": "نفس الضمانات", "description": "ترتيب القفل لسه بالحساب، والحجز لازم يكفي، والرصيد المتاح مايبقاش سالب. والفرق الوحيد إن الحالة النهائية لكل حساب هي اللي بتتفحص.", "nodeIds": ["a_lock", "a_chk"], "kind": "state-transition"}
+  ]
+}

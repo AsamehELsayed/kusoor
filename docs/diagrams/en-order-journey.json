@@ -1,0 +1,163 @@
+{
+  "name": "Kusoor order journey",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "place",
+      "label": "Order with idempotency key",
+      "type": "terminator",
+      "position": {
+        "x": 60,
+        "y": 60
+      }
+    },
+    {
+      "id": "reserve",
+      "label": "Save order and reserve funds",
+      "type": "process",
+      "position": {
+        "x": 520,
+        "y": 60
+      }
+    },
+    {
+      "id": "claim",
+      "label": "Worker claims open orders (SKIP LOCKED)",
+      "type": "process",
+      "position": {
+        "x": 980,
+        "y": 60
+      }
+    },
+    {
+      "id": "net",
+      "label": "Net buys against sells",
+      "type": "process",
+      "position": {
+        "x": 1440,
+        "y": 60
+      }
+    },
+    {
+      "id": "whole",
+      "label": "Whole shares needed?",
+      "type": "decision",
+      "position": {
+        "x": 1440,
+        "y": 360
+      }
+    },
+    {
+      "id": "outbox",
+      "label": "Save broker order and outbox message",
+      "type": "process",
+      "position": {
+        "x": 980,
+        "y": 360
+      }
+    },
+    {
+      "id": "send",
+      "label": "Relay sends, retries on timeout",
+      "type": "process",
+      "position": {
+        "x": 520,
+        "y": 360
+      }
+    },
+    {
+      "id": "settle",
+      "label": "Settle in one journal entry",
+      "type": "process",
+      "position": {
+        "x": 520,
+        "y": 660
+      }
+    },
+    {
+      "id": "done",
+      "label": "Order filled, partial or unfilled",
+      "type": "terminator",
+      "position": {
+        "x": 980,
+        "y": 660
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "place",
+      "target": "reserve"
+    },
+    {
+      "source": "reserve",
+      "target": "claim"
+    },
+    {
+      "source": "claim",
+      "target": "net"
+    },
+    {
+      "source": "net",
+      "target": "whole"
+    },
+    {
+      "source": "whole",
+      "target": "outbox",
+      "label": "yes"
+    },
+    {
+      "source": "outbox",
+      "target": "send"
+    },
+    {
+      "source": "send",
+      "target": "settle",
+      "label": "fill or reject"
+    },
+    {
+      "source": "whole",
+      "target": "done",
+      "label": "no: settle inside"
+    },
+    {
+      "source": "settle",
+      "target": "done"
+    }
+  ],
+  "beats": [
+    {
+      "title": "Place",
+      "description": "The order and its reservation commit together.",
+      "nodeIds": [
+        "place",
+        "reserve"
+      ]
+    },
+    {
+      "title": "Batch",
+      "description": "One batch per ticker; two workers never take the same order.",
+      "nodeIds": [
+        "claim",
+        "net",
+        "whole"
+      ]
+    },
+    {
+      "title": "Send",
+      "description": "The message is saved with the broker order, then sent.",
+      "nodeIds": [
+        "outbox",
+        "send"
+      ]
+    },
+    {
+      "title": "Settle",
+      "description": "One entry moves everything at one price.",
+      "nodeIds": [
+        "settle",
+        "done"
+      ]
+    }
+  ]
+}

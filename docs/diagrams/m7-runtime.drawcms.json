@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — معمار التشغيل (م٧)",
+    "diagramType": "architecture"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "user",
+      "position": {
+        "x": 1700,
+        "y": 60
+      },
+      "data": {
+        "label": "المستخدم بمفتاحه",
+        "type": "arch-frontend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#2563eb"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 168,
+        "height": 112
+      }
+    },
+    {
+      "id": "api",
+      "position": {
+        "x": 1200,
+        "y": 60
+      },
+      "data": {
+        "label": "الواجهة: مفتاح، حد لحجم الطلب، JSON صارم، مهلات",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 416,
+        "height": 112
+      }
+    },
+    {
+      "id": "admin",
+      "position": {
+        "x": 1200,
+        "y": 360
+      },
+      "data": {
+        "label": "الإدارة بمفتاح منفصل: مفاتيح، إيداع بعد تأكيد السمسار، رفع الإيقاف",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 520,
+        "height": 112
+      }
+    },
+    {
+      "id": "app",
+      "position": {
+        "x": 760,
+        "y": 210
+      },
+      "data": {
+        "label": "طبقة التطبيق: كل دالة معاملة واحدة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 312,
+        "height": 112
+      }
+    },
+    {
+      "id": "db",
+      "position": {
+        "x": 40,
+        "y": 210
+      },
+      "data": {
+        "label": "قاعدة بيانات PostgreSQL بحساب محدود: مفيش تعديل ولا مسح للقيود",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 520,
+        "height": 112
+      }
+    },
+    {
+      "id": "worker",
+      "position": {
+        "x": 700,
+        "y": 560
+      },
+      "data": {
+        "label": "العامل: دفعات ثم إرسال ثم مطابقة، بمهلة وبدون انهيار",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 456,
+        "height": 112
+      }
+    },
+    {
+      "id": "broker",
+      "position": {
+        "x": 200,
+        "y": 560
+      },
+      "data": {
+        "label": "السمسار الوهمي",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 160,
+        "height": 112
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-user-api-1",
+      "source": "user",
+      "target": "api",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1700,
+            "y": 60,
+            "width": 168,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1200,
+            "y": 60,
+            "width": 416,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1700,
+              "y": 116
+            },
+            {
+              "x": 1616,
+              "y": 116
+            }
+          ],
+          "source": {
+            "x": 1700,
+            "y": 116
+          },
+          "target": {
+            "x": 1616,
+            "y": 116
+          },
+          "label": {
+            "x": 1658,
+            "y": 92.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-api-app-2",
+      "source": "api",
+      "target": "app",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1200,
+            "y": 60,
+            "width": 416,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 760,
+            "y": 210,
+            "width": 312,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1200,
+              "y": 116
+            },
+            {
+              "x": 1096,
+              "y": 116
+            },
+            {
+              "x": 1096,
+              "y": 266
+            },
+            {
+              "x": 1072,
+              "y": 266
+            }
+          ],
+          "source": {
+            "x": 1200,
+            "y": 116
+          },
+          "target": {
+            "x": 1072,
+            "y": 266
+          },
+          "label": {
+            "x": 1126,
+            "y": 191
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-admin-app-3",
+      "source": "admin",
+      "target": "app",
+      "sourceHandle": "left",
+      "targetHandle": "bottom",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1200,
+            "y": 360,
+            "width": 520,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 760,
+            "y": 210,
+            "width": 312,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1200,
+              "y": 416
+            },
+            {
+              "x": 916,
+              "y": 416
+            },
+            {
+              "x": 916,
+              "y": 322
+            }
+          ],
+          "source": {
+            "x": 1200,
+            "y": 416
+          },
+          "target": {
+            "x": 916,
+            "y": 322
+          },
+          "label": {
+            "x": 1058,
+            "y": 392.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-app-db-4",
+      "source": "app",
+      "target": "db",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 760,
+            "y": 210,
+            "width": 312,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 40,
+            "y": 210,
+            "width": 520,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 760,
+              "y": 266
+            },
+            {
+              "x": 560,
+              "y": 266
+            }
+          ],
+          "source": {
+            "x": 760,
+            "y": 266
+          },
+          "target": {
+            "x": 560,
+            "y": 266
+          },
+          "label": {
+            "x": 660,
+            "y": 242.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-worker-app-5",
+      "source": "worker",
+      "target": "app",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 700,
+            "y": 560,
+            "width": 456,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 760,
+            "y": 210,
+            "width": 312,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 928,
+              "y": 560
+            },
+            {
+              "x": 928,
+              "y": 346
+            },
+            {
+              "x": 916,
+              "y": 346
+            },
+            {
+              "x": 916,
+              "y": 322
+            }
+          ],
+          "source": {
+            "x": 928,
+            "y": 560
+          },
+          "target": {
+            "x": 916,
+            "y": 322
+          },
+          "label": {
+            "x": 898,
+            "y": 453
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-worker-broker-6",
+      "source": "worker",
+      "target": "broker",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 700,
+            "y": 560,
+            "width": 456,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 200,
+            "y": 560,
+            "width": 160,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 700,
+              "y": 616
+            },
+            {
+              "x": 360,
+              "y": 616
+            }
+          ],
+          "source": {
+            "x": 700,
+            "y": 616
+          },
+          "target": {
+            "x": 360,
+            "y": 616
+          },
+          "label": {
+            "x": 530,
+            "y": 592.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-admin-broker-7",
+      "source": "admin",
+      "target": "broker",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "تأكيد الإيداع",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "تأكيد الإيداع",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1200,
+            "y": 360,
+            "width": 520,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 200,
+            "y": 560,
+            "width": 160,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1460,
+              "y": 472
+            },
+            {
+              "x": 1460,
+              "y": 496
+            },
+            {
+              "x": 280,
+              "y": 496
+            },
+            {
+              "x": 280,
+              "y": 560
+            }
+          ],
+          "source": {
+            "x": 1460,
+            "y": 472
+          },
+          "target": {
+            "x": 280,
+            "y": 560
+          },
+          "label": {
+            "x": 1047,
+            "y": 472.5
+          },
+          "labelWidth": 129,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "تأكيد الإيداع"
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — معمار التشغيل (م٧)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "الطلبات",
+              "description": "المستخدم يدخل بمفتاحه الشخصي، ورقمه بيطلع من المفتاح مش من الطلب. الطلب بيتفحص بصرامة قبل ما يوصل لطبقة التطبيق.",
+              "targets": [
+                {
+                  "targetId": "user",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "api",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "app",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "الإدارة",
+              "description": "العمليات الحساسة بمفتاح إدارة منفصل. الإيداع بيوصل للسمسار الأول وبعدين للدفتر، فالدفتر عمره ما يسبق السمسار.",
+              "targets": [
+                {
+                  "targetId": "admin",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "العامل وقاعدة البيانات",
+              "description": "العامل بيقفل الدفعات ويبعت للسمسار ويطابق، وأي انهيار في خطوة مايوقفش الباقي. البرنامج كله شغال بحساب في قاعدة البيانات مايقدرش يمسح القيود.",
+              "targets": [
+                {
+                  "targetId": "worker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "db",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

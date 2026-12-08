@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "Kusoor order journey",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "place",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "data": {
+        "label": "Order with idempotency key",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 283.42857142857144,
+        "height": 84
+      }
+    },
+    {
+      "id": "reserve",
+      "position": {
+        "x": 520,
+        "y": 60
+      },
+      "data": {
+        "label": "Save order and reserve funds",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 80
+      }
+    },
+    {
+      "id": "claim",
+      "position": {
+        "x": 980,
+        "y": 60
+      },
+      "data": {
+        "label": "Worker claims open orders (SKIP LOCKED)",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 352,
+        "height": 80
+      }
+    },
+    {
+      "id": "net",
+      "position": {
+        "x": 1440,
+        "y": 60
+      },
+      "data": {
+        "label": "Net buys against sells",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 216,
+        "height": 80
+      }
+    },
+    {
+      "id": "whole",
+      "position": {
+        "x": 1440,
+        "y": 360
+      },
+      "data": {
+        "label": "Whole shares needed?",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 320,
+        "height": 192
+      }
+    },
+    {
+      "id": "outbox",
+      "position": {
+        "x": 980,
+        "y": 360
+      },
+      "data": {
+        "label": "Save broker order and outbox message",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 328,
+        "height": 80
+      }
+    },
+    {
+      "id": "send",
+      "position": {
+        "x": 520,
+        "y": 360
+      },
+      "data": {
+        "label": "Relay sends, retries on timeout",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 288,
+        "height": 80
+      }
+    },
+    {
+      "id": "settle",
+      "position": {
+        "x": 520,
+        "y": 660
+      },
+      "data": {
+        "label": "Settle in one journal entry",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 256,
+        "height": 80
+      }
+    },
+    {
+      "id": "done",
+      "position": {
+        "x": 980,
+        "y": 660
+      },
+      "data": {
+        "label": "Order filled, partial or unfilled",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 347.4285714285715,
+        "height": 84
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-place-reserve-1",
+      "source": "place",
+      "target": "reserve",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 60,
+            "width": 283.42857142857144,
+            "height": 84
+          },
+          "targetBounds": {
+            "x": 520,
+            "y": 60,
+            "width": 264,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 343.42857142857144,
+              "y": 102
+            },
+            {
+              "x": 496,
+              "y": 102
+            },
+            {
+              "x": 496,
+              "y": 100
+            },
+            {
+              "x": 520,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 343.42857142857144,
+            "y": 102
+          },
+          "target": {
+            "x": 520,
+            "y": 100
+          },
+          "label": {
+            "x": 419.7142857142857,
+            "y": 78.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reserve-claim-2",
+      "source": "reserve",
+      "target": "claim",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 520,
+            "y": 60,
+            "width": 264,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 980,
+            "y": 60,
+            "width": 352,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 784,
+              "y": 100
+            },
+            {
+              "x": 980,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 784,
+            "y": 100
+          },
+          "target": {
+            "x": 980,
+            "y": 100
+          },
+          "label": {
+            "x": 882,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-claim-net-3",
+      "source": "claim",
+      "target": "net",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 980,
+            "y": 60,
+            "width": 352,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1440,
+            "y": 60,
+            "width": 216,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1332,
+              "y": 100
+            },
+            {
+              "x": 1440,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1332,
+            "y": 100
+          },
+          "target": {
+            "x": 1440,
+            "y": 100
+          },
+          "label": {
+            "x": 1386,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-net-whole-4",
+      "source": "net",
+      "target": "whole",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1440,
+            "y": 60,
+            "width": 216,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1440,
+            "y": 360,
+            "width": 320,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 1548,
+              "y": 140
+            },
+            {
+              "x": 1548,
+              "y": 164
+            },
+            {
+              "x": 1600,
+              "y": 164
+            },
+            {
+              "x": 1600,
+              "y": 360
+            }
+          ],
+          "source": {
+            "x": 1548,
+            "y": 140
+          },
+          "target": {
+            "x": 1600,
+            "y": 360
+          },
+          "label": {
+            "x": 1570,
+            "y": 262
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-whole-outbox-5",
+      "source": "whole",
+      "target": "outbox",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "yes",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "yes",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1440,
+            "y": 360,
+            "width": 320,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 980,
+            "y": 360,
+            "width": 328,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1440,
+              "y": 456
+            },
+            {
+              "x": 1332,
+              "y": 456
+            },
+            {
+              "x": 1332,
+              "y": 400
+            },
+            {
+              "x": 1308,
+              "y": 400
+            }
+          ],
+          "source": {
+            "x": 1440,
+            "y": 456
+          },
+          "target": {
+            "x": 1308,
+            "y": 400
+          },
+          "label": {
+            "x": 1386,
+            "y": 432.5
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "yes"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-outbox-send-6",
+      "source": "outbox",
+      "target": "send",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 980,
+            "y": 360,
+            "width": 328,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 520,
+            "y": 360,
+            "width": 288,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 980,
+              "y": 400
+            },
+            {
+              "x": 808,
+              "y": 400
+            }
+          ],
+          "source": {
+            "x": 980,
+            "y": 400
+          },
+          "target": {
+            "x": 808,
+            "y": 400
+          },
+          "label": {
+            "x": 894,
+            "y": 376.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-send-settle-7",
+      "source": "send",
+      "target": "settle",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "fill or reject",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "fill or reject",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 520,
+            "y": 360,
+            "width": 288,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 520,
+            "y": 660,
+            "width": 256,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 664,
+              "y": 440
+            },
+            {
+              "x": 664,
+              "y": 464
+            },
+            {
+              "x": 648,
+              "y": 464
+            },
+            {
+              "x": 648,
+              "y": 660
+            }
+          ],
+          "source": {
+            "x": 664,
+            "y": 440
+          },
+          "target": {
+            "x": 648,
+            "y": 660
+          },
+          "label": {
+            "x": 569.5,
+            "y": 562
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "fill or reject"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-whole-done-8",
+      "source": "whole",
+      "target": "done",
+      "sourceHandle": "bottom",
+      "targetHandle": "right",
+      "label": "no: settle inside",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "no: settle inside",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1440,
+            "y": 360,
+            "width": 320,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 980,
+            "y": 660,
+            "width": 347.4285714285715,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1600,
+              "y": 552
+            },
+            {
+              "x": 1600,
+              "y": 702
+            },
+            {
+              "x": 1327.4285714285716,
+              "y": 702
+            }
+          ],
+          "source": {
+            "x": 1600,
+            "y": 552
+          },
+          "target": {
+            "x": 1327.4285714285716,
+            "y": 702
+          },
+          "label": {
+            "x": 1463.7142857142858,
+            "y": 678.5
+          },
+          "labelWidth": 163,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "no: settle inside"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-settle-done-9",
+      "source": "settle",
+      "target": "done",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 520,
+            "y": 660,
+            "width": 256,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 980,
+            "y": 660,
+            "width": 347.4285714285715,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 776,
+              "y": 700
+            },
+            {
+              "x": 956,
+              "y": 700
+            },
+            {
+              "x": 956,
+              "y": 702
+            },
+            {
+              "x": 980,
+              "y": 702
+            }
+          ],
+          "source": {
+            "x": 776,
+            "y": 700
+          },
+          "target": {
+            "x": 980,
+            "y": 702
+          },
+          "label": {
+            "x": 866,
+            "y": 676.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "Kusoor order journey",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "Place",
+              "description": "The order and its reservation commit together.",
+              "targets": [
+                {
+                  "targetId": "place",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "reserve",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "Batch",
+              "description": "One batch per ticker; two workers never take the same order.",
+              "targets": [
+                {
+                  "targetId": "claim",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "net",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "whole",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "Send",
+              "description": "The message is saved with the broker order, then sent.",
+              "targets": [
+                {
+                  "targetId": "outbox",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "send",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "Settle",
+              "description": "One entry moves everything at one price.",
+              "targets": [
+                {
+                  "targetId": "settle",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "done",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

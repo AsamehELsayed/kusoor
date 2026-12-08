@@ -13,14 +13,14 @@
         "y": 60
       },
       "data": {
-        "label": "المستثمر (تطبيق أو موقع)",
+        "label": "المستثمر",
         "type": "arch-frontend",
         "fillColor": "#ffffff",
         "strokeColor": "#2563eb"
       },
       "type": "customShape",
       "style": {
-        "width": 232,
+        "width": 160,
         "height": 112
       }
     },
@@ -31,7 +31,7 @@
         "y": 60
       },
       "data": {
-        "label": "واجهة الطلبات",
+        "label": "الواجهة",
         "type": "arch-backend",
         "fillColor": "#ffffff",
         "strokeColor": "#4f46e5"
@@ -43,28 +43,28 @@
       }
     },
     {
-      "id": "engine",
+      "id": "ledger",
       "position": {
-        "x": 60,
-        "y": 340
+        "x": 1140,
+        "y": 60
       },
       "data": {
-        "label": "المحرك: تجميع وتصفية وتوزيع",
+        "label": "الدفتر",
         "type": "arch-backend",
         "fillColor": "#ffffff",
         "strokeColor": "#4f46e5"
       },
       "type": "customShape",
       "style": {
-        "width": 256,
+        "width": 160,
         "height": 112
       }
     },
     {
       "id": "worker",
       "position": {
-        "x": 600,
-        "y": 340
+        "x": 60,
+        "y": 360
       },
       "data": {
         "label": "العامل: دفعة كل دقيقة",
@@ -79,28 +79,28 @@
       }
     },
     {
-      "id": "ledger",
+      "id": "engine",
       "position": {
-        "x": 1140,
-        "y": 620
+        "x": 600,
+        "y": 360
       },
       "data": {
-        "label": "دفتر القيد المزدوج",
+        "label": "المحرك: تخطيط وتسوية",
         "type": "arch-backend",
         "fillColor": "#ffffff",
         "strokeColor": "#4f46e5"
       },
       "type": "customShape",
       "style": {
-        "width": 184,
+        "width": 200,
         "height": 112
       }
     },
     {
       "id": "db",
       "position": {
-        "x": 1140,
-        "y": 340
+        "x": 1180,
+        "y": 366
       },
       "data": {
         "label": "بوستجرس ١٧",
@@ -116,7 +116,7 @@
       "id": "relay",
       "position": {
         "x": 60,
-        "y": 620
+        "y": 660
       },
       "data": {
         "label": "ناقل الرسائل المؤجلة",
@@ -134,35 +134,35 @@
       "id": "broker",
       "position": {
         "x": 600,
-        "y": 620
+        "y": 660
       },
       "data": {
-        "label": "السمسار الوهمي بأعطال مزروعة",
+        "label": "السمسار الوهمي",
         "type": "arch-external",
         "fillColor": "#ffffff",
         "strokeColor": "#64748b"
       },
       "type": "customShape",
       "style": {
-        "width": 264,
+        "width": 160,
         "height": 112
       }
     },
     {
       "id": "recon",
       "position": {
-        "x": 1640,
-        "y": 340
+        "x": 1140,
+        "y": 660
       },
       "data": {
-        "label": "المطابقة اليومية",
+        "label": "المطابقة",
         "type": "arch-backend",
         "fillColor": "#ffffff",
         "strokeColor": "#4f46e5"
       },
       "type": "customShape",
       "style": {
-        "width": 168,
+        "width": 160,
         "height": 112
       }
     }
@@ -174,12 +174,12 @@
       "target": "api",
       "sourceHandle": "right",
       "targetHandle": "left",
-      "label": "طلب شراء أو بيع",
+      "label": "إيداع أو طلب",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "طلب شراء أو بيع",
+        "label": "إيداع أو طلب",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -189,7 +189,7 @@
           "sourceBounds": {
             "x": 60,
             "y": 60,
-            "width": 232,
+            "width": 160,
             "height": 112
           },
           "targetBounds": {
@@ -200,7 +200,7 @@
           },
           "points": [
             {
-              "x": 292,
+              "x": 220,
               "y": 116
             },
             {
@@ -209,7 +209,7 @@
             }
           ],
           "source": {
-            "x": 292,
+            "x": 220,
             "y": 116
           },
           "target": {
@@ -217,28 +217,28 @@
             "y": 116
           },
           "label": {
-            "x": 446,
+            "x": 410,
             "y": 92.5
           },
-          "labelWidth": 146,
+          "labelWidth": 120,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "طلب شراء أو بيع"
+          "labelText": "إيداع أو طلب"
         }
       }
     },
     {
-      "id": "edge-api-db-2",
+      "id": "edge-api-ledger-2",
       "source": "api",
-      "target": "db",
+      "target": "ledger",
       "sourceHandle": "right",
-      "targetHandle": "top",
-      "label": "حجز الرصيد",
+      "targetHandle": "left",
+      "label": "قيد الإيداع وحجز الرصيد",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "حجز الرصيد",
+        "label": "قيد الإيداع وحجز الرصيد",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -253,9 +253,9 @@
           },
           "targetBounds": {
             "x": 1140,
-            "y": 340,
-            "width": 120,
-            "height": 100
+            "y": 60,
+            "width": 160,
+            "height": 112
           },
           "points": [
             {
@@ -263,12 +263,8 @@
               "y": 116
             },
             {
-              "x": 1200,
+              "x": 1140,
               "y": 116
-            },
-            {
-              "x": 1200,
-              "y": 340
             }
           ],
           "source": {
@@ -276,32 +272,32 @@
             "y": 116
           },
           "target": {
-            "x": 1200,
-            "y": 340
+            "x": 1140,
+            "y": 116
           },
           "label": {
-            "x": 980,
+            "x": 950,
             "y": 92.5
           },
-          "labelWidth": 103,
+          "labelWidth": 214,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "حجز الرصيد"
+          "labelText": "قيد الإيداع وحجز الرصيد"
         }
       }
     },
     {
-      "id": "edge-worker-db-3",
-      "source": "worker",
+      "id": "edge-ledger-db-3",
+      "source": "ledger",
       "target": "db",
-      "sourceHandle": "right",
-      "targetHandle": "left",
-      "label": "سحب دفعة مقفولة",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "قيود وأرصدة",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "سحب دفعة مقفولة",
+        "label": "قيود وأرصدة",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -309,51 +305,51 @@
         "motionLoop": true,
         "diagramRoute": {
           "sourceBounds": {
-            "x": 600,
-            "y": 340,
-            "width": 208,
+            "x": 1140,
+            "y": 60,
+            "width": 160,
             "height": 112
           },
           "targetBounds": {
-            "x": 1140,
-            "y": 340,
+            "x": 1180,
+            "y": 366,
             "width": 120,
             "height": 100
           },
           "points": [
             {
-              "x": 808,
-              "y": 396
+              "x": 1220,
+              "y": 172
             },
             {
-              "x": 1116,
-              "y": 396
+              "x": 1220,
+              "y": 196
             },
             {
-              "x": 1116,
-              "y": 390
+              "x": 1240,
+              "y": 196
             },
             {
-              "x": 1140,
-              "y": 390
+              "x": 1240,
+              "y": 366
             }
           ],
           "source": {
-            "x": 808,
-            "y": 396
+            "x": 1220,
+            "y": 172
           },
           "target": {
-            "x": 1140,
-            "y": 390
+            "x": 1240,
+            "y": 366
           },
           "label": {
-            "x": 1054.4,
-            "y": 372.5
+            "x": 1174,
+            "y": 281
           },
-          "labelWidth": 146,
+          "labelWidth": 112,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "سحب دفعة مقفولة"
+          "labelText": "قيود وأرصدة"
         }
       }
     },
@@ -361,14 +357,14 @@
       "id": "edge-worker-engine-4",
       "source": "worker",
       "target": "engine",
-      "sourceHandle": "left",
-      "targetHandle": "right",
-      "label": "حساب الصافي",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "تخطيط الدفعة",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "حساب الصافي",
+        "label": "تخطيط الدفعة",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -376,110 +372,110 @@
         "motionLoop": true,
         "diagramRoute": {
           "sourceBounds": {
-            "x": 600,
-            "y": 340,
+            "x": 60,
+            "y": 360,
             "width": 208,
             "height": 112
           },
           "targetBounds": {
-            "x": 60,
-            "y": 340,
-            "width": 256,
-            "height": 112
-          },
-          "points": [
-            {
-              "x": 600,
-              "y": 396
-            },
-            {
-              "x": 316,
-              "y": 396
-            }
-          ],
-          "source": {
             "x": 600,
-            "y": 396
-          },
-          "target": {
-            "x": 316,
-            "y": 396
-          },
-          "label": {
-            "x": 458,
-            "y": 372.5
-          },
-          "labelWidth": 112,
-          "labelHeight": 27,
-          "issues": [],
-          "labelText": "حساب الصافي"
-        }
-      }
-    },
-    {
-      "id": "edge-engine-relay-5",
-      "source": "engine",
-      "target": "relay",
-      "sourceHandle": "bottom",
-      "targetHandle": "top",
-      "label": "أمر صافي",
-      "markerEnd": {
-        "type": "arrowclosed"
-      },
-      "data": {
-        "label": "أمر صافي",
-        "notation": "directed",
-        "routingMode": "elbow",
-        "preset": "Data Flow",
-        "motionSpeed": 0.5,
-        "motionLoop": true,
-        "diagramRoute": {
-          "sourceBounds": {
-            "x": 60,
-            "y": 340,
-            "width": 256,
-            "height": 112
-          },
-          "targetBounds": {
-            "x": 60,
-            "y": 620,
+            "y": 360,
             "width": 200,
             "height": 112
           },
           "points": [
             {
-              "x": 188,
-              "y": 452
+              "x": 268,
+              "y": 416
             },
             {
-              "x": 188,
-              "y": 476
-            },
-            {
-              "x": 160,
-              "y": 476
-            },
-            {
-              "x": 160,
-              "y": 620
+              "x": 600,
+              "y": 416
             }
           ],
           "source": {
-            "x": 188,
-            "y": 452
+            "x": 268,
+            "y": 416
           },
           "target": {
-            "x": 160,
-            "y": 620
+            "x": 600,
+            "y": 416
           },
           "label": {
-            "x": 107,
-            "y": 548
+            "x": 434,
+            "y": 392.5
           },
-          "labelWidth": 86,
+          "labelWidth": 120,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "أمر صافي"
+          "labelText": "تخطيط الدفعة"
+        }
+      }
+    },
+    {
+      "id": "edge-worker-db-5",
+      "source": "worker",
+      "target": "db",
+      "sourceHandle": "bottom",
+      "targetHandle": "bottom",
+      "label": "قفل الطلبات وحفظ أمر السمسار ورسالته",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "قفل الطلبات وحفظ أمر السمسار ورسالته",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 360,
+            "width": 208,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1180,
+            "y": 366,
+            "width": 120,
+            "height": 100
+          },
+          "points": [
+            {
+              "x": 164,
+              "y": 472
+            },
+            {
+              "x": 164,
+              "y": 490
+            },
+            {
+              "x": 1240,
+              "y": 490
+            },
+            {
+              "x": 1240,
+              "y": 466
+            }
+          ],
+          "source": {
+            "x": 164,
+            "y": 472
+          },
+          "target": {
+            "x": 1240,
+            "y": 466
+          },
+          "label": {
+            "x": 540.5999999999999,
+            "y": 521
+          },
+          "labelWidth": 220,
+          "labelHeight": 42,
+          "issues": [],
+          "labelText": "قفل الطلبات وحفظ أمر السمسار ورسالته"
         }
       }
     },
@@ -503,37 +499,37 @@
         "diagramRoute": {
           "sourceBounds": {
             "x": 60,
-            "y": 620,
+            "y": 660,
             "width": 200,
             "height": 112
           },
           "targetBounds": {
             "x": 600,
-            "y": 620,
-            "width": 264,
+            "y": 660,
+            "width": 160,
             "height": 112
           },
           "points": [
             {
               "x": 260,
-              "y": 676
+              "y": 716
             },
             {
               "x": 600,
-              "y": 676
+              "y": 716
             }
           ],
           "source": {
             "x": 260,
-            "y": 676
+            "y": 716
           },
           "target": {
             "x": 600,
-            "y": 676
+            "y": 716
           },
           "label": {
             "x": 430,
-            "y": 652.5
+            "y": 692.5
           },
           "labelWidth": 112,
           "labelHeight": 27,
@@ -543,17 +539,17 @@
       }
     },
     {
-      "id": "edge-broker-worker-7",
+      "id": "edge-broker-relay-7",
       "source": "broker",
-      "target": "worker",
-      "sourceHandle": "top",
+      "target": "relay",
+      "sourceHandle": "bottom",
       "targetHandle": "bottom",
-      "label": "تنفيذ",
+      "label": "تنفيذ أو رفض",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "تنفيذ",
+        "label": "تنفيذ أو رفض",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -562,136 +558,203 @@
         "diagramRoute": {
           "sourceBounds": {
             "x": 600,
-            "y": 620,
-            "width": 264,
+            "y": 660,
+            "width": 160,
             "height": 112
           },
           "targetBounds": {
-            "x": 600,
-            "y": 340,
-            "width": 208,
+            "x": 60,
+            "y": 660,
+            "width": 200,
             "height": 112
           },
           "points": [
             {
-              "x": 732,
-              "y": 620
+              "x": 680,
+              "y": 772
             },
             {
-              "x": 732,
-              "y": 596
+              "x": 680,
+              "y": 796
             },
             {
-              "x": 704,
-              "y": 596
+              "x": 160,
+              "y": 796
             },
             {
-              "x": 704,
-              "y": 452
+              "x": 160,
+              "y": 772
             }
           ],
           "source": {
-            "x": 732,
-            "y": 620
+            "x": 680,
+            "y": 772
           },
           "target": {
-            "x": 704,
-            "y": 452
+            "x": 160,
+            "y": 772
           },
           "label": {
-            "x": 663.5,
-            "y": 524
-          },
-          "labelWidth": 61,
-          "labelHeight": 27,
-          "issues": [],
-          "labelText": "تنفيذ"
-        }
-      }
-    },
-    {
-      "id": "edge-worker-ledger-8",
-      "source": "worker",
-      "target": "ledger",
-      "sourceHandle": "top",
-      "targetHandle": "left",
-      "label": "توزيع وتسوية",
-      "markerEnd": {
-        "type": "arrowclosed"
-      },
-      "data": {
-        "label": "توزيع وتسوية",
-        "notation": "directed",
-        "routingMode": "elbow",
-        "preset": "Data Flow",
-        "motionSpeed": 0.5,
-        "motionLoop": true,
-        "diagramRoute": {
-          "sourceBounds": {
-            "x": 600,
-            "y": 340,
-            "width": 208,
-            "height": 112
-          },
-          "targetBounds": {
-            "x": 1140,
-            "y": 620,
-            "width": 184,
-            "height": 112
-          },
-          "points": [
-            {
-              "x": 704,
-              "y": 340
-            },
-            {
-              "x": 704,
-              "y": 316
-            },
-            {
-              "x": 974,
-              "y": 316
-            },
-            {
-              "x": 974,
-              "y": 676
-            },
-            {
-              "x": 1140,
-              "y": 676
-            }
-          ],
-          "source": {
-            "x": 704,
-            "y": 340
-          },
-          "target": {
-            "x": 1140,
-            "y": 676
-          },
-          "label": {
-            "x": 904,
-            "y": 496
+            "x": 420,
+            "y": 772.5
           },
           "labelWidth": 120,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "توزيع وتسوية"
+          "labelText": "تنفيذ أو رفض"
         }
       }
     },
     {
-      "id": "edge-ledger-db-9",
-      "source": "ledger",
-      "target": "db",
+      "id": "edge-relay-engine-8",
+      "source": "relay",
+      "target": "engine",
       "sourceHandle": "top",
       "targetHandle": "bottom",
-      "label": "قيود لا تتعدل",
+      "label": "التسوية",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "قيود لا تتعدل",
+        "label": "التسوية",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 660,
+            "width": 200,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 600,
+            "y": 360,
+            "width": 200,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 160,
+              "y": 660
+            },
+            {
+              "x": 160,
+              "y": 636
+            },
+            {
+              "x": 700,
+              "y": 636
+            },
+            {
+              "x": 700,
+              "y": 472
+            }
+          ],
+          "source": {
+            "x": 160,
+            "y": 660
+          },
+          "target": {
+            "x": 700,
+            "y": 472
+          },
+          "label": {
+            "x": 430,
+            "y": 612.5
+          },
+          "labelWidth": 78,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "التسوية"
+        }
+      }
+    },
+    {
+      "id": "edge-engine-ledger-9",
+      "source": "engine",
+      "target": "ledger",
+      "sourceHandle": "right",
+      "targetHandle": "top",
+      "label": "قيد التسوية",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "قيد التسوية",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 600,
+            "y": 360,
+            "width": 200,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1140,
+            "y": 60,
+            "width": 160,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 800,
+              "y": 416
+            },
+            {
+              "x": 824,
+              "y": 416
+            },
+            {
+              "x": 824,
+              "y": 36
+            },
+            {
+              "x": 1220,
+              "y": 36
+            },
+            {
+              "x": 1220,
+              "y": 60
+            }
+          ],
+          "source": {
+            "x": 800,
+            "y": 416
+          },
+          "target": {
+            "x": 1220,
+            "y": 60
+          },
+          "label": {
+            "x": 1022,
+            "y": 12.5
+          },
+          "labelWidth": 112,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "قيد التسوية"
+        }
+      }
+    },
+    {
+      "id": "edge-recon-broker-10",
+      "source": "recon",
+      "target": "broker",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "أرصدة السمسار",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أرصدة السمسار",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -700,65 +763,57 @@
         "diagramRoute": {
           "sourceBounds": {
             "x": 1140,
-            "y": 620,
-            "width": 184,
+            "y": 660,
+            "width": 160,
             "height": 112
           },
           "targetBounds": {
-            "x": 1140,
-            "y": 340,
-            "width": 120,
-            "height": 100
+            "x": 600,
+            "y": 660,
+            "width": 160,
+            "height": 112
           },
           "points": [
             {
-              "x": 1232,
-              "y": 620
+              "x": 1140,
+              "y": 716
             },
             {
-              "x": 1232,
-              "y": 596
-            },
-            {
-              "x": 1200,
-              "y": 596
-            },
-            {
-              "x": 1200,
-              "y": 440
+              "x": 760,
+              "y": 716
             }
           ],
           "source": {
-            "x": 1232,
-            "y": 620
+            "x": 1140,
+            "y": 716
           },
           "target": {
-            "x": 1200,
-            "y": 440
+            "x": 760,
+            "y": 716
           },
           "label": {
-            "x": 1125.5,
-            "y": 518
+            "x": 950,
+            "y": 692.5
           },
           "labelWidth": 129,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "قيود لا تتعدل"
+          "labelText": "أرصدة السمسار"
         }
       }
     },
     {
-      "id": "edge-recon-db-10",
+      "id": "edge-recon-db-11",
       "source": "recon",
       "target": "db",
-      "sourceHandle": "left",
+      "sourceHandle": "right",
       "targetHandle": "right",
-      "label": "مقارنة الأرصدة",
+      "label": "أرصدتنا",
       "markerEnd": {
         "type": "arrowclosed"
       },
       "data": {
-        "label": "مقارنة الأرصدة",
+        "label": "أرصدتنا",
         "notation": "directed",
         "routingMode": "elbow",
         "preset": "Data Flow",
@@ -766,51 +821,51 @@
         "motionLoop": true,
         "diagramRoute": {
           "sourceBounds": {
-            "x": 1640,
-            "y": 340,
-            "width": 168,
+            "x": 1140,
+            "y": 660,
+            "width": 160,
             "height": 112
           },
           "targetBounds": {
-            "x": 1140,
-            "y": 340,
+            "x": 1180,
+            "y": 366,
             "width": 120,
             "height": 100
           },
           "points": [
             {
-              "x": 1640,
-              "y": 396
+              "x": 1300,
+              "y": 716
             },
             {
-              "x": 1284,
-              "y": 396
+              "x": 1324,
+              "y": 716
             },
             {
-              "x": 1284,
-              "y": 390
+              "x": 1324,
+              "y": 416
             },
             {
-              "x": 1260,
-              "y": 390
+              "x": 1300,
+              "y": 416
             }
           ],
           "source": {
-            "x": 1640,
-            "y": 396
+            "x": 1300,
+            "y": 716
           },
           "target": {
-            "x": 1260,
-            "y": 390
+            "x": 1300,
+            "y": 416
           },
           "label": {
-            "x": 1462,
-            "y": 372.5
+            "x": 1275,
+            "y": 566
           },
-          "labelWidth": 137,
+          "labelWidth": 78,
           "labelHeight": 27,
           "issues": [],
-          "labelText": "مقارنة الأرصدة"
+          "labelText": "أرصدتنا"
         }
       }
     }
@@ -825,8 +880,8 @@
           "steps": [
             {
               "id": "beat-1",
-              "title": "المستثمر بيطلب",
-              "description": "الطلب بيوصل للواجهة بمفتاح منع التكرار، والفلوس بتتحجز بتحديث مشروط.",
+              "title": "الإيداع والطلب",
+              "description": "المستثمر بيودع أو بيطلب. الواجهة بتسجل الطلب وبتحجز الرصيد بتحديث مشروط في نفس المعاملة.",
               "targets": [
                 {
                   "targetId": "client",
@@ -835,13 +890,32 @@
                 {
                   "targetId": "api",
                   "targetKind": "node"
+                },
+                {
+                  "targetId": "ledger",
+                  "targetKind": "node"
                 }
               ]
             },
             {
               "id": "beat-2",
               "title": "العامل بيقفل الدفعة",
-              "description": "كل دقيقة العامل بيسحب الطلبات المفتوحة بقفل يتخطى المقفول.",
+              "description": "كل دقيقة العامل بيقفل الطلبات المفتوحة بقفل يتخطى المقفول، والمحرك بيحسب الصافي.",
+              "targets": [
+                {
+                  "targetId": "worker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "engine",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "أمر السمسار ورسالته",
+              "description": "أمر السمسار ورسالته بيتحفظوا في نفس المعاملة، علشان مفيش أمر يضيع لو البرنامج وقع.",
               "targets": [
                 {
                   "targetId": "worker",
@@ -854,20 +928,9 @@
               ]
             },
             {
-              "id": "beat-3",
-              "title": "المحرك بيحسب الصافي",
-              "description": "الشراء والبيع بيصفوا بعض، والصافي بيتقرب لأسهم كاملة.",
-              "targets": [
-                {
-                  "targetId": "engine",
-                  "targetKind": "node"
-                }
-              ]
-            },
-            {
               "id": "beat-4",
-              "title": "الأمر بيخرج للسمسار",
-              "description": "الأمر بيتكتب في جدول الرسائل المؤجلة في نفس المعاملة، وبعدين يتبعت.",
+              "title": "الناقل بيكلم السمسار",
+              "description": "الناقل بيبعت الأمر. لو الرد ماوصلش، بيعيد، والسمسار بيعرف إنها إعادة.",
               "targets": [
                 {
                   "targetId": "relay",
@@ -881,9 +944,17 @@
             },
             {
               "id": "beat-5",
-              "title": "التوزيع والتسوية",
-              "description": "كل واحد بياخد نصيبه بنفس متوسط السعر، والباقي بيروح لحساب البيت.",
+              "title": "التسوية",
+              "description": "الناقل بيطلب من المحرك التسوية، ونتيجتها بتتكتب قيد واحد في الدفتر بكل الحركات.",
               "targets": [
+                {
+                  "targetId": "relay",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "engine",
+                  "targetKind": "node"
+                },
                 {
                   "targetId": "ledger",
                   "targetKind": "node"
@@ -893,10 +964,18 @@
             {
               "id": "beat-6",
               "title": "المطابقة",
-              "description": "كل يوم بنقارن أرصدتنا بأرصدة السمسار ونسجل أي فرق.",
+              "description": "المطابقة بتقارن أرصدتنا باللي السمسار بيقول إنه شايله لنا.",
               "targets": [
                 {
                   "targetId": "recon",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "db",
                   "targetKind": "node"
                 }
               ]

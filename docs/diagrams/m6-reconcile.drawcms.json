@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — المطابقة (م٦)",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 1700,
+        "y": 60
+      },
+      "data": {
+        "label": "تشغيل المطابقة",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 182.8571428571429,
+        "height": 84
+      }
+    },
+    {
+      "id": "snap1",
+      "position": {
+        "x": 1250,
+        "y": 60
+      },
+      "data": {
+        "label": "لقطة ١: أرصدتنا من الدفتر والدفعات اللي في الطريق",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 432,
+        "height": 80
+      }
+    },
+    {
+      "id": "broker",
+      "position": {
+        "x": 800,
+        "y": 60
+      },
+      "data": {
+        "label": "قراءة مراكز السمسار",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 192,
+        "height": 80
+      }
+    },
+    {
+      "id": "snap2",
+      "position": {
+        "x": 350,
+        "y": 60
+      },
+      "data": {
+        "label": "لقطة ٢ بنفس الطريقة",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 192,
+        "height": 80
+      }
+    },
+    {
+      "id": "same",
+      "position": {
+        "x": 350,
+        "y": 360
+      },
+      "data": {
+        "label": "اللقطتين نفس اللحظة؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 320,
+        "height": 192
+      }
+    },
+    {
+      "id": "tries",
+      "position": {
+        "x": 800,
+        "y": 360
+      },
+      "data": {
+        "label": "فاضل محاولات؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 230.4,
+        "height": 192
+      }
+    },
+    {
+      "id": "stale",
+      "position": {
+        "x": 1250,
+        "y": 360
+      },
+      "data": {
+        "label": "stale: مفيش قرار ومفيش إيقاف",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 301.7142857142858,
+        "height": 84
+      }
+    },
+    {
+      "id": "inflight",
+      "position": {
+        "x": 350,
+        "y": 660
+      },
+      "data": {
+        "label": "الأصل عليه دفعة في الطريق؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 396.8,
+        "height": 192
+      }
+    },
+    {
+      "id": "inf",
+      "position": {
+        "x": 950,
+        "y": 620
+      },
+      "data": {
+        "label": "in_flight: مش فرق، نستنى التسوية",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 338.28571428571433,
+        "height": 84
+      }
+    },
+    {
+      "id": "diff",
+      "position": {
+        "x": 350,
+        "y": 960
+      },
+      "data": {
+        "label": "فيه فرق؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 192,
+        "height": 192
+      }
+    },
+    {
+      "id": "match",
+      "position": {
+        "x": 800,
+        "y": 960
+      },
+      "data": {
+        "label": "match",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 182.8571428571429,
+        "height": 84
+      }
+    },
+    {
+      "id": "halt",
+      "position": {
+        "x": 350,
+        "y": 1260
+      },
+      "data": {
+        "label": "تسجيل mismatch وإيقاف الأصل",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 256,
+        "height": 80
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-start-snap1-1",
+      "source": "start",
+      "target": "snap1",
+      "sourceHandle": "bottom",
+      "targetHandle": "bottom",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1700,
+            "y": 60,
+            "width": 182.8571428571429,
+            "height": 84
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 432,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1791.4285714285716,
+              "y": 144
+            },
+            {
+              "x": 1791.4285714285716,
+              "y": 164
+            },
+            {
+              "x": 1466,
+              "y": 164
+            },
+            {
+              "x": 1466,
+              "y": 140
+            }
+          ],
+          "source": {
+            "x": 1791.4285714285716,
+            "y": 144
+          },
+          "target": {
+            "x": 1466,
+            "y": 140
+          },
+          "label": {
+            "x": 1628.7142857142858,
+            "y": 187.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-snap1-broker-2",
+      "source": "snap1",
+      "target": "broker",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 432,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 192,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1250,
+              "y": 100
+            },
+            {
+              "x": 992,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1250,
+            "y": 100
+          },
+          "target": {
+            "x": 992,
+            "y": 100
+          },
+          "label": {
+            "x": 1121,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-broker-snap2-3",
+      "source": "broker",
+      "target": "snap2",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 192,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 60,
+            "width": 192,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 800,
+              "y": 100
+            },
+            {
+              "x": 542,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 800,
+            "y": 100
+          },
+          "target": {
+            "x": 542,
+            "y": 100
+          },
+          "label": {
+            "x": 671,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-snap2-same-4",
+      "source": "snap2",
+      "target": "same",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 60,
+            "width": 192,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 360,
+            "width": 320,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 446,
+              "y": 140
+            },
+            {
+              "x": 446,
+              "y": 164
+            },
+            {
+              "x": 510,
+              "y": 164
+            },
+            {
+              "x": 510,
+              "y": 360
+            }
+          ],
+          "source": {
+            "x": 446,
+            "y": 140
+          },
+          "target": {
+            "x": 510,
+            "y": 360
+          },
+          "label": {
+            "x": 480,
+            "y": 262
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-same-tries-5",
+      "source": "same",
+      "target": "tries",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "لأ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لأ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 360,
+            "width": 320,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 360,
+            "width": 230.4,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 670,
+              "y": 456
+            },
+            {
+              "x": 800,
+              "y": 456
+            }
+          ],
+          "source": {
+            "x": 670,
+            "y": 456
+          },
+          "target": {
+            "x": 800,
+            "y": 456
+          },
+          "label": {
+            "x": 735,
+            "y": 432.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لأ"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-tries-snap1-6",
+      "source": "tries",
+      "target": "snap1",
+      "sourceHandle": "right",
+      "targetHandle": "top",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 360,
+            "width": 230.4,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 432,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1030.4,
+              "y": 456
+            },
+            {
+              "x": 1054.4,
+              "y": 456
+            },
+            {
+              "x": 1054.4,
+              "y": 36
+            },
+            {
+              "x": 1466,
+              "y": 36
+            },
+            {
+              "x": 1466,
+              "y": 60
+            }
+          ],
+          "source": {
+            "x": 1030.4,
+            "y": 456
+          },
+          "target": {
+            "x": 1466,
+            "y": 60
+          },
+          "label": {
+            "x": 1018.4000000000001,
+            "y": 246
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-tries-stale-7",
+      "source": "tries",
+      "target": "stale",
+      "sourceHandle": "top",
+      "targetHandle": "left",
+      "label": "لأ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لأ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 360,
+            "width": 230.4,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 360,
+            "width": 301.7142857142858,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 915.2,
+              "y": 360
+            },
+            {
+              "x": 915.2,
+              "y": 336
+            },
+            {
+              "x": 1226,
+              "y": 336
+            },
+            {
+              "x": 1226,
+              "y": 402
+            },
+            {
+              "x": 1250,
+              "y": 402
+            }
+          ],
+          "source": {
+            "x": 915.2,
+            "y": 360
+          },
+          "target": {
+            "x": 1250,
+            "y": 402
+          },
+          "label": {
+            "x": 1023.98,
+            "y": 312.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لأ"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-same-inflight-8",
+      "source": "same",
+      "target": "inflight",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 360,
+            "width": 320,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 660,
+            "width": 396.8,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 510,
+              "y": 552
+            },
+            {
+              "x": 510,
+              "y": 576
+            },
+            {
+              "x": 548.4,
+              "y": 576
+            },
+            {
+              "x": 548.4,
+              "y": 660
+            }
+          ],
+          "source": {
+            "x": 510,
+            "y": 552
+          },
+          "target": {
+            "x": 548.4,
+            "y": 660
+          },
+          "label": {
+            "x": 512.4,
+            "y": 618
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-inflight-inf-9",
+      "source": "inflight",
+      "target": "inf",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 660,
+            "width": 396.8,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 950,
+            "y": 620,
+            "width": 338.28571428571433,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 746.8,
+              "y": 756
+            },
+            {
+              "x": 926,
+              "y": 756
+            },
+            {
+              "x": 926,
+              "y": 662
+            },
+            {
+              "x": 950,
+              "y": 662
+            }
+          ],
+          "source": {
+            "x": 746.8,
+            "y": 756
+          },
+          "target": {
+            "x": 950,
+            "y": 662
+          },
+          "label": {
+            "x": 836.4,
+            "y": 732.5
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-inflight-diff-10",
+      "source": "inflight",
+      "target": "diff",
+      "sourceHandle": "bottom",
+      "targetHandle": "right",
+      "label": "لأ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لأ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 660,
+            "width": 396.8,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 960,
+            "width": 192,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 548.4,
+              "y": 852
+            },
+            {
+              "x": 548.4,
+              "y": 1056
+            },
+            {
+              "x": 542,
+              "y": 1056
+            }
+          ],
+          "source": {
+            "x": 548.4,
+            "y": 852
+          },
+          "target": {
+            "x": 542,
+            "y": 1056
+          },
+          "label": {
+            "x": 578.4,
+            "y": 954
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لأ"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-diff-match-11",
+      "source": "diff",
+      "target": "match",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "لأ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لأ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 960,
+            "width": 192,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 960,
+            "width": 182.8571428571429,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 542,
+              "y": 1056
+            },
+            {
+              "x": 776,
+              "y": 1056
+            },
+            {
+              "x": 776,
+              "y": 1002
+            },
+            {
+              "x": 800,
+              "y": 1002
+            }
+          ],
+          "source": {
+            "x": 542,
+            "y": 1056
+          },
+          "target": {
+            "x": 800,
+            "y": 1002
+          },
+          "label": {
+            "x": 659,
+            "y": 1032.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لأ"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-diff-halt-12",
+      "source": "diff",
+      "target": "halt",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 960,
+            "width": 192,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 1260,
+            "width": 256,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 446,
+              "y": 1152
+            },
+            {
+              "x": 446,
+              "y": 1176
+            },
+            {
+              "x": 478,
+              "y": 1176
+            },
+            {
+              "x": 478,
+              "y": 1260
+            }
+          ],
+          "source": {
+            "x": 446,
+            "y": 1152
+          },
+          "target": {
+            "x": 478,
+            "y": 1260
+          },
+          "label": {
+            "x": 442,
+            "y": 1218
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — المطابقة (م٦)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "لقطتين حوالين السمسار",
+              "description": "بنقرا أرصدتنا من الدفتر نفسه (مش الرصيد المخزّن) وقائمة الدفعات اللي في الطريق، وبعدين السمسار، وبعدين نقرا تاني. لو حاجة اتغيرت في النص نعيد.",
+              "targets": [
+                {
+                  "targetId": "start",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "snap1",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "snap2",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "same",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "tries",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "stale",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "القرار لكل أصل",
+              "description": "لو الأصل عليه دفعة في الطريق، الفرق طبيعي لأن السمسار بينفذ قبلنا، فبنسجله in_flight. لو مفيش حاجة معلقة والأرقام اختلفت، ده فرق حقيقي.",
+              "targets": [
+                {
+                  "targetId": "inflight",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "inf",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "diff",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "match",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الفرق الحقيقي",
+              "description": "الفرق بيتسجل في جدول ما يتعدلش، والأصل بيتوقف. تشغيل الدفعات بيتخطاه، وفرق في الجنيه بيوقف الكل لحد ما حد يحل السبب بملاحظة مكتوبة.",
+              "targets": [
+                {
+                  "targetId": "halt",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

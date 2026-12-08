@@ -1,0 +1,4 @@
+load    100 orders, 8 clients: 648 orders/s, 648 placed/s (p50 8.0ms p95 46.6ms), batch 158ms, relay 906ms, reconcile 50ms, violations 0
+load   1000 orders, 8 clients: 525 orders/s, 525 placed/s (p50 12.2ms p95 31.6ms), batch 1515ms, relay 11943ms, reconcile 48ms, violations 0
+load  10000 orders, 8 clients: 482 orders/s, 482 placed/s (p50 9.3ms p95 56.8ms), batch 9757ms, relay 891198ms, reconcile 222ms, violations 0
+exit 0

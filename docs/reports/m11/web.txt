@@ -1,0 +1,47 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 D:/kusoor/web
+
+
+ Test Files  3 passed (3)
+      Tests  51 passed (51)
+   Start at  14:06:13
+   Duration  4.97s (environment 66%, import 25%, tests 6%, transform 3%, worker 1%)
+
+test exit 0
+
+> build
+> tsc --noEmit && vite build
+
+[36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                            0.46 kB │ gzip:  0.31 kB
+dist/assets/ibm-plex-sans-arabic-cyrillic-ext-600-normal-CFFPHiVs.woff     1.16 kB
+dist/assets/ibm-plex-sans-arabic-cyrillic-ext-400-normal-BnfWueTs.woff     1.16 kB
+dist/assets/ibm-plex-sans-arabic-cyrillic-ext-400-normal-KAuemXZb.woff2    1.44 kB
+dist/assets/ibm-plex-sans-arabic-cyrillic-ext-600-normal-ABNWglN6.woff2    1.47 kB
+dist/assets/ibm-plex-sans-arabic-latin-ext-400-normal-BeVLg08x.woff        5.10 kB
+dist/assets/ibm-plex-sans-arabic-latin-ext-600-normal-DT29Q8HW.woff        5.12 kB
+dist/assets/ibm-plex-sans-arabic-latin-ext-400-normal-BpLfq-63.woff2       6.65 kB
+dist/assets/ibm-plex-sans-arabic-latin-ext-600-normal-DjDAeNQD.woff2       6.68 kB
+dist/assets/ibm-plex-sans-arabic-latin-400-normal-CFZh1unN.woff           17.51 kB
+dist/assets/ibm-plex-sans-arabic-latin-600-normal-Dk5eISD_.woff           18.88 kB
+dist/assets/ibm-plex-sans-arabic-latin-400-normal-Bo5KPYvw.woff2          19.16 kB
+dist/assets/ibm-plex-sans-arabic-latin-600-normal-KrqB56Mw.woff2          20.50 kB
+dist/assets/ibm-plex-sans-arabic-arabic-400-normal-CyU-ddYS.woff2         42.84 kB
+dist/assets/ibm-plex-sans-arabic-arabic-400-normal-EA1o-u_Q.woff          44.13 kB
+dist/assets/ibm-plex-sans-arabic-arabic-600-normal-0pRdybE_.woff2         45.68 kB
+dist/assets/ibm-plex-sans-arabic-arabic-600-normal-MJZ0liF5.woff          46.78 kB
+dist/assets/index-BscMSXvh.css                                             8.79 kB │ gzip:  2.44 kB
+dist/assets/index-CZJ6HyxZ.js                                            239.99 kB │ gzip: 75.13 kB
+
+[32m✓ built in 410ms[39m
+build exit 0
+found 0 vulnerabilities
+audit exit 0

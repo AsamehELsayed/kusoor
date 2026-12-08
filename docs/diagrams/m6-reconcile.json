@@ -1,0 +1,204 @@
+{
+  "name": "كسور — المطابقة (م٦)",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "تشغيل المطابقة",
+      "type": "terminator",
+      "position": {
+        "x": 1700,
+        "y": 60
+      }
+    },
+    {
+      "id": "snap1",
+      "label": "لقطة ١: أرصدتنا من الدفتر والدفعات اللي في الطريق",
+      "type": "process",
+      "position": {
+        "x": 1250,
+        "y": 60
+      }
+    },
+    {
+      "id": "broker",
+      "label": "قراءة مراكز السمسار",
+      "type": "process",
+      "position": {
+        "x": 800,
+        "y": 60
+      }
+    },
+    {
+      "id": "snap2",
+      "label": "لقطة ٢ بنفس الطريقة",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 60
+      }
+    },
+    {
+      "id": "same",
+      "label": "اللقطتين نفس اللحظة؟",
+      "type": "decision",
+      "position": {
+        "x": 350,
+        "y": 360
+      }
+    },
+    {
+      "id": "tries",
+      "label": "فاضل محاولات؟",
+      "type": "decision",
+      "position": {
+        "x": 800,
+        "y": 360
+      }
+    },
+    {
+      "id": "stale",
+      "label": "stale: مفيش قرار ومفيش إيقاف",
+      "type": "terminator",
+      "position": {
+        "x": 1250,
+        "y": 360
+      }
+    },
+    {
+      "id": "inflight",
+      "label": "الأصل عليه دفعة في الطريق؟",
+      "type": "decision",
+      "position": {
+        "x": 350,
+        "y": 660
+      }
+    },
+    {
+      "id": "inf",
+      "label": "in_flight: مش فرق، نستنى التسوية",
+      "type": "terminator",
+      "position": {
+        "x": 950,
+        "y": 620
+      }
+    },
+    {
+      "id": "diff",
+      "label": "فيه فرق؟",
+      "type": "decision",
+      "position": {
+        "x": 350,
+        "y": 960
+      }
+    },
+    {
+      "id": "match",
+      "label": "match",
+      "type": "terminator",
+      "position": {
+        "x": 800,
+        "y": 960
+      }
+    },
+    {
+      "id": "halt",
+      "label": "تسجيل mismatch وإيقاف الأصل",
+      "type": "process",
+      "position": {
+        "x": 350,
+        "y": 1260
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "start",
+      "target": "snap1"
+    },
+    {
+      "source": "snap1",
+      "target": "broker"
+    },
+    {
+      "source": "broker",
+      "target": "snap2"
+    },
+    {
+      "source": "snap2",
+      "target": "same"
+    },
+    {
+      "source": "same",
+      "target": "tries",
+      "label": "لأ"
+    },
+    {
+      "source": "tries",
+      "target": "snap1",
+      "label": "أيوه"
+    },
+    {
+      "source": "tries",
+      "target": "stale",
+      "label": "لأ"
+    },
+    {
+      "source": "same",
+      "target": "inflight",
+      "label": "أيوه"
+    },
+    {
+      "source": "inflight",
+      "target": "inf",
+      "label": "أيوه"
+    },
+    {
+      "source": "inflight",
+      "target": "diff",
+      "label": "لأ"
+    },
+    {
+      "source": "diff",
+      "target": "match",
+      "label": "لأ"
+    },
+    {
+      "source": "diff",
+      "target": "halt",
+      "label": "أيوه"
+    }
+  ],
+  "beats": [
+    {
+      "title": "لقطتين حوالين السمسار",
+      "description": "بنقرا أرصدتنا من الدفتر نفسه (مش الرصيد المخزّن) وقائمة الدفعات اللي في الطريق، وبعدين السمسار، وبعدين نقرا تاني. لو حاجة اتغيرت في النص نعيد.",
+      "nodeIds": [
+        "start",
+        "snap1",
+        "broker",
+        "snap2",
+        "same",
+        "tries",
+        "stale"
+      ]
+    },
+    {
+      "title": "القرار لكل أصل",
+      "description": "لو الأصل عليه دفعة في الطريق، الفرق طبيعي لأن السمسار بينفذ قبلنا، فبنسجله in_flight. لو مفيش حاجة معلقة والأرقام اختلفت، ده فرق حقيقي.",
+      "nodeIds": [
+        "inflight",
+        "inf",
+        "diff",
+        "match"
+      ]
+    },
+    {
+      "title": "الفرق الحقيقي",
+      "description": "الفرق بيتسجل في جدول ما يتعدلش، والأصل بيتوقف. تشغيل الدفعات بيتخطاه، وفرق في الجنيه بيوقف الكل لحد ما حد يحل السبب بملاحظة مكتوبة.",
+      "nodeIds": [
+        "halt"
+      ]
+    }
+  ]
+}

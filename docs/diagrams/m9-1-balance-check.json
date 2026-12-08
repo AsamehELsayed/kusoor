@@ -1,0 +1,27 @@
+{
+  "name": "م٩٫١ — فحص الاتزان قبل وبعد",
+  "diagramType": "architecture",
+  "nodes": [
+    {"id": "b_post", "label": "قبل: التسوية بتكتب ٢٠٠٠٠ سطر واحد واحد", "type": "arch-backend", "position": {"x": 60, "y": 60}},
+    {"id": "b_line", "label": "فحص مستني لكل سطر: ٢٠٠٠٠ فحص", "type": "arch-security", "position": {"x": 640, "y": 60}},
+    {"id": "b_scan", "label": "كل فحص بيقرا القيد كله: ٢٠٠٠٠ × ٢٠٠٠٠ قراية", "type": "arch-database", "position": {"x": 1220, "y": 60}},
+    {"id": "b_res", "label": "١٠٠٠٠ طلب: حوالي ١٥ دقيقة", "type": "arch-external", "position": {"x": 1800, "y": 60}},
+    {"id": "a_post", "label": "بعد: كل سطور القيد في جملة واحدة", "type": "arch-backend", "position": {"x": 60, "y": 420}},
+    {"id": "a_stmt", "label": "فحص واحد في آخر الجملة", "type": "arch-security", "position": {"x": 640, "y": 420}},
+    {"id": "a_scan", "label": "بيقرا كل قيد اتلمس مرة واحدة", "type": "arch-database", "position": {"x": 1220, "y": 420}},
+    {"id": "a_res", "label": "كتابة وفحص ٢٠٠٠٠ سطر: نص ثانية", "type": "arch-external", "position": {"x": 1800, "y": 420}}
+  ],
+  "edges": [
+    {"source": "b_post", "target": "b_line", "label": "كل سطر"},
+    {"source": "b_line", "target": "b_scan", "label": "عند الحفظ"},
+    {"source": "b_scan", "target": "b_res", "label": "تربيع"},
+    {"source": "a_post", "target": "a_stmt", "label": "جملة واحدة"},
+    {"source": "a_stmt", "target": "a_scan", "label": "فورًا"},
+    {"source": "a_scan", "target": "a_res", "label": "نمو خطي"}
+  ],
+  "beats": [
+    {"title": "قبل: فحص لكل سطر", "description": "الفحص كان مستني لحد الحفظ، وبيشتغل مرة لكل سطر. كل مرة بيقرا كل سطور القيد، فقيد فيه N سطر بيعمل N × N قراية.", "nodeIds": ["b_post", "b_line", "b_scan", "b_res"], "kind": "error"},
+    {"title": "بعد: فحص لكل جملة", "description": "البرنامج بيكتب سطور القيد كلها في جملة واحدة، والفحص بيشتغل مرة في آخرها وبيقرا كل قيد اتلمس مرة واحدة.", "nodeIds": ["a_post", "a_stmt", "a_scan", "a_res"], "kind": "data-flow"},
+    {"title": "أشد من الأول", "description": "قيد مش متزن مايقدرش يعيش ولا جوه المعاملة، لأن الجملة نفسها بتترفض. والحساب المحدود للبرنامج مايقدرش يعطّل الفحص ولا يبدّله.", "nodeIds": ["a_stmt"], "kind": "state-transition"}
+  ]
+}

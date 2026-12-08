@@ -1,0 +1,111 @@
+[gosec] 2026/12/08 14:47:38 Including rules: default
+[gosec] 2026/12/08 14:47:38 Excluding rules: default
+[gosec] 2026/12/08 14:47:38 Including analyzers: default
+[gosec] 2026/12/08 14:47:38 Excluding analyzers: default
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\cmd\api
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\cmd\sim
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\db
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\sim
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\app
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\worker
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\httpapi
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\engine
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\testdb
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\ledger
+[gosec] 2026/12/08 14:47:38 Import directory: D:\kusoor\internal\broker
+[gosec] 2026/12/08 14:47:45 Checking package: engine
+[gosec] 2026/12/08 14:47:45 Checking package: broker
+[gosec] 2026/12/08 14:47:45 Checking file: D:\kusoor\internal\broker\broker.go
+[gosec] 2026/12/08 14:47:45 Checking file: D:\kusoor\internal\engine\allocate.go
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\engine\batch.go
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\broker\price.go
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\engine\doc.go
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\engine\money.go
+[gosec] 2026/12/08 14:47:46 Checking package: worker
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\worker\worker.go
+[gosec] 2026/12/08 14:47:46 Checking package: testdb
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\testdb\testdb.go
+[gosec] 2026/12/08 14:47:46 Checking package: ledger
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\internal\ledger\ledger.go
+[gosec] 2026/12/08 14:47:46 Checking package: db
+[gosec] 2026/12/08 14:47:46 Ignoring generated file: D:\kusoor\internal\db\db.go
+[gosec] 2026/12/08 14:47:46 Ignoring generated file: D:\kusoor\internal\db\ledger.sql.go
+[gosec] 2026/12/08 14:47:46 Ignoring generated file: D:\kusoor\internal\db\models.go
+[gosec] 2026/12/08 14:47:46 Ignoring generated file: D:\kusoor\internal\db\trading.sql.go
+[gosec] 2026/12/08 14:47:46 Checking package: main
+[gosec] 2026/12/08 14:47:46 Checking file: D:\kusoor\cmd\api\main.go
+[gosec] 2026/12/08 14:47:47 Checking package: httpapi
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\httpapi\demo.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\httpapi\httpapi.go
+[gosec] 2026/12/08 14:47:47 Checking package: main
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\cmd\sim\http.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\cmd\sim\main.go
+[gosec] 2026/12/08 14:47:47 Checking package: sim
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\sim\invariants.go
+[gosec] 2026/12/08 14:47:47 Checking package: app
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\sim\load.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\app\app.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\sim\sim.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\app\keys.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\app\read.go
+[gosec] 2026/12/08 14:47:47 Checking file: D:\kusoor\internal\app\reconcile.go
+Results:
+
+
+[D:\kusoor\internal\sim\sim.go:224] - G404 (CWE-338): Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand) (Confidence: MEDIUM, Severity: HIGH)
+    223: 	r := &runner{sc: sc, pool: pool, app: a, fake: fake, sb: sb, chk: &Checker{Broker: fake},
+  > 224: 		rng: rand.New(rand.NewPCG(seed, 1)),
+    225: 		res: &Result{Scenario: sc.Name, Seed: seed, Refused: map[string]int{}, TickErrors: map[string]int{}}}
+
+Autofix: 
+
+[D:\kusoor\internal\sim\sim.go:220] - G404 (CWE-338): Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand) (Confidence: MEDIUM, Severity: HIGH)
+    219: 	fake := broker.NewFake(seed, sc.Faults, clonePrices())
+  > 220: 	sb := &simBroker{inner: fake, rng: rand.New(rand.NewPCG(seed, 2)), drift: sc.Drift, crashEvery: sc.CrashEvery, outcomes: map[string]int{}}
+    221: 	a := &app.App{Pool: pool, Broker: sb, Prices: fake.Price, MarginBps: 100,
+
+Autofix: 
+
+[D:\kusoor\internal\sim\load.go:78] - G404 (CWE-338): Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand) (Confidence: MEDIUM, Severity: HIGH)
+    77: 	}
+  > 78: 	rng := rand.New(rand.NewPCG(seed, 9))
+    79: 	jobs := make(chan job, orders)
+
+Autofix: 
+
+[D:\kusoor\internal\broker\broker.go:83] - G404 (CWE-338): Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand) (Confidence: MEDIUM, Severity: HIGH)
+    82: 	return &Fake{
+  > 83: 		rng:       rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)),
+    84: 		faults:    faults,
+
+Autofix: 
+
+[D:\kusoor\cmd\sim\main.go:172] - G301 (CWE-276): Expect directory permissions to be 0750 or less (Confidence: HIGH, Severity: MEDIUM)
+    171: 	}
+  > 172: 	if err := os.MkdirAll(dir, 0o755); err != nil {
+    173: 		log.Fatal(err)
+
+Autofix: 
+
+[D:\kusoor\cmd\sim\main.go:179] - G306 (CWE-276): Expect WriteFile permissions to be 0600 or less (Confidence: HIGH, Severity: MEDIUM)
+    178: 	}
+  > 179: 	if err := os.WriteFile(filepath.Join(dir, name), append(b, '\n'), 0o644); err != nil {
+    180: 		log.Fatal(err)
+
+Autofix: 
+
+[D:\kusoor\internal\testdb\testdb.go:43] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    42: 	t.Cleanup(func() {
+  > 43: 		lock.Exec(context.Background(), `SELECT pg_advisory_unlock($1)`, lockKey)
+    44: 		lock.Release()
+
+Autofix: 
+
+Summary:
+  Gosec  : dev
+  Files  : 21
+  Lines  : 4210
+  Nosec  : 1
+  Issues : 7
+
+exit status 1

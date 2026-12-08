@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — واجهة التجربة (م١٠)",
+    "diagramType": "architecture"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "browser",
+      "position": {
+        "x": 1360,
+        "y": 300
+      },
+      "data": {
+        "label": "المتصفح: صفحة التجربة",
+        "type": "arch-frontend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#2563eb"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 208,
+        "height": 112
+      }
+    },
+    {
+      "id": "server",
+      "position": {
+        "x": 700,
+        "y": 300
+      },
+      "data": {
+        "label": "سيرفر جو على الجهاز بس",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 216,
+        "height": 112
+      }
+    },
+    {
+      "id": "files",
+      "position": {
+        "x": 704,
+        "y": 40
+      },
+      "data": {
+        "label": "ملفات الواجهة المبنية",
+        "type": "arch-frontend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#2563eb"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 208,
+        "height": 112
+      }
+    },
+    {
+      "id": "old",
+      "position": {
+        "x": 620,
+        "y": 560
+      },
+      "data": {
+        "label": "المسارات الحالية: إيداع، طلب، أرصدة، إيقاف",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 376,
+        "height": 112
+      }
+    },
+    {
+      "id": "read",
+      "position": {
+        "x": 40,
+        "y": 300
+      },
+      "data": {
+        "label": "مسارات قراءة جديدة: طلباتي، أسعار، دفعات",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 360,
+        "height": 112
+      }
+    },
+    {
+      "id": "app",
+      "position": {
+        "x": 708,
+        "y": 820
+      },
+      "data": {
+        "label": "طبقة التطبيق والعامل",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 200,
+        "height": 112
+      }
+    },
+    {
+      "id": "db",
+      "position": {
+        "x": 60,
+        "y": 820
+      },
+      "data": {
+        "label": "قاعدة بيانات التجربة",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 200,
+        "height": 112
+      }
+    },
+    {
+      "id": "broker",
+      "position": {
+        "x": 1360,
+        "y": 820
+      },
+      "data": {
+        "label": "السمسار الوهمي",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 160,
+        "height": 112
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-browser-server-1",
+      "source": "browser",
+      "target": "server",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1360,
+            "y": 300,
+            "width": 208,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 700,
+            "y": 300,
+            "width": 216,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1360,
+              "y": 356
+            },
+            {
+              "x": 916,
+              "y": 356
+            }
+          ],
+          "source": {
+            "x": 1360,
+            "y": 356
+          },
+          "target": {
+            "x": 916,
+            "y": 356
+          },
+          "label": {
+            "x": 1138,
+            "y": 332.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-server-files-2",
+      "source": "server",
+      "target": "files",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 700,
+            "y": 300,
+            "width": 216,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 704,
+            "y": 40,
+            "width": 208,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 808,
+              "y": 300
+            },
+            {
+              "x": 808,
+              "y": 152
+            }
+          ],
+          "source": {
+            "x": 808,
+            "y": 300
+          },
+          "target": {
+            "x": 808,
+            "y": 152
+          },
+          "label": {
+            "x": 778,
+            "y": 226
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-server-old-3",
+      "source": "server",
+      "target": "old",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 700,
+            "y": 300,
+            "width": 216,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 620,
+            "y": 560,
+            "width": 376,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 808,
+              "y": 412
+            },
+            {
+              "x": 808,
+              "y": 560
+            }
+          ],
+          "source": {
+            "x": 808,
+            "y": 412
+          },
+          "target": {
+            "x": 808,
+            "y": 560
+          },
+          "label": {
+            "x": 778,
+            "y": 486
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-server-read-4",
+      "source": "server",
+      "target": "read",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 700,
+            "y": 300,
+            "width": 216,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 40,
+            "y": 300,
+            "width": 360,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 700,
+              "y": 356
+            },
+            {
+              "x": 400,
+              "y": 356
+            }
+          ],
+          "source": {
+            "x": 700,
+            "y": 356
+          },
+          "target": {
+            "x": 400,
+            "y": 356
+          },
+          "label": {
+            "x": 550,
+            "y": 332.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-old-app-5",
+      "source": "old",
+      "target": "app",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 620,
+            "y": 560,
+            "width": 376,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 708,
+            "y": 820,
+            "width": 200,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 808,
+              "y": 672
+            },
+            {
+              "x": 808,
+              "y": 820
+            }
+          ],
+          "source": {
+            "x": 808,
+            "y": 672
+          },
+          "target": {
+            "x": 808,
+            "y": 820
+          },
+          "label": {
+            "x": 778,
+            "y": 746
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-app-db-6",
+      "source": "app",
+      "target": "db",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 708,
+            "y": 820,
+            "width": 200,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 60,
+            "y": 820,
+            "width": 200,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 708,
+              "y": 876
+            },
+            {
+              "x": 260,
+              "y": 876
+            }
+          ],
+          "source": {
+            "x": 708,
+            "y": 876
+          },
+          "target": {
+            "x": 260,
+            "y": 876
+          },
+          "label": {
+            "x": 484,
+            "y": 852.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    },
+    {
+      "id": "edge-read-db-7",
+      "source": "read",
+      "target": "db",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "قراءة بس",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "قراءة بس",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 40,
+            "y": 300,
+            "width": 360,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 60,
+            "y": 820,
+            "width": 200,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 220,
+              "y": 412
+            },
+            {
+              "x": 220,
+              "y": 436
+            },
+            {
+              "x": 160,
+              "y": 436
+            },
+            {
+              "x": 160,
+              "y": 820
+            }
+          ],
+          "source": {
+            "x": 220,
+            "y": 412
+          },
+          "target": {
+            "x": 160,
+            "y": 820
+          },
+          "label": {
+            "x": 107,
+            "y": 628
+          },
+          "labelWidth": 86,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "قراءة بس"
+        }
+      }
+    },
+    {
+      "id": "edge-app-broker-8",
+      "source": "app",
+      "target": "broker",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 708,
+            "y": 820,
+            "width": 200,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1360,
+            "y": 820,
+            "width": 160,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 908,
+              "y": 876
+            },
+            {
+              "x": 1360,
+              "y": 876
+            }
+          ],
+          "source": {
+            "x": 908,
+            "y": 876
+          },
+          "target": {
+            "x": 1360,
+            "y": 876
+          },
+          "label": {
+            "x": 1134,
+            "y": 852.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — واجهة التجربة (م١٠)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "سيرفر واحد",
+              "description": "نفس سيرفر جو بيقدّم الصفحة وبيرد على طلباتها، وعلى الجهاز بس.",
+              "targets": [
+                {
+                  "targetId": "browser",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "server",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "files",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "الكتابة",
+              "description": "أي تغيير في الفلوس بيعدي من المسارات الحالية بنفس الحماية.",
+              "targets": [
+                {
+                  "targetId": "old",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "app",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "القراءة",
+              "description": "المسارات الجديدة بتقرا بس علشان تبان الدفعات والقيود.",
+              "targets": [
+                {
+                  "targetId": "read",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "db",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

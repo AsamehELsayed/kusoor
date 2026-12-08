@@ -1,0 +1,6 @@
+== govulncheck -mode=binary cmd/api
+No vulnerabilities found.
+exit 0
+== govulncheck -mode=binary cmd/sim
+No vulnerabilities found.
+exit 0

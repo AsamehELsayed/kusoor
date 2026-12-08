@@ -1,0 +1,118 @@
+{
+  "name": "Kusoor money movement",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "lines",
+      "label": "Lines on user, house and broker accounts",
+      "type": "process",
+      "position": {
+        "x": 60,
+        "y": 60
+      }
+    },
+    {
+      "id": "entry",
+      "label": "One journal entry",
+      "type": "process",
+      "position": {
+        "x": 600,
+        "y": 60
+      }
+    },
+    {
+      "id": "check",
+      "label": "Zero per asset and no negative balance?",
+      "type": "decision",
+      "position": {
+        "x": 960,
+        "y": 4
+      }
+    },
+    {
+      "id": "commit",
+      "label": "Append journal and update balances",
+      "type": "process",
+      "position": {
+        "x": 1760,
+        "y": 60
+      }
+    },
+    {
+      "id": "reject",
+      "label": "Whole transaction rolls back",
+      "type": "terminator",
+      "position": {
+        "x": 1100,
+        "y": 420
+      }
+    },
+    {
+      "id": "reverse",
+      "label": "Correction: a reversal entry",
+      "type": "process",
+      "position": {
+        "x": 560,
+        "y": 420
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "lines",
+      "target": "entry"
+    },
+    {
+      "source": "entry",
+      "target": "check"
+    },
+    {
+      "source": "check",
+      "target": "commit",
+      "label": "yes"
+    },
+    {
+      "source": "check",
+      "target": "reject",
+      "label": "no"
+    },
+    {
+      "source": "reverse",
+      "target": "entry",
+      "label": "new entry"
+    }
+  ],
+  "beats": [
+    {
+      "title": "Lines",
+      "description": "Every movement is one entry with signed lines. Rounding leftovers go to the house.",
+      "nodeIds": [
+        "lines",
+        "entry"
+      ]
+    },
+    {
+      "title": "Checks",
+      "description": "The database refuses an unbalanced entry or a negative user or house balance.",
+      "nodeIds": [
+        "check",
+        "reject"
+      ]
+    },
+    {
+      "title": "Commit",
+      "description": "Journal and balances change in the same transaction.",
+      "nodeIds": [
+        "commit"
+      ]
+    },
+    {
+      "title": "Corrections",
+      "description": "Rows are never edited; a reversal undoes them.",
+      "nodeIds": [
+        "reverse",
+        "entry"
+      ]
+    }
+  ]
+}

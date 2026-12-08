@@ -1,0 +1,25 @@
+calm seeds 20 {'placed': 5928, 'idempotent_retries': 382, 'conflicting_retries': 160, 'batches': 899, 'executions': 899, 'duplicate_exec_reports': 0, 'refused_bad_input': 206, 'refused_insufficient': 824} checks 1700 violations 0 buyer_paid_min_bps 9899
+  broker_calls {'ok': 899}
+  orders {'filled': 1346, 'partially_filled': 4582}
+  tick_errors {}
+crash seeds 20 {'placed': 5836, 'idempotent_retries': 366, 'conflicting_retries': 161, 'batches': 900, 'executions': 899, 'duplicate_exec_reports': 57, 'refused_bad_input': 211, 'refused_insufficient': 926} checks 1700 violations 0 buyer_paid_min_bps 903
+  broker_calls {'crash_after_execute': 300, 'ok': 899}
+  orders {'filled': 1075, 'partially_filled': 4761}
+  tick_errors {'reconcile: context canceled': 300, 'relay: context canceled': 300}
+faulty seeds 20 {'placed': 6009, 'idempotent_retries': 381, 'conflicting_retries': 160, 'batches': 899, 'executions': 1020, 'duplicate_exec_reports': 181, 'refused_bad_input': 200, 'refused_insufficient': 750} checks 1700 violations 0 buyer_paid_min_bps 0
+  broker_calls {'hang_cut_off': 34, 'ok': 851, 'rejected': 47, 'timeout_after_execute': 101, 'unavailable': 41}
+  orders {'filled': 2512, 'partially_filled': 3432, 'unfilled': 65}
+  tick_errors {}
+mixed seeds 20 {'placed': 9801, 'idempotent_retries': 585, 'conflicting_retries': 280, 'batches': 1200, 'executions': 1308, 'duplicate_exec_reports': 120, 'refused_bad_input': 350, 'refused_insufficient': 984} checks 2200 violations 0 buyer_paid_min_bps 392
+  broker_calls {'ok': 1198, 'timeout_after_execute': 55}
+  orders {'filled': 4855, 'partially_filled': 4946}
+  tick_errors {}
+outage seeds 20 {'placed': 5939, 'idempotent_retries': 372, 'conflicting_retries': 154, 'batches': 900, 'executions': 899, 'duplicate_exec_reports': 0, 'refused_bad_input': 208, 'refused_insufficient': 827} checks 1700 violations 0 buyer_paid_min_bps 511
+  broker_calls {'ok': 899, 'unavailable': 10000}
+  orders {'filled': 1197, 'partially_filled': 4742}
+  tick_errors {}
+retry-storm seeds 20 {'placed': 3112, 'idempotent_retries': 196, 'conflicting_retries': 84, 'batches': 598, 'executions': 597, 'duplicate_exec_reports': 102, 'refused_bad_input': 120, 'refused_insufficient': 488} checks 1200 violations 0 buyer_paid_min_bps 9900
+  broker_calls {'ok': 610, 'timeout_after_execute': 62}
+  orders {'filled': 739, 'partially_filled': 2373}
+  tick_errors {}
+TOTAL runs 120 checks 10200 violations 0

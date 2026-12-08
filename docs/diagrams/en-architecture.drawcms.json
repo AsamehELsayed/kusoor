@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "Kusoor runtime architecture",
+    "diagramType": "architecture"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "investor",
+      "position": {
+        "x": 60,
+        "y": 200
+      },
+      "data": {
+        "label": "Investor and admin",
+        "type": "arch-frontend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#2563eb"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 184,
+        "height": 112
+      }
+    },
+    {
+      "id": "api",
+      "position": {
+        "x": 560,
+        "y": 200
+      },
+      "data": {
+        "label": "HTTP API: per-user keys",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 112
+      }
+    },
+    {
+      "id": "app",
+      "position": {
+        "x": 1060,
+        "y": 200
+      },
+      "data": {
+        "label": "App: one transaction per step",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 272,
+        "height": 112
+      }
+    },
+    {
+      "id": "db",
+      "position": {
+        "x": 1640,
+        "y": 200
+      },
+      "data": {
+        "label": "PostgreSQL: ledger, orders, outbox",
+        "type": "arch-database",
+        "fillColor": "#ffffff",
+        "strokeColor": "#059669"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 312,
+        "height": 112
+      }
+    },
+    {
+      "id": "worker",
+      "position": {
+        "x": 560,
+        "y": 520
+      },
+      "data": {
+        "label": "Worker: batch, send, reconcile",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 112
+      }
+    },
+    {
+      "id": "engine",
+      "position": {
+        "x": 1080,
+        "y": 520
+      },
+      "data": {
+        "label": "Engine: pure money math",
+        "type": "arch-backend",
+        "fillColor": "#ffffff",
+        "strokeColor": "#4f46e5"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 112
+      }
+    },
+    {
+      "id": "broker",
+      "position": {
+        "x": 1640,
+        "y": 520
+      },
+      "data": {
+        "label": "Fake broker with faults",
+        "type": "arch-external",
+        "fillColor": "#ffffff",
+        "strokeColor": "#64748b"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 112
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-investor-api-1",
+      "source": "investor",
+      "target": "api",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "JSON over HTTP",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "JSON over HTTP",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 200,
+            "width": 184,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 560,
+            "y": 200,
+            "width": 224,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 244,
+              "y": 256
+            },
+            {
+              "x": 560,
+              "y": 256
+            }
+          ],
+          "source": {
+            "x": 244,
+            "y": 256
+          },
+          "target": {
+            "x": 560,
+            "y": 256
+          },
+          "label": {
+            "x": 402,
+            "y": 232.5
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "JSON over HTTP"
+        }
+      }
+    },
+    {
+      "id": "edge-api-app-2",
+      "source": "api",
+      "target": "app",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "orders, deposits",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "orders, deposits",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 560,
+            "y": 200,
+            "width": 224,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1060,
+            "y": 200,
+            "width": 272,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 784,
+              "y": 256
+            },
+            {
+              "x": 1060,
+              "y": 256
+            }
+          ],
+          "source": {
+            "x": 784,
+            "y": 256
+          },
+          "target": {
+            "x": 1060,
+            "y": 256
+          },
+          "label": {
+            "x": 922,
+            "y": 232.5
+          },
+          "labelWidth": 154,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "orders, deposits"
+        }
+      }
+    },
+    {
+      "id": "edge-app-db-3",
+      "source": "app",
+      "target": "db",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "limited role",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "limited role",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1060,
+            "y": 200,
+            "width": 272,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1640,
+            "y": 200,
+            "width": 312,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1332,
+              "y": 256
+            },
+            {
+              "x": 1640,
+              "y": 256
+            }
+          ],
+          "source": {
+            "x": 1332,
+            "y": 256
+          },
+          "target": {
+            "x": 1640,
+            "y": 256
+          },
+          "label": {
+            "x": 1486,
+            "y": 232.5
+          },
+          "labelWidth": 120,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "limited role"
+        }
+      }
+    },
+    {
+      "id": "edge-worker-app-4",
+      "source": "worker",
+      "target": "app",
+      "sourceHandle": "right",
+      "targetHandle": "bottom",
+      "label": "every interval",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "every interval",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 560,
+            "y": 520,
+            "width": 280,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1060,
+            "y": 200,
+            "width": 272,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 840,
+              "y": 576
+            },
+            {
+              "x": 864,
+              "y": 576
+            },
+            {
+              "x": 864,
+              "y": 336
+            },
+            {
+              "x": 1196,
+              "y": 336
+            },
+            {
+              "x": 1196,
+              "y": 312
+            }
+          ],
+          "source": {
+            "x": 840,
+            "y": 576
+          },
+          "target": {
+            "x": 1196,
+            "y": 312
+          },
+          "label": {
+            "x": 980.2,
+            "y": 312.5
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "every interval"
+        }
+      }
+    },
+    {
+      "id": "edge-app-engine-5",
+      "source": "app",
+      "target": "engine",
+      "sourceHandle": "left",
+      "targetHandle": "left",
+      "label": "plan and settle",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "plan and settle",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1060,
+            "y": 200,
+            "width": 272,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1080,
+            "y": 520,
+            "width": 224,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1060,
+              "y": 256
+            },
+            {
+              "x": 1056,
+              "y": 256
+            },
+            {
+              "x": 1056,
+              "y": 576
+            },
+            {
+              "x": 1080,
+              "y": 576
+            }
+          ],
+          "source": {
+            "x": 1060,
+            "y": 256
+          },
+          "target": {
+            "x": 1080,
+            "y": 576
+          },
+          "label": {
+            "x": 973,
+            "y": 416
+          },
+          "labelWidth": 146,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "plan and settle"
+        }
+      }
+    },
+    {
+      "id": "edge-app-broker-6",
+      "source": "app",
+      "target": "broker",
+      "sourceHandle": "top",
+      "targetHandle": "left",
+      "label": "outbox relay",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "outbox relay",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "preset": "Data Flow",
+        "motionSpeed": 0.5,
+        "motionLoop": true,
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1060,
+            "y": 200,
+            "width": 272,
+            "height": 112
+          },
+          "targetBounds": {
+            "x": 1640,
+            "y": 520,
+            "width": 224,
+            "height": 112
+          },
+          "points": [
+            {
+              "x": 1196,
+              "y": 200
+            },
+            {
+              "x": 1196,
+              "y": 176
+            },
+            {
+              "x": 1616,
+              "y": 176
+            },
+            {
+              "x": 1616,
+              "y": 576
+            },
+            {
+              "x": 1640,
+              "y": 576
+            }
+          ],
+          "source": {
+            "x": 1196,
+            "y": 200
+          },
+          "target": {
+            "x": 1640,
+            "y": 576
+          },
+          "label": {
+            "x": 1406,
+            "y": 152.5
+          },
+          "labelWidth": 120,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "outbox relay"
+        }
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "Kusoor runtime architecture",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "Requests",
+              "description": "The API takes the user from the key, never from the body.",
+              "targets": [
+                {
+                  "targetId": "investor",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "api",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "app",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "Storage",
+              "description": "The app runs as a database role that cannot update or delete journal rows.",
+              "targets": [
+                {
+                  "targetId": "app",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "db",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "Worker",
+              "description": "On every interval the worker batches, sends and reconciles.",
+              "targets": [
+                {
+                  "targetId": "worker",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "app",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "engine",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "Broker",
+              "description": "Broker orders leave through the outbox, with retries.",
+              "targets": [
+                {
+                  "targetId": "app",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "broker",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

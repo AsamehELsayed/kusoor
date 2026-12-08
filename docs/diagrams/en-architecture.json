@@ -1,0 +1,137 @@
+{
+  "name": "Kusoor runtime architecture",
+  "diagramType": "architecture",
+  "nodes": [
+    {
+      "id": "investor",
+      "label": "Investor and admin",
+      "type": "arch-frontend",
+      "position": {
+        "x": 60,
+        "y": 200
+      }
+    },
+    {
+      "id": "api",
+      "label": "HTTP API: per-user keys",
+      "type": "arch-backend",
+      "position": {
+        "x": 560,
+        "y": 200
+      }
+    },
+    {
+      "id": "app",
+      "label": "App: one transaction per step",
+      "type": "arch-backend",
+      "position": {
+        "x": 1060,
+        "y": 200
+      }
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL: ledger, orders, outbox",
+      "type": "arch-database",
+      "position": {
+        "x": 1640,
+        "y": 200
+      }
+    },
+    {
+      "id": "worker",
+      "label": "Worker: batch, send, reconcile",
+      "type": "arch-backend",
+      "position": {
+        "x": 560,
+        "y": 520
+      }
+    },
+    {
+      "id": "engine",
+      "label": "Engine: pure money math",
+      "type": "arch-backend",
+      "position": {
+        "x": 1080,
+        "y": 520
+      }
+    },
+    {
+      "id": "broker",
+      "label": "Fake broker with faults",
+      "type": "arch-external",
+      "position": {
+        "x": 1640,
+        "y": 520
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "investor",
+      "target": "api",
+      "label": "JSON over HTTP"
+    },
+    {
+      "source": "api",
+      "target": "app",
+      "label": "orders, deposits"
+    },
+    {
+      "source": "app",
+      "target": "db",
+      "label": "limited role"
+    },
+    {
+      "source": "worker",
+      "target": "app",
+      "label": "every interval"
+    },
+    {
+      "source": "app",
+      "target": "engine",
+      "label": "plan and settle"
+    },
+    {
+      "source": "app",
+      "target": "broker",
+      "label": "outbox relay"
+    }
+  ],
+  "beats": [
+    {
+      "title": "Requests",
+      "description": "The API takes the user from the key, never from the body.",
+      "nodeIds": [
+        "investor",
+        "api",
+        "app"
+      ]
+    },
+    {
+      "title": "Storage",
+      "description": "The app runs as a database role that cannot update or delete journal rows.",
+      "nodeIds": [
+        "app",
+        "db"
+      ]
+    },
+    {
+      "title": "Worker",
+      "description": "On every interval the worker batches, sends and reconciles.",
+      "nodeIds": [
+        "worker",
+        "app",
+        "engine"
+      ]
+    },
+    {
+      "title": "Broker",
+      "description": "Broker orders leave through the outbox, with retries.",
+      "nodeIds": [
+        "app",
+        "broker"
+      ]
+    }
+  ]
+}

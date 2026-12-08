@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — خطوات حساب الدفعة (م١)",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 1700,
+        "y": 60
+      },
+      "data": {
+        "label": "طلبات الدفعة والسعر",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 219.42857142857144,
+        "height": 84
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 1250,
+        "y": 60
+      },
+      "data": {
+        "label": "السعر والمدخلات سليمة؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 345.6,
+        "height": 192
+      }
+    },
+    {
+      "id": "err",
+      "position": {
+        "x": 350,
+        "y": 60
+      },
+      "data": {
+        "label": "خطأ واضح بدل ما البرنامج يقف",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 301.7142857142858,
+        "height": 84
+      }
+    },
+    {
+      "id": "qty",
+      "position": {
+        "x": 800,
+        "y": 60
+      },
+      "data": {
+        "label": "كام وحدة لكل مشتري: تقريب لتحت",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 80
+      }
+    },
+    {
+      "id": "alloc",
+      "position": {
+        "x": 800,
+        "y": 330
+      },
+      "data": {
+        "label": "المتاح أقل من المطلوب؟ توزيع بأكبر باقي",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 563.2,
+        "height": 192
+      }
+    },
+    {
+      "id": "cost",
+      "position": {
+        "x": 1500,
+        "y": 330
+      },
+      "data": {
+        "label": "تكلفة كل طلب: تقريب بنكي",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 232,
+        "height": 80
+      }
+    },
+    {
+      "id": "refund",
+      "position": {
+        "x": 1900,
+        "y": 330
+      },
+      "data": {
+        "label": "باقي الحجز يرجع للمشتري",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 80
+      }
+    },
+    {
+      "id": "house",
+      "position": {
+        "x": 1900,
+        "y": 600
+      },
+      "data": {
+        "label": "فرق التقريب لحساب البيت",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 80
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-start-check-1",
+      "source": "start",
+      "target": "check",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1700,
+            "y": 60,
+            "width": 219.42857142857144,
+            "height": 84
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 345.6,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 1700,
+              "y": 102
+            },
+            {
+              "x": 1619.6,
+              "y": 102
+            },
+            {
+              "x": 1619.6,
+              "y": 156
+            },
+            {
+              "x": 1595.6,
+              "y": 156
+            }
+          ],
+          "source": {
+            "x": 1700,
+            "y": 102
+          },
+          "target": {
+            "x": 1595.6,
+            "y": 156
+          },
+          "label": {
+            "x": 1659.8,
+            "y": 78.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-qty-2",
+      "source": "check",
+      "target": "qty",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "سليمة",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "سليمة",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 345.6,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 280,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1250,
+              "y": 156
+            },
+            {
+              "x": 1104,
+              "y": 156
+            },
+            {
+              "x": 1104,
+              "y": 100
+            },
+            {
+              "x": 1080,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1250,
+            "y": 156
+          },
+          "target": {
+            "x": 1080,
+            "y": 100
+          },
+          "label": {
+            "x": 1177,
+            "y": 132.5
+          },
+          "labelWidth": 61,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "سليمة"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-err-3",
+      "source": "check",
+      "target": "err",
+      "sourceHandle": "top",
+      "targetHandle": "right",
+      "label": "غلط",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "غلط",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 345.6,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 60,
+            "width": 301.7142857142858,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1422.8,
+              "y": 60
+            },
+            {
+              "x": 1422.8,
+              "y": 36
+            },
+            {
+              "x": 675.7142857142858,
+              "y": 36
+            },
+            {
+              "x": 675.7142857142858,
+              "y": 102
+            },
+            {
+              "x": 651.7142857142858,
+              "y": 102
+            }
+          ],
+          "source": {
+            "x": 1422.8,
+            "y": 60
+          },
+          "target": {
+            "x": 651.7142857142858,
+            "y": 102
+          },
+          "label": {
+            "x": 1049.2571428571428,
+            "y": 12.5
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "غلط"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-qty-alloc-4",
+      "source": "qty",
+      "target": "alloc",
+      "sourceHandle": "right",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 280,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 563.2,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 1080,
+              "y": 100
+            },
+            {
+              "x": 1081.6,
+              "y": 100
+            },
+            {
+              "x": 1081.6,
+              "y": 330
+            }
+          ],
+          "source": {
+            "x": 1080,
+            "y": 100
+          },
+          "target": {
+            "x": 1081.6,
+            "y": 330
+          },
+          "label": {
+            "x": 1051.6,
+            "y": 215
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-alloc-cost-5",
+      "source": "alloc",
+      "target": "cost",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 563.2,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1500,
+            "y": 330,
+            "width": 232,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1363.2,
+              "y": 426
+            },
+            {
+              "x": 1476,
+              "y": 426
+            },
+            {
+              "x": 1476,
+              "y": 370
+            },
+            {
+              "x": 1500,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 1363.2,
+            "y": 426
+          },
+          "target": {
+            "x": 1500,
+            "y": 370
+          },
+          "label": {
+            "x": 1419.6,
+            "y": 402.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-cost-refund-6",
+      "source": "cost",
+      "target": "refund",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1500,
+            "y": 330,
+            "width": 232,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1900,
+            "y": 330,
+            "width": 224,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1732,
+              "y": 370
+            },
+            {
+              "x": 1900,
+              "y": 370
+            }
+          ],
+          "source": {
+            "x": 1732,
+            "y": 370
+          },
+          "target": {
+            "x": 1900,
+            "y": 370
+          },
+          "label": {
+            "x": 1816,
+            "y": 346.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-refund-house-7",
+      "source": "refund",
+      "target": "house",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1900,
+            "y": 330,
+            "width": 224,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1900,
+            "y": 600,
+            "width": 224,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 2012,
+              "y": 410
+            },
+            {
+              "x": 2012,
+              "y": 600
+            }
+          ],
+          "source": {
+            "x": 2012,
+            "y": 410
+          },
+          "target": {
+            "x": 2012,
+            "y": 600
+          },
+          "label": {
+            "x": 1982,
+            "y": 505
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — خطوات حساب الدفعة (م١)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "الفحص",
+              "description": "أي سعر صفر أو رقم سالب أو تجاوز للحدود بيرجع خطأ.",
+              "targets": [
+                {
+                  "targetId": "start",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "check",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "err",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "الكميات",
+              "description": "كل مشتري بياخد وحدات مبلغه مقربة لتحت، ولو المتاح أقل بنوزع بأكبر باقي.",
+              "targets": [
+                {
+                  "targetId": "qty",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "alloc",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الفلوس",
+              "description": "التكلفة بتقريب بنكي، والباقي يرجع للمشتري، وفرق التقريب للبيت.",
+              "targets": [
+                {
+                  "targetId": "cost",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "refund",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "house",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}

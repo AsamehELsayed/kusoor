@@ -1,0 +1,164 @@
+{
+  "name": "كسور — حركة الفلوس بين الحسابات (م٢)",
+  "diagramType": "flowchart",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "حساب المستثمر",
+      "type": "process",
+      "position": {
+        "x": 1750,
+        "y": 60
+      }
+    },
+    {
+      "id": "house",
+      "label": "حساب البيت",
+      "type": "process",
+      "position": {
+        "x": 1750,
+        "y": 330
+      }
+    },
+    {
+      "id": "broker",
+      "label": "حساب السمسار (العالم الخارجي)",
+      "type": "process",
+      "position": {
+        "x": 1750,
+        "y": 600
+      }
+    },
+    {
+      "id": "entry",
+      "label": "قيد واحد: مجموع كل أصل صفر",
+      "type": "process",
+      "position": {
+        "x": 1250,
+        "y": 330
+      }
+    },
+    {
+      "id": "check",
+      "label": "المجموع صفر والرصيد مش سالب؟",
+      "type": "decision",
+      "position": {
+        "x": 800,
+        "y": 330
+      }
+    },
+    {
+      "id": "journal",
+      "label": "جدول القيود: بيزيد بس",
+      "type": "process",
+      "position": {
+        "x": 300,
+        "y": 60
+      }
+    },
+    {
+      "id": "balances",
+      "label": "الأرصدة: متاح ومحجوز",
+      "type": "process",
+      "position": {
+        "x": 300,
+        "y": 330
+      }
+    },
+    {
+      "id": "reject",
+      "label": "رفض القيد كله",
+      "type": "terminator",
+      "position": {
+        "x": 800,
+        "y": 640
+      }
+    },
+    {
+      "id": "reverse",
+      "label": "قيد عكسي للتصحيح",
+      "type": "process",
+      "position": {
+        "x": 1250,
+        "y": 640
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user",
+      "target": "entry",
+      "label": "سطر"
+    },
+    {
+      "source": "house",
+      "target": "entry",
+      "label": "سطر"
+    },
+    {
+      "source": "broker",
+      "target": "entry",
+      "label": "سطر"
+    },
+    {
+      "source": "entry",
+      "target": "check"
+    },
+    {
+      "source": "check",
+      "target": "journal",
+      "label": "نعم"
+    },
+    {
+      "source": "check",
+      "target": "balances",
+      "label": "نعم"
+    },
+    {
+      "source": "check",
+      "target": "reject",
+      "label": "لا"
+    },
+    {
+      "source": "reverse",
+      "target": "entry",
+      "label": "تصحيح"
+    }
+  ],
+  "beats": [
+    {
+      "title": "السطور",
+      "description": "كل حركة قيد واحد فيه سطور على أكتر من حساب.",
+      "nodeIds": [
+        "user",
+        "house",
+        "broker",
+        "entry"
+      ]
+    },
+    {
+      "title": "الفحص",
+      "description": "قاعدة البيانات بترفض القيد لو مجموعه مش صفر أو لو رصيد هيبقى أقل من صفر.",
+      "nodeIds": [
+        "check",
+        "reject"
+      ]
+    },
+    {
+      "title": "الحفظ",
+      "description": "القيد بيتضاف للجدول ومابيتعدلش، والأرصدة بتتحدث في نفس المعاملة.",
+      "nodeIds": [
+        "journal",
+        "balances"
+      ]
+    },
+    {
+      "title": "التصحيح",
+      "description": "الغلط بيتصلح بقيد عكسي جديد، مش بمسح القديم.",
+      "nodeIds": [
+        "reverse",
+        "entry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1046 @@
+{
+  "results": [
+    {
+      "scenario": "outage",
+      "seed": 1,
+      "placed": 282,
+      "idempotent_retries": 21,
+      "conflicting_retries": 8,
+      "refused": {
+        "bad_input": 11,
+        "insufficient": 53
+      },
+      "orders_by_status": {
+        "filled": 60,
+        "partially_filled": 222
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 4459,
+      "buys_below_margin": 13,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "16617ee2bbc07819de1fa0ecc5d84b9e",
+      "timing": {
+        "place_p50_ms": 3.522,
+        "place_p95_ms": 14.77,
+        "tick_p50_ms": 191.025,
+        "tick_p95_ms": 780.881,
+        "total_ms": 9552.627,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 2,
+      "placed": 266,
+      "idempotent_retries": 22,
+      "conflicting_retries": 9,
+      "refused": {
+        "bad_input": 16,
+        "insufficient": 62
+      },
+      "orders_by_status": {
+        "filled": 71,
+        "partially_filled": 195
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 4029,
+      "buys_below_margin": 14,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "338c92700b405038ea358c20a0802279",
+      "timing": {
+        "place_p50_ms": 3.477,
+        "place_p95_ms": 4.428,
+        "tick_p50_ms": 169.048,
+        "tick_p95_ms": 695.123,
+        "total_ms": 6289.964,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 3,
+      "placed": 310,
+      "idempotent_retries": 25,
+      "conflicting_retries": 4,
+      "refused": {
+        "bad_input": 5,
+        "insufficient": 31
+      },
+      "orders_by_status": {
+        "filled": 63,
+        "partially_filled": 247
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 4780,
+      "buys_below_margin": 5,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "666ab76c047c775d44a2d8f387b147c1",
+      "timing": {
+        "place_p50_ms": 3.297,
+        "place_p95_ms": 4.074,
+        "tick_p50_ms": 160.615,
+        "tick_p95_ms": 772.842,
+        "total_ms": 6008.845,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 4,
+      "placed": 295,
+      "idempotent_retries": 22,
+      "conflicting_retries": 11,
+      "refused": {
+        "bad_input": 14,
+        "insufficient": 33
+      },
+      "orders_by_status": {
+        "filled": 53,
+        "partially_filled": 242
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 3011,
+      "buys_below_margin": 52,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "f0f8c0790240ec8ff3ecb828c54c81cf",
+      "timing": {
+        "place_p50_ms": 3.142,
+        "place_p95_ms": 4.14,
+        "tick_p50_ms": 161.27,
+        "tick_p95_ms": 732.914,
+        "total_ms": 6077.574,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 5,
+      "placed": 290,
+      "idempotent_retries": 16,
+      "conflicting_retries": 8,
+      "refused": {
+        "bad_input": 11,
+        "insufficient": 50
+      },
+      "orders_by_status": {
+        "filled": 49,
+        "partially_filled": 241
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 8754,
+      "buys_below_margin": 13,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "bcd1bc172cc495ce3d94f06883059518",
+      "timing": {
+        "place_p50_ms": 3.207,
+        "place_p95_ms": 5.261,
+        "tick_p50_ms": 161.959,
+        "tick_p95_ms": 740.864,
+        "total_ms": 6215.569,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 6,
+      "placed": 302,
+      "idempotent_retries": 16,
+      "conflicting_retries": 10,
+      "refused": {
+        "bad_input": 9,
+        "insufficient": 38
+      },
+      "orders_by_status": {
+        "filled": 65,
+        "partially_filled": 237
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 3155,
+      "buys_below_margin": 10,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "de0001cc42848a3e6f31419a3f3c94b4",
+      "timing": {
+        "place_p50_ms": 3.369,
+        "place_p95_ms": 4.868,
+        "tick_p50_ms": 188.195,
+        "tick_p95_ms": 879.273,
+        "total_ms": 7224.614,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 7,
+      "placed": 305,
+      "idempotent_retries": 13,
+      "conflicting_retries": 9,
+      "refused": {
+        "bad_input": 11,
+        "insufficient": 37
+      },
+      "orders_by_status": {
+        "filled": 68,
+        "partially_filled": 237
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 2618,
+      "buys_below_margin": 22,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "a2ed05a201b6ae6af9daba585d633695",
+      "timing": {
+        "place_p50_ms": 3.565,
+        "place_p95_ms": 16.481,
+        "tick_p50_ms": 216.65,
+        "tick_p95_ms": 917.269,
+        "total_ms": 8216.918,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 8,
+      "placed": 283,
+      "idempotent_retries": 24,
+      "conflicting_retries": 3,
+      "refused": {
+        "bad_input": 10,
+        "insufficient": 55
+      },
+      "orders_by_status": {
+        "filled": 52,
+        "partially_filled": 231
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 792,
+      "buys_below_margin": 18,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "74c01970897ccece0f9a85626414b836",
+      "timing": {
+        "place_p50_ms": 3.558,
+        "place_p95_ms": 5.248,
+        "tick_p50_ms": 211.709,
+        "tick_p95_ms": 895.659,
+        "total_ms": 7456.314,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 9,
+      "placed": 312,
+      "idempotent_retries": 13,
+      "conflicting_retries": 3,
+      "refused": {
+        "bad_input": 6,
+        "insufficient": 41
+      },
+      "orders_by_status": {
+        "filled": 56,
+        "partially_filled": 256
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 511,
+      "buys_below_margin": 45,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "912dca903efac44140106e939a7b53ed",
+      "timing": {
+        "place_p50_ms": 3.655,
+        "place_p95_ms": 4.969,
+        "tick_p50_ms": 187.237,
+        "tick_p95_ms": 948.901,
+        "total_ms": 7254.008,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 10,
+      "placed": 288,
+      "idempotent_retries": 24,
+      "conflicting_retries": 4,
+      "refused": {
+        "bad_input": 12,
+        "insufficient": 47
+      },
+      "orders_by_status": {
+        "filled": 65,
+        "partially_filled": 223
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 2300,
+      "buys_below_margin": 20,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "550362b0467e83269721f43322d33e65",
+      "timing": {
+        "place_p50_ms": 3.61,
+        "place_p95_ms": 5.142,
+        "tick_p50_ms": 183.326,
+        "tick_p95_ms": 856.736,
+        "total_ms": 7230.87,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 11,
+      "placed": 295,
+      "idempotent_retries": 15,
+      "conflicting_retries": 7,
+      "refused": {
+        "bad_input": 9,
+        "insufficient": 49
+      },
+      "orders_by_status": {
+        "filled": 41,
+        "partially_filled": 254
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 1107,
+      "buys_below_margin": 32,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "1c273b7a61576a495b316fb306cd3ce0",
+      "timing": {
+        "place_p50_ms": 3.688,
+        "place_p95_ms": 6.879,
+        "tick_p50_ms": 209.582,
+        "tick_p95_ms": 792.429,
+        "total_ms": 7393.968,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 12,
+      "placed": 319,
+      "idempotent_retries": 20,
+      "conflicting_retries": 5,
+      "refused": {
+        "bad_input": 10,
+        "insufficient": 21
+      },
+      "orders_by_status": {
+        "filled": 66,
+        "partially_filled": 253
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 7973,
+      "buys_below_margin": 4,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "eb7aa53ef4ef2fb294ed7c2c74d807b9",
+      "timing": {
+        "place_p50_ms": 3.512,
+        "place_p95_ms": 5.481,
+        "tick_p50_ms": 199.075,
+        "tick_p95_ms": 753.956,
+        "total_ms": 6947.035,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 13,
+      "placed": 296,
+      "idempotent_retries": 18,
+      "conflicting_retries": 9,
+      "refused": {
+        "bad_input": 12,
+        "insufficient": 40
+      },
+      "orders_by_status": {
+        "filled": 62,
+        "partially_filled": 234
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 3630,
+      "buys_below_margin": 23,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "8fd8b4684002be13c3566dc02d77c447",
+      "timing": {
+        "place_p50_ms": 3.508,
+        "place_p95_ms": 5.787,
+        "tick_p50_ms": 187.086,
+        "tick_p95_ms": 817.486,
+        "total_ms": 7077.075,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 14,
+      "placed": 283,
+      "idempotent_retries": 20,
+      "conflicting_retries": 6,
+      "refused": {
+        "bad_input": 12,
+        "insufficient": 54
+      },
+      "orders_by_status": {
+        "filled": 52,
+        "partially_filled": 231
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 3427,
+      "buys_below_margin": 6,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "535d9207e91e512e5f26281e6a7a00ad",
+      "timing": {
+        "place_p50_ms": 3.366,
+        "place_p95_ms": 4.999,
+        "tick_p50_ms": 205.713,
+        "tick_p95_ms": 755.946,
+        "total_ms": 6614.944,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 15,
+      "placed": 307,
+      "idempotent_retries": 22,
+      "conflicting_retries": 8,
+      "refused": {
+        "bad_input": 14,
+        "insufficient": 24
+      },
+      "orders_by_status": {
+        "filled": 63,
+        "partially_filled": 244
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 44
+      },
+      "executions": 44,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 44,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 3973,
+      "buys_below_margin": 19,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "a50344235cc510e0e33db8b8b173b8af",
+      "timing": {
+        "place_p50_ms": 3.441,
+        "place_p95_ms": 5.855,
+        "tick_p50_ms": 214.699,
+        "tick_p95_ms": 748.399,
+        "total_ms": 6877.632,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 16,
+      "placed": 321,
+      "idempotent_retries": 14,
+      "conflicting_retries": 16,
+      "refused": {
+        "bad_input": 7,
+        "insufficient": 17
+      },
+      "orders_by_status": {
+        "filled": 66,
+        "partially_filled": 255
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 6057,
+      "buys_below_margin": 10,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "09db20f92ef72c97277f501f484c8b8a",
+      "timing": {
+        "place_p50_ms": 3.493,
+        "place_p95_ms": 11.503,
+        "tick_p50_ms": 199.278,
+        "tick_p95_ms": 853.961,
+        "total_ms": 7350.649,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 17,
+      "placed": 286,
+      "idempotent_retries": 11,
+      "conflicting_retries": 7,
+      "refused": {
+        "bad_input": 11,
+        "insufficient": 60
+      },
+      "orders_by_status": {
+        "filled": 59,
+        "partially_filled": 227
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 1392,
+      "buys_below_margin": 19,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "7286402db10dd5c8500b913ba4482034",
+      "timing": {
+        "place_p50_ms": 3.639,
+        "place_p95_ms": 11.873,
+        "tick_p50_ms": 182.53,
+        "tick_p95_ms": 836.781,
+        "total_ms": 7592.172,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 18,
+      "placed": 297,
+      "idempotent_retries": 24,
+      "conflicting_retries": 8,
+      "refused": {
+        "bad_input": 11,
+        "insufficient": 35
+      },
+      "orders_by_status": {
+        "filled": 64,
+        "partially_filled": 233
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 7526,
+      "buys_below_margin": 6,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "dd68869c9fbb6214d05c02c9cd7cbd9e",
+      "timing": {
+        "place_p50_ms": 3.516,
+        "place_p95_ms": 4.799,
+        "tick_p50_ms": 166.302,
+        "tick_p95_ms": 765.746,
+        "total_ms": 6708.71,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 19,
+      "placed": 307,
+      "idempotent_retries": 16,
+      "conflicting_retries": 9,
+      "refused": {
+        "bad_input": 9,
+        "insufficient": 34
+      },
+      "orders_by_status": {
+        "filled": 63,
+        "partially_filled": 244
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 4178,
+      "buys_below_margin": 29,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "f0ee50f763627c149c5c1b6bf2386e64",
+      "timing": {
+        "place_p50_ms": 3.328,
+        "place_p95_ms": 5.359,
+        "tick_p50_ms": 183.969,
+        "tick_p95_ms": 750.731,
+        "total_ms": 6613.559,
+        "orders_per_sec": 0
+      }
+    },
+    {
+      "scenario": "outage",
+      "seed": 20,
+      "placed": 295,
+      "idempotent_retries": 16,
+      "conflicting_retries": 10,
+      "refused": {
+        "bad_input": 8,
+        "insufficient": 46
+      },
+      "orders_by_status": {
+        "filled": 59,
+        "partially_filled": 236
+      },
+      "batches": 45,
+      "broker_orders_by_status": {
+        "done": 45
+      },
+      "executions": 45,
+      "duplicate_exec_reports": 0,
+      "broker_calls": {
+        "ok": 45,
+        "unavailable": 500
+      },
+      "tick_errors": {},
+      "drain_rounds": 1,
+      "buyer_paid_min_bps": 5605,
+      "buys_below_margin": 10,
+      "checks_run": {
+        "BrokerMatch": 1,
+        "CacheMatchesJournal": 16,
+        "Deposits": 1,
+        "Drained": 1,
+        "Immutable": 16,
+        "LastReconcile": 1,
+        "NoDoubleExec": 1,
+        "NoHalt": 16,
+        "NonNegative": 16,
+        "SumZero": 16
+      },
+      "violations": null,
+      "fingerprint": "54d113d740d42e3e52e6911e821a5336",
+      "timing": {
+        "place_p50_ms": 3.258,
+        "place_p95_ms": 4.93,
+        "tick_p50_ms": 173.8,
+        "tick_p95_ms": 1269.749,
+        "total_ms": 7531.86,
+        "orders_per_sec": 0
+      }
+    }
+  ],
+  "scenario": {
+    "name": "outage",
+    "faults": {
+      "Reject": 0,
+      "Partial": 0.1,
+      "Timeout": 0,
+      "Duplicate": 0,
+      "MultiFill": 0,
+      "Down": 0,
+      "Hang": 0
+    },
+    "users": 40,
+    "rounds": 15,
+    "orders_per_round": 25,
+    "sell_share": 0.3,
+    "drift": false,
+    "outage_from": 4,
+    "outage_to": 9,
+    "crash_every": 0,
+    "storm": 0,
+    "workers": 0
+  }
+}

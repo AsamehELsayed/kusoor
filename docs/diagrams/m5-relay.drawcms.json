@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "كسور — الإرسال للسمسار مع الأعطال (م٥)",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 1700,
+        "y": 60
+      },
+      "data": {
+        "label": "رسالة مستنية في جدول الرسائل",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 301.7142857142858,
+        "height": 84
+      }
+    },
+    {
+      "id": "claim",
+      "position": {
+        "x": 1250,
+        "y": 60
+      },
+      "data": {
+        "label": "سحب أقدم رسالة موعدها جه بقفل بيتخطى المقفول",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 392,
+        "height": 80
+      }
+    },
+    {
+      "id": "call",
+      "position": {
+        "x": 800,
+        "y": 60
+      },
+      "data": {
+        "label": "مكالمة السمسار بمهلة، بنفس رقم الأمر",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 328,
+        "height": 80
+      }
+    },
+    {
+      "id": "reply",
+      "position": {
+        "x": 800,
+        "y": 330
+      },
+      "data": {
+        "label": "السمسار رد؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 204.8,
+        "height": 192
+      }
+    },
+    {
+      "id": "record",
+      "position": {
+        "x": 350,
+        "y": 360
+      },
+      "data": {
+        "label": "تسجيل التنفيذات والمكرر يتجاهل",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 280,
+        "height": 80
+      }
+    },
+    {
+      "id": "settle",
+      "position": {
+        "x": 350,
+        "y": 640
+      },
+      "data": {
+        "label": "تسوية الدفعة بقيد واحد",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 216,
+        "height": 80
+      }
+    },
+    {
+      "id": "done",
+      "position": {
+        "x": 800,
+        "y": 640
+      },
+      "data": {
+        "label": "علامة إن الرسالة اتبعتت",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 256.00000000000006,
+        "height": 84
+      }
+    },
+    {
+      "id": "errtype",
+      "position": {
+        "x": 1250,
+        "y": 330
+      },
+      "data": {
+        "label": "نوع الخطأ؟",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 192,
+        "height": 192
+      }
+    },
+    {
+      "id": "reject",
+      "position": {
+        "x": 1250,
+        "y": 640
+      },
+      "data": {
+        "label": "تسوية كمرفوضة والعملاء ياخدوا رصيدهم",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 328,
+        "height": 80
+      }
+    },
+    {
+      "id": "backoff",
+      "position": {
+        "x": 1700,
+        "y": 360
+      },
+      "data": {
+        "label": "إلغاء المعاملة وتأخير متصاعد وعدّاد محاولات",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 384,
+        "height": 80
+      }
+    },
+    {
+      "id": "flag",
+      "position": {
+        "x": 1700,
+        "y": 640
+      },
+      "data": {
+        "label": "بعد ١٠ محاولات علامة محتاجة نظر والرسالة تفضل",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 457.1428571428572,
+        "height": 84
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-start-claim-1",
+      "source": "start",
+      "target": "claim",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1700,
+            "y": 60,
+            "width": 301.7142857142858,
+            "height": 84
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 392,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1700,
+              "y": 102
+            },
+            {
+              "x": 1666,
+              "y": 102
+            },
+            {
+              "x": 1666,
+              "y": 100
+            },
+            {
+              "x": 1642,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1700,
+            "y": 102
+          },
+          "target": {
+            "x": 1642,
+            "y": 100
+          },
+          "label": {
+            "x": 1677.9,
+            "y": 78.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-claim-call-2",
+      "source": "claim",
+      "target": "call",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 60,
+            "width": 392,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 328,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1250,
+              "y": 100
+            },
+            {
+              "x": 1128,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1250,
+            "y": 100
+          },
+          "target": {
+            "x": 1128,
+            "y": 100
+          },
+          "label": {
+            "x": 1189,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-call-reply-3",
+      "source": "call",
+      "target": "reply",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 60,
+            "width": 328,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 204.8,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 964,
+              "y": 140
+            },
+            {
+              "x": 964,
+              "y": 164
+            },
+            {
+              "x": 902.4,
+              "y": 164
+            },
+            {
+              "x": 902.4,
+              "y": 330
+            }
+          ],
+          "source": {
+            "x": 964,
+            "y": 140
+          },
+          "target": {
+            "x": 902.4,
+            "y": 330
+          },
+          "label": {
+            "x": 872.4,
+            "y": 247
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reply-record-4",
+      "source": "reply",
+      "target": "record",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "أيوه",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "أيوه",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 204.8,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 360,
+            "width": 280,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 800,
+              "y": 426
+            },
+            {
+              "x": 654,
+              "y": 426
+            },
+            {
+              "x": 654,
+              "y": 400
+            },
+            {
+              "x": 630,
+              "y": 400
+            }
+          ],
+          "source": {
+            "x": 800,
+            "y": 426
+          },
+          "target": {
+            "x": 630,
+            "y": 400
+          },
+          "label": {
+            "x": 727,
+            "y": 402.5
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "أيوه"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reply-errtype-5",
+      "source": "reply",
+      "target": "errtype",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "لأ",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "لأ",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 800,
+            "y": 330,
+            "width": 204.8,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 192,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 1004.8,
+              "y": 426
+            },
+            {
+              "x": 1250,
+              "y": 426
+            }
+          ],
+          "source": {
+            "x": 1004.8,
+            "y": 426
+          },
+          "target": {
+            "x": 1250,
+            "y": 426
+          },
+          "label": {
+            "x": 1127.4,
+            "y": 402.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "لأ"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-record-settle-6",
+      "source": "record",
+      "target": "settle",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 360,
+            "width": 280,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 350,
+            "y": 640,
+            "width": 216,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 490,
+              "y": 440
+            },
+            {
+              "x": 490,
+              "y": 464
+            },
+            {
+              "x": 458,
+              "y": 464
+            },
+            {
+              "x": 458,
+              "y": 640
+            }
+          ],
+          "source": {
+            "x": 490,
+            "y": 440
+          },
+          "target": {
+            "x": 458,
+            "y": 640
+          },
+          "label": {
+            "x": 428,
+            "y": 552
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-settle-done-7",
+      "source": "settle",
+      "target": "done",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 350,
+            "y": 640,
+            "width": 216,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 640,
+            "width": 256.00000000000006,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 566,
+              "y": 680
+            },
+            {
+              "x": 776,
+              "y": 680
+            },
+            {
+              "x": 776,
+              "y": 682
+            },
+            {
+              "x": 800,
+              "y": 682
+            }
+          ],
+          "source": {
+            "x": 566,
+            "y": 680
+          },
+          "target": {
+            "x": 800,
+            "y": 682
+          },
+          "label": {
+            "x": 671,
+            "y": 656.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-errtype-reject-8",
+      "source": "errtype",
+      "target": "reject",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "نهائي",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "نهائي",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 192,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1250,
+            "y": 640,
+            "width": 328,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1346,
+              "y": 522
+            },
+            {
+              "x": 1346,
+              "y": 546
+            },
+            {
+              "x": 1414,
+              "y": 546
+            },
+            {
+              "x": 1414,
+              "y": 640
+            }
+          ],
+          "source": {
+            "x": 1346,
+            "y": 522
+          },
+          "target": {
+            "x": 1414,
+            "y": 640
+          },
+          "label": {
+            "x": 1373.5,
+            "y": 593
+          },
+          "labelWidth": 61,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "نهائي"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-errtype-backoff-9",
+      "source": "errtype",
+      "target": "backoff",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "مؤقت",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "مؤقت",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 330,
+            "width": 192,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1700,
+            "y": 360,
+            "width": 384,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1442,
+              "y": 426
+            },
+            {
+              "x": 1676,
+              "y": 426
+            },
+            {
+              "x": 1676,
+              "y": 400
+            },
+            {
+              "x": 1700,
+              "y": 400
+            }
+          ],
+          "source": {
+            "x": 1442,
+            "y": 426
+          },
+          "target": {
+            "x": 1700,
+            "y": 400
+          },
+          "label": {
+            "x": 1559,
+            "y": 402.5
+          },
+          "labelWidth": 52,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "مؤقت"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reject-done-10",
+      "source": "reject",
+      "target": "done",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1250,
+            "y": 640,
+            "width": 328,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 800,
+            "y": 640,
+            "width": 256.00000000000006,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1250,
+              "y": 680
+            },
+            {
+              "x": 1080,
+              "y": 680
+            },
+            {
+              "x": 1080,
+              "y": 682
+            },
+            {
+              "x": 1056,
+              "y": 682
+            }
+          ],
+          "source": {
+            "x": 1250,
+            "y": 680
+          },
+          "target": {
+            "x": 1056,
+            "y": 682
+          },
+          "label": {
+            "x": 1165,
+            "y": 656.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-backoff-flag-11",
+      "source": "backoff",
+      "target": "flag",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1700,
+            "y": 360,
+            "width": 384,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1700,
+            "y": 640,
+            "width": 457.1428571428572,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1892,
+              "y": 440
+            },
+            {
+              "x": 1892,
+              "y": 464
+            },
+            {
+              "x": 1928.5714285714287,
+              "y": 464
+            },
+            {
+              "x": 1928.5714285714287,
+              "y": 640
+            }
+          ],
+          "source": {
+            "x": 1892,
+            "y": 440
+          },
+          "target": {
+            "x": 1928.5714285714287,
+            "y": 640
+          },
+          "label": {
+            "x": 1898.5714285714287,
+            "y": 552
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "كسور — الإرسال للسمسار مع الأعطال (م٥)",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "الإرسال",
+              "description": "الناقل بياخد أقدم رسالة موعدها جه، ويكلم السمسار بمهلة. الأمر بيتبعت برقمه، فلو اتبعت تاني السمسار يعرف إنه إعادة.",
+              "targets": [
+                {
+                  "targetId": "start",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "claim",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "call",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "reply",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "النجاح",
+              "description": "كل تنفيذ بيتسجل برقمه الفريد، فالتقرير المكرر مابيتحسبش تاني. بعدها الدفعة بتتسوى في قيد واحد في نفس المعاملة.",
+              "targets": [
+                {
+                  "targetId": "record",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "settle",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "done",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "الفشل",
+              "description": "الخطأ النهائي بيتسوى كمرفوض والعملاء ياخدوا فلوسهم. الخطأ المؤقت بيتأخر بشكل متصاعد، لأن التايم أوت ممكن يعني إن السمسار نفّذ فعلًا، فمانستسلمش أبدًا ومانوقفش اللي وراها.",
+              "targets": [
+                {
+                  "targetId": "errtype",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "reject",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "backoff",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "flag",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}
