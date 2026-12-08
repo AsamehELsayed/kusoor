@@ -1,5 +1,7 @@
 # Kusoor
 
+[![ci](https://github.com/AsamehELsayed/kusoor/actions/workflows/ci.yml/badge.svg)](https://github.com/AsamehELsayed/kusoor/actions/workflows/ci.yml)
+
 Buy a fraction of a share with any amount of money, while the broker only ever sells whole shares.
 
 Kusoor is a fractional-share batching engine written in Go on PostgreSQL. The interesting part is keeping every piastre and every share fraction accounted for when orders race each other and the broker misbehaves.
@@ -133,7 +135,7 @@ go test -count=1 ./...        # needs DATABASE_URL and a migrated database
 cd web && npm ci && npm test
 ```
 
-Database tests are skipped when `DATABASE_URL` is not set. CI is configured to run `go test -race`, a `sqlc` drift check and a full migration round trip (up, all the way down, up again).
+Database tests are skipped when `DATABASE_URL` is not set. CI runs `go test -race`, a `sqlc` drift check and a full migration round trip (up, all the way down, up again).
 
 Measured on one laptop with PostgreSQL 17 in Docker. Raw output is in [`docs/reports`](docs/reports).
 
