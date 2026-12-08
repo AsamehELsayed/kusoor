@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 5,
+  "meta": {
+    "name": "Kusoor money movement",
+    "diagramType": "flowchart"
+  },
+  "canvas": {},
+  "nodes": [
+    {
+      "id": "lines",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "data": {
+        "label": "Lines on user, house and broker accounts",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 360,
+        "height": 80
+      }
+    },
+    {
+      "id": "entry",
+      "position": {
+        "x": 600,
+        "y": 60
+      },
+      "data": {
+        "label": "One journal entry",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 176,
+        "height": 80
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 960,
+        "y": 4
+      },
+      "data": {
+        "label": "Zero per asset and no negative balance?",
+        "type": "decision"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 563.2,
+        "height": 192
+      }
+    },
+    {
+      "id": "commit",
+      "position": {
+        "x": 1760,
+        "y": 60
+      },
+      "data": {
+        "label": "Append journal and update balances",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 312,
+        "height": 80
+      }
+    },
+    {
+      "id": "reject",
+      "position": {
+        "x": 1100,
+        "y": 420
+      },
+      "data": {
+        "label": "Whole transaction rolls back",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 301.7142857142858,
+        "height": 84
+      }
+    },
+    {
+      "id": "reverse",
+      "position": {
+        "x": 560,
+        "y": 420
+      },
+      "data": {
+        "label": "Correction: a reversal entry",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 264,
+        "height": 80
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-lines-entry-1",
+      "source": "lines",
+      "target": "entry",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 60,
+            "y": 60,
+            "width": 360,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 600,
+            "y": 60,
+            "width": 176,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 420,
+              "y": 100
+            },
+            {
+              "x": 600,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 420,
+            "y": 100
+          },
+          "target": {
+            "x": 600,
+            "y": 100
+          },
+          "label": {
+            "x": 510,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-entry-check-2",
+      "source": "entry",
+      "target": "check",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 600,
+            "y": 60,
+            "width": 176,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 960,
+            "y": 4,
+            "width": 563.2,
+            "height": 192
+          },
+          "points": [
+            {
+              "x": 776,
+              "y": 100
+            },
+            {
+              "x": 960,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 776,
+            "y": 100
+          },
+          "target": {
+            "x": 960,
+            "y": 100
+          },
+          "label": {
+            "x": 868,
+            "y": 76.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-commit-3",
+      "source": "check",
+      "target": "commit",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "yes",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "yes",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 960,
+            "y": 4,
+            "width": 563.2,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1760,
+            "y": 60,
+            "width": 312,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1523.2,
+              "y": 100
+            },
+            {
+              "x": 1760,
+              "y": 100
+            }
+          ],
+          "source": {
+            "x": 1523.2,
+            "y": 100
+          },
+          "target": {
+            "x": 1760,
+            "y": 100
+          },
+          "label": {
+            "x": 1641.6,
+            "y": 76.5
+          },
+          "labelWidth": 44,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "yes"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-check-reject-4",
+      "source": "check",
+      "target": "reject",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "no",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "no",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 960,
+            "y": 4,
+            "width": 563.2,
+            "height": 192
+          },
+          "targetBounds": {
+            "x": 1100,
+            "y": 420,
+            "width": 301.7142857142858,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1241.6,
+              "y": 196
+            },
+            {
+              "x": 1241.6,
+              "y": 220
+            },
+            {
+              "x": 1250.857142857143,
+              "y": 220
+            },
+            {
+              "x": 1250.857142857143,
+              "y": 420
+            }
+          ],
+          "source": {
+            "x": 1241.6,
+            "y": 196
+          },
+          "target": {
+            "x": 1250.857142857143,
+            "y": 420
+          },
+          "label": {
+            "x": 1220.857142857143,
+            "y": 320
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "no"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-reverse-entry-5",
+      "source": "reverse",
+      "target": "entry",
+      "sourceHandle": "top",
+      "targetHandle": "bottom",
+      "label": "new entry",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "new entry",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 560,
+            "y": 420,
+            "width": 264,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 600,
+            "y": 60,
+            "width": 176,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 692,
+              "y": 420
+            },
+            {
+              "x": 692,
+              "y": 396
+            },
+            {
+              "x": 688,
+              "y": 396
+            },
+            {
+              "x": 688,
+              "y": 140
+            }
+          ],
+          "source": {
+            "x": 692,
+            "y": 420
+          },
+          "target": {
+            "x": 688,
+            "y": 140
+          },
+          "label": {
+            "x": 630.5,
+            "y": 268
+          },
+          "labelWidth": 95,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "new entry"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    }
+  ],
+  "assets": [],
+  "motion": {
+    "story": {
+      "scenes": [
+        {
+          "id": "scene-1",
+          "title": "Kusoor money movement",
+          "steps": [
+            {
+              "id": "beat-1",
+              "title": "Lines",
+              "description": "Every movement is one entry with signed lines. Rounding leftovers go to the house.",
+              "targets": [
+                {
+                  "targetId": "lines",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "entry",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-2",
+              "title": "Checks",
+              "description": "The database refuses an unbalanced entry or a negative user or house balance.",
+              "targets": [
+                {
+                  "targetId": "check",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "reject",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-3",
+              "title": "Commit",
+              "description": "Journal and balances change in the same transaction.",
+              "targets": [
+                {
+                  "targetId": "commit",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-4",
+              "title": "Corrections",
+              "description": "Rows are never edited; a reversal undoes them.",
+              "targets": [
+                {
+                  "targetId": "reverse",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "entry",
+                  "targetKind": "node"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "activeSceneId": "scene-1"
+    }
+  }
+}
