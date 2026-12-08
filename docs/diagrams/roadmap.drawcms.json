@@ -213,6 +213,70 @@
         "width": 232,
         "height": 80
       }
+    },
+    {
+      "id": "m11",
+      "position": {
+        "x": 1000,
+        "y": 1140
+      },
+      "data": {
+        "label": "١١. الفحص النهائي: جاية",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 224,
+        "height": 80
+      }
+    },
+    {
+      "id": "m12",
+      "position": {
+        "x": 1500,
+        "y": 1140
+      },
+      "data": {
+        "label": "١٢. تجهيز المستودع: جاية",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 232,
+        "height": 80
+      }
+    },
+    {
+      "id": "m13",
+      "position": {
+        "x": 1500,
+        "y": 1410
+      },
+      "data": {
+        "label": "١٣. الرفع على جيت هب: جاية",
+        "type": "process"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 248,
+        "height": 80
+      }
+    },
+    {
+      "id": "m14",
+      "position": {
+        "x": 1000,
+        "y": 1410
+      },
+      "data": {
+        "label": "١٤. لينكدإن وقفل المشروع: جاية",
+        "type": "terminator"
+      },
+      "type": "customShape",
+      "style": {
+        "width": 320.00000000000006,
+        "height": 84
+      }
     }
   ],
   "edges": [
@@ -961,6 +1025,256 @@
         "motionLoop": true,
         "motionSpeed": 0.5
       }
+    },
+    {
+      "id": "edge-m10-m11-13",
+      "source": "m10",
+      "target": "m11",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "label": "بعد كل المراحل",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "بعد كل المراحل",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 500,
+            "y": 1140,
+            "width": 232,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1000,
+            "y": 1140,
+            "width": 224,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 732,
+              "y": 1180
+            },
+            {
+              "x": 1000,
+              "y": 1180
+            }
+          ],
+          "source": {
+            "x": 732,
+            "y": 1180
+          },
+          "target": {
+            "x": 1000,
+            "y": 1180
+          },
+          "label": {
+            "x": 866,
+            "y": 1156.5
+          },
+          "labelWidth": 137,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "بعد كل المراحل"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m11-m12-14",
+      "source": "m11",
+      "target": "m12",
+      "sourceHandle": "right",
+      "targetHandle": "left",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1000,
+            "y": 1140,
+            "width": 224,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1500,
+            "y": 1140,
+            "width": 232,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1224,
+              "y": 1180
+            },
+            {
+              "x": 1500,
+              "y": 1180
+            }
+          ],
+          "source": {
+            "x": 1224,
+            "y": 1180
+          },
+          "target": {
+            "x": 1500,
+            "y": 1180
+          },
+          "label": {
+            "x": 1362,
+            "y": 1156.5
+          },
+          "labelWidth": 40,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": ""
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m12-m13-15",
+      "source": "m12",
+      "target": "m13",
+      "sourceHandle": "bottom",
+      "targetHandle": "top",
+      "label": "مستودع عام",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "مستودع عام",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1500,
+            "y": 1140,
+            "width": 232,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1500,
+            "y": 1410,
+            "width": 248,
+            "height": 80
+          },
+          "points": [
+            {
+              "x": 1616,
+              "y": 1220
+            },
+            {
+              "x": 1616,
+              "y": 1244
+            },
+            {
+              "x": 1624,
+              "y": 1244
+            },
+            {
+              "x": 1624,
+              "y": 1410
+            }
+          ],
+          "source": {
+            "x": 1616,
+            "y": 1220
+          },
+          "target": {
+            "x": 1624,
+            "y": 1410
+          },
+          "label": {
+            "x": 1562.5,
+            "y": 1327
+          },
+          "labelWidth": 103,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "مستودع عام"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
+    },
+    {
+      "id": "edge-m13-m14-16",
+      "source": "m13",
+      "target": "m14",
+      "sourceHandle": "left",
+      "targetHandle": "right",
+      "label": "كاروسيل",
+      "markerEnd": {
+        "type": "arrowclosed"
+      },
+      "data": {
+        "label": "كاروسيل",
+        "notation": "directed",
+        "routingMode": "elbow",
+        "diagramRoute": {
+          "sourceBounds": {
+            "x": 1500,
+            "y": 1410,
+            "width": 248,
+            "height": 80
+          },
+          "targetBounds": {
+            "x": 1000,
+            "y": 1410,
+            "width": 320.00000000000006,
+            "height": 84
+          },
+          "points": [
+            {
+              "x": 1500,
+              "y": 1450
+            },
+            {
+              "x": 1344,
+              "y": 1450
+            },
+            {
+              "x": 1344,
+              "y": 1452
+            },
+            {
+              "x": 1320,
+              "y": 1452
+            }
+          ],
+          "source": {
+            "x": 1500,
+            "y": 1450
+          },
+          "target": {
+            "x": 1320,
+            "y": 1452
+          },
+          "label": {
+            "x": 1422,
+            "y": 1426.5
+          },
+          "labelWidth": 78,
+          "labelHeight": 27,
+          "issues": [],
+          "labelText": "كاروسيل"
+        },
+        "preset": "Data Flow",
+        "motionLoop": true,
+        "motionSpeed": 0.5
+      }
     }
   ],
   "assets": [],
@@ -1075,6 +1389,29 @@
               "targets": [
                 {
                   "targetId": "m10",
+                  "targetKind": "node"
+                }
+              ]
+            },
+            {
+              "id": "beat-9",
+              "title": "القفل",
+              "description": "فحص نهائي، وملف تعريف إنجليزي، ومستودع عام، وكاروسيل على لينكدإن.",
+              "targets": [
+                {
+                  "targetId": "m11",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m12",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m13",
+                  "targetKind": "node"
+                },
+                {
+                  "targetId": "m14",
                   "targetKind": "node"
                 }
               ]
