@@ -14,10 +14,12 @@ SELECT * FROM orders WHERE id = $1;
 SELECT DISTINCT ticker FROM orders WHERE status = 'open' ORDER BY ticker;
 
 -- Rows locked by another worker are skipped, so two workers never batch the same order.
+-- Oldest first, up to the batch cap; the rest wait for the next round.
 -- name: ClaimOpenOrders :many
 SELECT * FROM orders
-WHERE ticker = $1 AND status = 'open'
+WHERE ticker = sqlc.arg(ticker) AND status = 'open'
 ORDER BY id
+LIMIT sqlc.arg(max_orders)::int
 FOR UPDATE SKIP LOCKED;
 
 -- name: InsertBatch :one

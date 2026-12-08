@@ -118,17 +118,25 @@ func Load(ctx context.Context, pool *pgxpool.Pool, orders, clients int, seed uin
 	res.PlacedPerSec = float64(res.Placed) / elapsed
 	res.PlaceP50Ms, res.PlaceP95Ms, res.PlaceMaxMs = pct(durs, 50), pct(durs, 95), pct(durs, 100)
 
+	// A batch takes a limited number of orders, so a big load needs more than
+	// one round.
+	for {
+		t := time.Now()
+		ids, err := a.RunBatches(ctx)
+		if err != nil {
+			return res, err
+		}
+		res.BatchMs += ms(time.Since(t))
+		if len(ids) == 0 {
+			break
+		}
+		t = time.Now()
+		if _, err := a.Relay(ctx, 1000); err != nil {
+			return res, err
+		}
+		res.RelayMs += ms(time.Since(t))
+	}
 	t := time.Now()
-	if _, err := a.RunBatches(ctx); err != nil {
-		return res, err
-	}
-	res.BatchMs = ms(time.Since(t))
-	t = time.Now()
-	if _, err := a.Relay(ctx, 1000); err != nil {
-		return res, err
-	}
-	res.RelayMs = ms(time.Since(t))
-	t = time.Now()
 	if _, err := a.Reconcile(ctx); err != nil {
 		return res, err
 	}

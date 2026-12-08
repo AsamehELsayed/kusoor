@@ -10,7 +10,9 @@ import (
 	"fmt"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -33,6 +35,20 @@ type App struct {
 	Backoff func(n int) time.Duration
 	// Prices gives the reference price in piastres per share for planning.
 	Prices func(ticker string) (int64, error)
+	// MaxBatchOrders is the most orders one batch takes (default
+	// DefaultMaxBatchOrders). A batch settles in one transaction inside the
+	// worker's round, so it cannot be allowed to grow without limit.
+	MaxBatchOrders int32
+}
+
+// DefaultMaxBatchOrders: decision 27.
+const DefaultMaxBatchOrders int32 = 5_000
+
+func (a *App) maxBatchOrders() int32 {
+	if a.MaxBatchOrders > 0 {
+		return a.MaxBatchOrders
+	}
+	return DefaultMaxBatchOrders
 }
 
 var (
@@ -47,7 +63,12 @@ const maxKeyLen = 100
 
 var tickerRe = regexp.MustCompile(`^[A-Z0-9]{2,12}$`)
 
-func validKey(k string) bool { return k != "" && len(k) <= maxKeyLen }
+// ValidKey says whether a key can be an idempotency key. It must also be text
+// the database can store: finding that out at insert time is too late for a
+// deposit, which the broker has recorded by then.
+func ValidKey(k string) bool {
+	return k != "" && len(k) <= maxKeyLen && utf8.ValidString(k) && !strings.ContainsRune(k, 0)
+}
 
 func (a *App) inTx(ctx context.Context, fn func(pgx.Tx, *db.Queries) error) error {
 	return pgx.BeginFunc(ctx, a.Pool, func(tx pgx.Tx) error { return fn(tx, db.New(tx)) })
@@ -77,7 +98,7 @@ func postFunding(ctx context.Context, tx pgx.Tx, q *db.Queries, e ledger.Entry, 
 // side of the entry is the broker account. The key belongs to the user: two
 // users may use the same key.
 func (a *App) Deposit(ctx context.Context, userID, piastres int64, key string) error {
-	if userID <= 0 || piastres <= 0 || !validKey(key) {
+	if userID <= 0 || piastres <= 0 || !ValidKey(key) {
 		return ErrBadOrder
 	}
 	return a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
@@ -98,7 +119,7 @@ func (a *App) Deposit(ctx context.Context, userID, piastres int64, key string) e
 
 // FundHouse gives the house working cash for absorbing fractions.
 func (a *App) FundHouse(ctx context.Context, piastres int64, key string) error {
-	if piastres <= 0 || !validKey(key) {
+	if piastres <= 0 || !ValidKey(key) {
 		return ErrBadOrder
 	}
 	return a.inTx(ctx, func(tx pgx.Tx, q *db.Queries) error {
@@ -123,7 +144,7 @@ func (a *App) FundHouse(ctx context.Context, piastres int64, key string) error {
 // with different data is ErrIdempotencyMismatch. Bad input is refused before
 // anything is written.
 func (a *App) PlaceOrder(ctx context.Context, userID int64, clientOrderID string, side engine.Side, ticker string, amountOrQty int64) (db.Order, error) {
-	if userID <= 0 || !validKey(clientOrderID) || amountOrQty <= 0 ||
+	if userID <= 0 || !ValidKey(clientOrderID) || amountOrQty <= 0 ||
 		(side != engine.Buy && side != engine.Sell) || ticker == ledger.Cash || !tickerRe.MatchString(ticker) {
 		return db.Order{}, ErrBadOrder
 	}
@@ -182,24 +203,29 @@ type brokerMsg struct {
 	Shares        int64  `json:"shares"`
 }
 
-// RunBatches closes one batch per ticker that has open orders. Two workers
-// can run this at the same time: SKIP LOCKED gives each order to one of them.
+// RunBatches closes one batch per ticker that has open orders, of at most
+// MaxBatchOrders orders. Two workers can run this at the same time: SKIP
+// LOCKED gives each order to one of them.
+// Each ticker is its own transaction, so a ticker that fails is reported and
+// the others are still batched.
 func (a *App) RunBatches(ctx context.Context) ([]int64, error) {
 	tickers, err := db.New(a.Pool).TickersWithOpenOrders(ctx)
 	if err != nil {
 		return nil, err
 	}
 	var ids []int64
+	var failed []error
 	for _, t := range tickers {
 		id, err := a.runBatch(ctx, t)
 		if err != nil {
-			return ids, fmt.Errorf("batch %s: %w", t, err)
+			failed = append(failed, fmt.Errorf("batch %s: %w", t, err))
+			continue
 		}
 		if id != 0 {
 			ids = append(ids, id)
 		}
 	}
-	return ids, nil
+	return ids, errors.Join(failed...)
 }
 
 func (a *App) runBatch(ctx context.Context, ticker string) (int64, error) {
@@ -214,7 +240,7 @@ func (a *App) runBatch(ctx context.Context, ticker string) (int64, error) {
 		if halted, err := q.IsHalted(ctx, ticker); err != nil || halted {
 			return err
 		}
-		orders, err := q.ClaimOpenOrders(ctx, ticker)
+		orders, err := q.ClaimOpenOrders(ctx, db.ClaimOpenOrdersParams{Ticker: ticker, MaxOrders: a.maxBatchOrders()})
 		if err != nil || len(orders) == 0 {
 			return err
 		}
@@ -324,14 +350,20 @@ func (a *App) relayOne(ctx context.Context) (bool, error) {
 		if ctx.Err() != nil {
 			return ctx.Err() // shutting down: not the message's fault
 		}
-		text := werr.Error()
-		if len(text) > 500 {
-			text = text[:500]
-		}
+		text := storableText(werr.Error(), 500)
 		return q.RecordOutboxFailure(ctx, db.RecordOutboxFailureParams{
 			ID: m.ID, LastError: &text, DelaySecs: a.backoff(int(m.Attempts) + 1).Seconds(), AttentionAfter: AttentionAfter})
 	})
 	return claimed, err
+}
+
+// storableText cuts s to at most limit bytes of text the database accepts: no
+// letter cut in half, no invalid bytes, no NUL.
+func storableText(s string, limit int) string {
+	if len(s) > limit {
+		s = s[:limit]
+	}
+	return strings.ReplaceAll(strings.ToValidUTF8(s, ""), "\x00", "")
 }
 
 // sendAndSettle sends one message to the broker and settles its batch.

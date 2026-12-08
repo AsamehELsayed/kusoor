@@ -81,12 +81,19 @@ const claimOpenOrders = `-- name: ClaimOpenOrders :many
 SELECT id, user_id, client_order_id, side, ticker, amount, qty, status, batch_id, filled_units, cash, created_at FROM orders
 WHERE ticker = $1 AND status = 'open'
 ORDER BY id
+LIMIT $2::int
 FOR UPDATE SKIP LOCKED
 `
 
+type ClaimOpenOrdersParams struct {
+	Ticker    string `json:"ticker"`
+	MaxOrders int32  `json:"max_orders"`
+}
+
 // Rows locked by another worker are skipped, so two workers never batch the same order.
-func (q *Queries) ClaimOpenOrders(ctx context.Context, ticker string) ([]Order, error) {
-	rows, err := q.db.Query(ctx, claimOpenOrders, ticker)
+// Oldest first, up to the batch cap; the rest wait for the next round.
+func (q *Queries) ClaimOpenOrders(ctx context.Context, arg ClaimOpenOrdersParams) ([]Order, error) {
+	rows, err := q.db.Query(ctx, claimOpenOrders, arg.Ticker, arg.MaxOrders)
 	if err != nil {
 		return nil, err
 	}

@@ -1,0 +1,11 @@
+	kusoor/cmd/api		coverage: 0.0% of statements
+	kusoor/cmd/sim		coverage: 0.0% of statements
+ok  	kusoor/internal/app	122.378s	coverage: 76.4% of statements
+ok  	kusoor/internal/broker	0.880s	coverage: 74.1% of statements
+	kusoor/internal/db		coverage: 0.0% of statements
+ok  	kusoor/internal/engine	0.847s	coverage: 91.0% of statements
+ok  	kusoor/internal/httpapi	87.681s	coverage: 91.8% of statements
+ok  	kusoor/internal/ledger	105.298s	coverage: 88.6% of statements
+ok  	kusoor/internal/sim	69.767s	coverage: 69.5% of statements
+	kusoor/internal/testdb		coverage: 0.0% of statements
+ok  	kusoor/internal/worker	70.164s	coverage: 85.1% of statements

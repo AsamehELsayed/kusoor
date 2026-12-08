@@ -1,0 +1,49 @@
+-- up
+2026/12/08 14:00:17 OK   00001_ledger.sql (264.2ms)
+2026/12/08 14:00:17 OK   00002_trading.sql (114.16ms)
+2026/12/08 14:00:17 OK   00003_ledger_hardening.sql (13.88ms)
+2026/12/08 14:00:17 OK   00004_orders_input_checks.sql (9.04ms)
+2026/12/08 14:00:17 OK   00005_batch_margin.sql (7.92ms)
+2026/12/08 14:00:17 OK   00006_outbox_retry.sql (131.96ms)
+2026/12/08 14:00:17 OK   00007_reconciliation.sql (85.4ms)
+2026/12/08 14:00:17 OK   00008_api_keys_and_app_role.sql (109.96ms)
+2026/12/08 14:00:17 OK   00009_entry_balance_per_statement.sql (18.14ms)
+2026/12/08 14:00:17 goose: successfully migrated database to version: 9
+exit 0
+-- down-to 0
+2026/12/08 14:00:17 OK   00009_entry_balance_per_statement.sql (24.75ms)
+2026/12/08 14:00:17 OK   00008_api_keys_and_app_role.sql (41.17ms)
+2026/12/08 14:00:18 OK   00007_reconciliation.sql (57.42ms)
+2026/12/08 14:00:18 OK   00006_outbox_retry.sql (37.78ms)
+2026/12/08 14:00:18 OK   00005_batch_margin.sql (12.87ms)
+2026/12/08 14:00:18 OK   00004_orders_input_checks.sql (10.78ms)
+2026/12/08 14:00:18 OK   00003_ledger_hardening.sql (16.62ms)
+2026/12/08 14:00:18 OK   00002_trading.sql (327.23ms)
+2026/12/08 14:00:18 OK   00001_ledger.sql (103.26ms)
+2026/12/08 14:00:18 goose: no migrations to run. current version: 0
+exit 0
+-- up
+2026/12/08 14:00:18 OK   00001_ledger.sql (109.12ms)
+2026/12/08 14:00:19 OK   00002_trading.sql (264ms)
+2026/12/08 14:00:19 OK   00003_ledger_hardening.sql (23.15ms)
+2026/12/08 14:00:19 OK   00004_orders_input_checks.sql (11.97ms)
+2026/12/08 14:00:19 OK   00005_batch_margin.sql (9.78ms)
+2026/12/08 14:00:19 OK   00006_outbox_retry.sql (19.65ms)
+2026/12/08 14:00:19 OK   00007_reconciliation.sql (47.35ms)
+2026/12/08 14:00:19 OK   00008_api_keys_and_app_role.sql (54.79ms)
+2026/12/08 14:00:19 OK   00009_entry_balance_per_statement.sql (12.5ms)
+2026/12/08 14:00:19 goose: successfully migrated database to version: 9
+exit 0
+-- status
+2026/12/08 14:00:19     Applied At                  Migration
+2026/12/08 14:00:19     =======================================
+2026/12/08 14:00:19     Tue Dec  8 12:00:18 2026 -- 00001_ledger.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:18 2026 -- 00002_trading.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00003_ledger_hardening.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00004_orders_input_checks.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00005_batch_margin.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00006_outbox_retry.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00007_reconciliation.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00008_api_keys_and_app_role.sql
+2026/12/08 14:00:19     Tue Dec  8 12:00:19 2026 -- 00009_entry_balance_per_statement.sql
+exit 0

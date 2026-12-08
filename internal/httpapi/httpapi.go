@@ -5,7 +5,6 @@
 package httpapi
 
 import (
-	"context"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/json"
@@ -190,8 +189,8 @@ func (s *Server) decode(w http.ResponseWriter, r *http.Request, v any) bool {
 
 func idemKey(w http.ResponseWriter, r *http.Request) (string, bool) {
 	k := r.Header.Get("Idempotency-Key")
-	if k == "" || len(k) > 100 {
-		http.Error(w, "need an Idempotency-Key header of 1 to 100 characters", http.StatusBadRequest)
+	if !app.ValidKey(k) {
+		http.Error(w, "need an Idempotency-Key header of 1 to 100 bytes of valid text", http.StatusBadRequest)
 		return "", false
 	}
 	return k, true
@@ -243,9 +242,13 @@ func (s *Server) placeOrder(w http.ResponseWriter, r *http.Request, uid int64) {
 	if !ok || !s.decode(w, r, &in) {
 		return
 	}
-	n := in.Amount
+	n, other := in.Amount, in.Qty
 	if in.Side == "sell" {
-		n = in.Qty
+		n, other = in.Qty, in.Amount
+	}
+	if other != 0 {
+		http.Error(w, "a buy takes amount_piastres only, a sell takes qty_units only", http.StatusBadRequest)
+		return
 	}
 	o, err := s.cfg.App.PlaceOrder(r.Context(), uid, key, engine.Side(in.Side), in.Ticker, n)
 	if err != nil {
@@ -261,9 +264,11 @@ func (s *Server) getOrder(w http.ResponseWriter, r *http.Request, uid int64) {
 		return
 	}
 	o, err := s.cfg.App.Order(r.Context(), id)
-	if err != nil || o.UserID != uid {
-		// Someone else's order looks exactly like a missing one.
-		s.fail(w, pgx.ErrNoRows)
+	if err == nil && o.UserID != uid {
+		err = pgx.ErrNoRows // someone else's order looks exactly like a missing one
+	}
+	if err != nil {
+		s.fail(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, o)
@@ -363,5 +368,3 @@ func (s *Server) resolveHalt(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
-
-var _ = context.Background

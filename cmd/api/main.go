@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"syscall"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -22,7 +23,7 @@ import (
 )
 
 func main() {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
 	cfg, err := pgxpool.ParseConfig(mustEnv("DATABASE_URL"))
@@ -58,7 +59,8 @@ func main() {
 	}
 	go (&worker.Worker{App: a, Interval: interval}).Run(ctx)
 
-	addr := envOr("HTTP_ADDR", ":8080")
+	// This computer only unless asked: there is no TLS and no rate limit.
+	addr := envOr("HTTP_ADDR", "127.0.0.1:8080")
 	cfgAPI := httpapi.Config{App: a, AdminToken: mustEnv("ADMIN_TOKEN"), Broker: fake}
 	if os.Getenv("DEMO_MODE") == "1" {
 		if err := httpapi.CheckDemoAddr(addr); err != nil {
@@ -71,7 +73,11 @@ func main() {
 		log.Fatal(err)
 	}
 	srv := api.HTTPServer(addr)
+	// ListenAndServe returns as soon as Shutdown starts, so main waits on this
+	// for the requests still running to finish.
+	stopped := make(chan struct{})
 	go func() {
+		defer close(stopped)
 		<-ctx.Done()
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
@@ -81,6 +87,7 @@ func main() {
 	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		log.Fatal(err)
 	}
+	<-stopped
 }
 
 func mustEnv(k string) string {
